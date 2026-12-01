@@ -1,0 +1,28 @@
+name: Ενημέρωση καταλόγου
+
+on:
+  schedule:
+    - cron: "0 4 * * *"   # κάθε μέρα 06:00/07:00 ώρα Κύπρου
+  workflow_dispatch:       # κουμπί "Run workflow" για χειροκίνητη ενημέρωση
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python scraper.py
+      - name: Commit αν άλλαξε κάτι
+        run: |
+          git config user.name "catalog-bot"
+          git config user.email "catalog-bot@users.noreply.github.com"
+          git add docs
+          git diff --staged --quiet || git commit -m "Ενημέρωση καταλόγου $(date -u +%F)"
+          git push

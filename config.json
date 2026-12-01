@@ -1,0 +1,301 @@
+{
+  "base_url": "https://jersey-master.com",
+  "instagram": "jerseyholiccy",
+  "shop_name": "JERSEYHOLICCY",
+  "max_pages_per_collection": 20,
+  "download_images": false,
+  "versions": {
+    "fan": "Fan",
+    "player": "Player",
+    "kids": "Παιδικά",
+    "women": "Γυναικεία",
+    "retro": "Retro"
+  },
+  "teams": [
+    {
+      "name": "Arsenal",
+      "league": "Premier League",
+      "fan": "arsenal-man",
+      "player": "arsenal-player-version",
+      "kids": "arsenal-kids",
+      "retro": "arsenal-retro"
+    },
+    {
+      "name": "Chelsea",
+      "league": "Premier League",
+      "fan": "chelsea-man",
+      "player": "chelsea-player-version",
+      "kids": "chelsea-kids",
+      "retro": "chelsea-retro"
+    },
+    {
+      "name": "Manchester United",
+      "league": "Premier League",
+      "fan": "manchester-united-man",
+      "player": "manchester-united-player-version",
+      "kids": "manchester-united-kids",
+      "retro": "manchester-united-retro"
+    },
+    {
+      "name": "Manchester City",
+      "league": "Premier League",
+      "fan": "manchester-city-man",
+      "player": "manchester-city-player-version",
+      "kids": "manchester-city-kids",
+      "retro": "manchester-city-retro"
+    },
+    {
+      "name": "Liverpool",
+      "league": "Premier League",
+      "fan": "liverpool-man",
+      "player": "liverpool-player-version",
+      "kids": "liverpool-kids",
+      "retro": "liverpool-retro"
+    },
+    {
+      "name": "Tottenham",
+      "league": "Premier League",
+      "fan": "tottenham-hotspur-man",
+      "player": "tottenham-hotspur-player-version",
+      "kids": "tottenham-hotspur-kids",
+      "retro": "tottenham-hotspur-retro"
+    },
+    {
+      "name": "Newcastle",
+      "league": "Premier League",
+      "fan": "newcastle-united-man",
+      "player": "newcastle-united-player-version",
+      "kids": "newcastle-united-kids",
+      "retro": "newcastle-united-retro"
+    },
+    {
+      "name": "Real Madrid",
+      "league": "La Liga",
+      "fan": "real-madrid-man",
+      "player": "real-madrid-player-version",
+      "kids": "real-madrid-kids",
+      "women": "real-madrid-women",
+      "retro": "real-madrid-retro"
+    },
+    {
+      "name": "Barcelona",
+      "league": "La Liga",
+      "fan": "barcelona-man",
+      "player": "barcelona-player-version",
+      "kids": "barcelona-kids",
+      "women": "barcelona-women",
+      "retro": "barcelona-retro"
+    },
+    {
+      "name": "Atletico Madrid",
+      "league": "La Liga",
+      "fan": "atletico-madrid-man",
+      "player": "atletico-madrid-player-version",
+      "kids": "atletico-madrid-kids",
+      "retro": "atletico-madrid-retro"
+    },
+    {
+      "name": "AC Milan",
+      "league": "Serie A",
+      "fan": "ac-milan-man",
+      "player": "ac-milan-player-version",
+      "kids": "ac-milan-kids",
+      "retro": "ac-milan-retro"
+    },
+    {
+      "name": "Inter",
+      "league": "Serie A",
+      "fan": "inter-milan-man",
+      "player": "inter-milan-player-version",
+      "kids": "inter-milan-kids",
+      "retro": "inter-milan-retro"
+    },
+    {
+      "name": "Juventus",
+      "league": "Serie A",
+      "fan": "juventus-man",
+      "player": "juventus-player-version",
+      "kids": "juventus-kids",
+      "retro": "juventus-retro"
+    },
+    {
+      "name": "Napoli",
+      "league": "Serie A",
+      "fan": "napoli-man",
+      "player": "napoli-player-version",
+      "kids": "napoli-kids",
+      "retro": "napoli-retro"
+    },
+    {
+      "name": "Roma",
+      "league": "Serie A",
+      "fan": "as-roma",
+      "player": "as-roma-player-version",
+      "kids": "as-roma-kids",
+      "retro": "as-roma-retro"
+    },
+    {
+      "name": "PSG",
+      "league": "Ligue 1",
+      "fan": "psg-man",
+      "player": "psg-player-version",
+      "kids": "psg-kids",
+      "retro": "psg-retro"
+    },
+    {
+      "name": "Bayern",
+      "league": "Bundesliga",
+      "fan": "bayern-munich-man",
+      "player": "bayern-munich-player-version",
+      "kids": "bayern-munich-kids",
+      "retro": "bayern-munich-retro"
+    },
+    {
+      "name": "Dortmund",
+      "league": "Bundesliga",
+      "fan": "borussia-dortmund-man",
+      "player": "borussia-dortmund-player-version",
+      "kids": "borussia-dortmund-kids",
+      "retro": "borussia-dortmund-retro"
+    },
+    {
+      "name": "Benfica",
+      "league": "Πορτογαλία",
+      "fan": "benfica-man",
+      "player": "benfica-player-version",
+      "kids": "benfica-kids",
+      "retro": "benfica-retro"
+    },
+    {
+      "name": "Porto",
+      "league": "Πορτογαλία",
+      "fan": "fc-porto-1",
+      "player": "fc-porto-player-version",
+      "kids": "fc-porto-kids",
+      "retro": "fc-porto-retro"
+    },
+    {
+      "name": "Sporting",
+      "league": "Πορτογαλία",
+      "fan": "sporting-cp-1",
+      "player": "sporting-cp-player-version",
+      "kids": "sporting-cp-kids",
+      "retro": "sporting-cp-retro"
+    },
+    {
+      "name": "Ajax",
+      "league": "Άλλα πρωταθλήματα",
+      "fan": "ajax-man",
+      "player": "ajax-player-version",
+      "kids": "ajax-kids",
+      "retro": "ajax-retro"
+    },
+    {
+      "name": "Celtic",
+      "league": "Άλλα πρωταθλήματα",
+      "fan": "celtic-man",
+      "player": "celtic-player-version",
+      "kids": "celtic-kids",
+      "retro": "celtic-retro"
+    },
+    {
+      "name": "Boca Juniors",
+      "league": "Άλλα πρωταθλήματα",
+      "fan": "boca-juniors-man",
+      "player": "boca-juniors-player-version",
+      "retro": "boca-juniors-retro"
+    },
+    {
+      "name": "Al Nassr",
+      "league": "Άλλα πρωταθλήματα",
+      "fan": "al-nassr-1",
+      "player": "al-nassr-player-version",
+      "kids": "al-nassr-kids"
+    },
+    {
+      "name": "Inter Miami",
+      "league": "Άλλα πρωταθλήματα",
+      "fan": "inter-miami-cf-1",
+      "player": "inter-miami-cf-player-version",
+      "kids": "inter-miami"
+    },
+    {
+      "name": "Ελλάδα",
+      "league": "Εθνικές",
+      "fan": "greece-man",
+      "retro": "greece-retro"
+    },
+    {
+      "name": "Αγγλία",
+      "league": "Εθνικές",
+      "fan": "england-man",
+      "player": "england-player-version",
+      "kids": "england-kids",
+      "retro": "england-retro"
+    },
+    {
+      "name": "Γαλλία",
+      "league": "Εθνικές",
+      "fan": "france-man",
+      "player": "france-player-version",
+      "kids": "france-kids",
+      "retro": "france-retro"
+    },
+    {
+      "name": "Γερμανία",
+      "league": "Εθνικές",
+      "fan": "germany-man",
+      "player": "germany-player-version",
+      "kids": "germany-kids",
+      "retro": "germany-retro"
+    },
+    {
+      "name": "Ισπανία",
+      "league": "Εθνικές",
+      "fan": "spain-man",
+      "player": "spain-player-version",
+      "kids": "spain-kids",
+      "retro": "spain-retro"
+    },
+    {
+      "name": "Ιταλία",
+      "league": "Εθνικές",
+      "fan": "italy-man",
+      "player": "italy-player-version",
+      "kids": "italy-kids",
+      "retro": "italy-retro"
+    },
+    {
+      "name": "Πορτογαλία",
+      "league": "Εθνικές",
+      "fan": "portugal-man",
+      "player": "portugal-player-version",
+      "kids": "portugal-kids",
+      "retro": "portugal-retro"
+    },
+    {
+      "name": "Ολλανδία",
+      "league": "Εθνικές",
+      "fan": "netherlands-man",
+      "player": "netherlands-player-version",
+      "kids": "netherlands-kids",
+      "retro": "netherlands-retro"
+    },
+    {
+      "name": "Αργεντινή",
+      "league": "Εθνικές",
+      "fan": "argentina-man",
+      "player": "argentina-player-version",
+      "kids": "argentina-kids",
+      "retro": "argentina-retro"
+    },
+    {
+      "name": "Βραζιλία",
+      "league": "Εθνικές",
+      "fan": "brazil-man-1",
+      "player": "brazil-player-version",
+      "kids": "brazil-kids-1",
+      "retro": "brazil-retro"
+    }
+  ]
+}

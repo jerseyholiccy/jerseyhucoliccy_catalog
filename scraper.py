@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+"""
+Χτίζει το docs/products.json (χωρίς τιμές) από τις συλλογές του προμηθευτή.
+
+  python scraper.py              # κανονική εκτέλεση
+  python scraper.py --discover   # τυπώνει όλα τα collection slugs του site (για το config.json)
+  python scraper.py --debug arsenal-man   # σώζει το HTML μιας συλλογής στο debug.html για έλεγχο
+"""
+import csv
+import hashlib
+import json
+import re
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urljoin, urlparse
+
+import requests
+from bs4 import BeautifulSoup
+
+ROOT = Path(__file__).parent
+CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+BASE = CONFIG["base_url"].rstrip("/")
+OUT_DIR = ROOT / "docs"
+IMG_DIR = OUT_DIR / "img"
+EXTRA_CSV = ROOT / "extra.csv"
+
+session = requests.Session()
+session.headers.update({
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                  "(KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+    "Accept-Language": "en-US,en;q=0.9",
+})
+
+PLACEHOLDER_HINTS = ("img-reloading", "loading", "blank.gif", "placeholder", "data:image")
+IMG_ATTRS = ("data-src", "data-original", "data-lazy", "data-lazy-src", "lazy-src", "src")
+
+
+def get(url):
+    for attempt in range(3):
+        try:
+            r = session.get(url, timeout=30)
+            if r.status_code == 404:
+                return None
+            r.raise_for_status()
+            return r.text
+        except requests.RequestException as e:
+            print(f"  ! {url}: {e} (προσπάθεια {attempt + 1})")
+            time.sleep(3)
+    return None
+
+
+def pick_image(img):
+    if img is None:
+        return None
+    for attr in IMG_ATTRS:
+        val = img.get(attr)
+        if val and not any(h in val for h in PLACEHOLDER_HINTS):
+            return val.strip()
+    srcset = img.get("data-srcset") or img.get("srcset")
+    if srcset:
+        return re.split(r",\s+", srcset.strip())[-1].split(" ")[0]
+    return None
+
+
+def bigger(url):
+    # Τα CDN του Ueeshop δέχονται resize παράμετρο· ζητάμε 600px πλάτος.
+    return re.sub(r"w_\d+", "w_600", url) if "x-oss-process" in url else url
+
+
+def clean_title(text):
+    text = re.sub(r"\s+", " ", text or "").strip()
+    # Αφαιρεί τυχόν τιμή που κόλλησε στον τίτλο (π.χ. "$25.99", "€19").
+    text = re.sub(r"[$€£]\s?\d+[.,]?\d*", "", text).strip(" -|")
+    return text
+
+
+def parse_products(html, page_url):
+    soup = BeautifulSoup(html, "lxml")
+    found = {}
+    for a in soup.find_all("a", href=True):
+        href = a["href"]
+        if "/products/" not in href:
+            continue
+        url = urljoin(page_url, href).split("?")[0].split("#")[0]
+        img = a.find("img")
+        image = pick_image(img)
+        title = a.get("title") or (img.get("alt") if img else "") or a.get_text(" ")
+        title = clean_title(title)
+        entry = found.setdefault(url, {"url": url, "title": "", "image": None})
+        if title and len(title) > len(entry["title"]):
+            entry["title"] = title
+        if image and not entry["image"]:
+            entry["image"] = urljoin(page_url, image)
+    next_link = soup.find("a", rel="next") or soup.find("link", rel="next")
+    next_url = urljoin(page_url, next_link["href"]) if next_link and next_link.get("href") else None
+    return [p for p in found.values() if p["title"] and p["image"]], next_url
+
+
+def scrape_collection(slug):
+    items, seen = [], set()
+    url = f"{BASE}/collections/{slug}"
+    for page in range(1, CONFIG["max_pages_per_collection"] + 1):
+        html = get(url)
+        if not html:
+            break
+        products, next_url = parse_products(html, url)
+        new = [p for p in products if p["url"] not in seen]
+        if not new:
+            break
+        for p in new:
+            seen.add(p["url"])
+        items.extend(new)
+        url = next_url or f"{BASE}/collections/{slug}?page={page + 1}"
+        time.sleep(1)  # ευγένεια προς τον server
+    return items
+
+
+def save_image(url, pid):
+    IMG_DIR.mkdir(parents=True, exist_ok=True)
+    ext = Path(urlparse(url).path).suffix.lower() or ".jpg"
+    if ext not in (".jpg", ".jpeg", ".png", ".webp"):
+        ext = ".jpg"
+    dest = IMG_DIR / f"{pid}{ext}"
+    if not dest.exists():
+        try:
+            r = session.get(url, timeout=30)
+            r.raise_for_status()
+            dest.write_bytes(r.content)
+        except requests.RequestException:
+            return url
+    return f"img/{dest.name}"
+
+
+def load_extra():
+    """Χειροκίνητα προϊόντα (π.χ. από enjoyfball): extra.csv με στήλες title,team,league,version,image"""
+    if not EXTRA_CSV.exists():
+        return []
+    rows = []
+    with EXTRA_CSV.open(encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row.get("title") and row.get("image"):
+                pid = hashlib.md5(row["image"].encode()).hexdigest()[:12]
+                rows.append({
+                    "id": pid,
+                    "title": row["title"].strip(),
+                    "team": row.get("team", "").strip(),
+                    "league": row.get("league", "").strip() or "Άλλα πρωταθλήματα",
+                    "version": row.get("version", "").strip() or "Fan",
+                    "image": row["image"].strip(),
+                })
+    return rows
+
+
+def build():
+    labels = CONFIG["versions"]
+    out, seen_urls = [], set()
+    for team in CONFIG["teams"]:
+        for key, label in labels.items():
+            slug = team.get(key)
+            if not slug:
+                continue
+            print(f"→ {team['name']} / {label} ({slug})")
+            for p in scrape_collection(slug):
+                if p["url"] in seen_urls:
+                    continue
+                seen_urls.add(p["url"])
+                pid = hashlib.md5(p["url"].encode()).hexdigest()[:12]
+                image = bigger(p["image"])
+                if CONFIG.get("download_images"):
+                    image = save_image(image, pid)
+                out.append({
+                    "id": pid,
+                    "title": p["title"],
+                    "team": team["name"],
+                    "league": team["league"],
+                    "version": label,
+                    "image": image,
+                })
+            print(f"   σύνολο μέχρι τώρα: {len(out)}")
+
+    out.extend(load_extra())
+
+    if not out:
+        print("Δεν βρέθηκε κανένα προϊόν — δεν αλλάζω το products.json. Τρέξε --debug για έλεγχο.")
+        sys.exit(1)
+
+    OUT_DIR.mkdir(exist_ok=True)
+    data = {
+        "shop": CONFIG["shop_name"],
+        "instagram": CONFIG["instagram"],
+        "updated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
+        "items": out,
+    }
+    (OUT_DIR / "products.json").write_text(
+        json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"✓ Γράφτηκαν {len(out)} προϊόντα στο docs/products.json")
+
+
+def discover():
+    html = get(BASE + "/")
+    soup = BeautifulSoup(html or "", "lxml")
+    seen = {}
+    for a in soup.find_all("a", href=True):
+        m = re.search(r"/collections/([^/?#]+)", a["href"])
+        if m:
+            seen.setdefault(m.group(1), a.get("title") or a.get_text(strip=True))
+    for slug, title in sorted(seen.items()):
+        print(f"{slug:55} {title}")
+
+
+def debug(slug):
+    url = f"{BASE}/collections/{slug}"
+    html = get(url) or ""
+    (ROOT / "debug.html").write_text(html, encoding="utf-8")
+    products, next_url = parse_products(html, url)
+    print(f"Βρέθηκαν {len(products)} προϊόντα, επόμενη σελίδα: {next_url}")
+    for p in products[:10]:
+        print(" -", p["title"], "|", p["image"])
+
+
+if __name__ == "__main__":
+    if "--discover" in sys.argv:
+        discover()
+    elif "--debug" in sys.argv:
+        debug(sys.argv[sys.argv.index("--debug") + 1])
+    else:
+        build()
