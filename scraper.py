@@ -113,7 +113,7 @@ def scrape_collection(slug):
             seen.add(p["url"])
         items.extend(new)
         url = next_url or f"{BASE}/collections/{slug}?page={page + 1}"
-        time.sleep(1)  # ευγένεια προς τον server
+        time.sleep(0.7)  # ευγένεια προς τον server
     return items
 
 
@@ -153,9 +153,56 @@ def load_extra():
     return rows
 
 
+
+TEAM_STOP = re.compile(
+    r"\b(home|away|third|fourth|pre-?match|training|goalkeeper|gk|special|"
+    r"anniversary|concept|edition|jersey|kit|shirt|suit|vest|jacket|hoodie|"
+    r"sweatshirt|tracksuit|shorts|polo|windbreaker|long sleeve|kids|women|"
+    r"fan version|player version|retro|commemorative|limited)\b", re.I)
+
+
+def guess_version(title):
+    t = title.lower()
+    if "kid" in t or "child" in t or "baby" in t:
+        return "Παιδικά"
+    if "women" in t or "woman" in t or "female" in t:
+        return "Γυναικεία"
+    if "retro" in t or re.search(r"\b(19[5-9]\d|200\d|201[0-9])\b", t):
+        return "Retro"
+    if "player" in t:
+        return "Player"
+    return "Fan"
+
+
+def guess_team(title):
+    t = re.sub(r"^\s*(retro\s+)?", "", title, flags=re.I)
+    t = re.sub(r"^\s*\d{2,4}(\s*[/-]\s*\d{2,4})?\s*", "", t)
+    t = re.sub(r"^\s*(retro\s+)?", "", t, flags=re.I)
+    m = TEAM_STOP.search(t)
+    team = t[:m.start()] if m else t
+    team = re.sub(r"\s+", " ", team).strip(" -|,")
+    return team or "Άλλα"
+
+
 def build():
     labels = CONFIG["versions"]
     out, seen_urls = [], set()
+
+    for col in CONFIG.get("collections", []):
+        print(f"→ {col['league']} ({col['slug']})")
+        for p in scrape_collection(col["slug"]):
+            if p["url"] in seen_urls:
+                continue
+            seen_urls.add(p["url"])
+            pid = hashlib.md5(p["url"].encode()).hexdigest()[:12]
+            image = bigger(p["image"])
+            if CONFIG.get("download_images"):
+                image = save_image(image, pid)
+            out.append({"id": pid, "title": p["title"],
+                        "team": col.get("team") or guess_team(p["title"]),
+                        "league": col["league"], "version": guess_version(p["title"]),
+                        "image": image})
+        print(f"   σύνολο μέχρι τώρα: {len(out)}")
     for team in CONFIG["teams"]:
         for key, label in labels.items():
             slug = team.get(key)
