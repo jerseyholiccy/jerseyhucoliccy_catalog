@@ -97,7 +97,7 @@ main{padding:22px 0 90px}
 
 /* ---------- modal ---------- */
 dialog{border:1px solid var(--line);padding:0;border-radius:18px;background:var(--surface);color:var(--text);
-  width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+  width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto}
 dialog::backdrop{background:rgba(5,4,3,.78);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .dlg img{width:100%;aspect-ratio:1;object-fit:contain;background:#ECE8E1}
 .dlg .body{padding:18px 20px 22px;display:grid;gap:6px}
@@ -109,6 +109,33 @@ dialog::backdrop{background:rgba(5,4,3,.78);-webkit-backdrop-filter:blur(4px);ba
 .close{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
   background:rgba(14,13,11,.85);color:var(--text);cursor:pointer;font-size:22px;line-height:1}
 .hint{font-size:13px;color:var(--muted);text-align:center;min-height:1.2em}
+
+
+/* ---------- order form ---------- */
+.actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+@media (min-width:420px){.actions{grid-template-columns:1fr 1fr}}
+.actions .cta{margin-top:0}
+.ghost{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--gold);color:var(--gold-hi);
+  background:transparent;border-radius:12px;padding:13px;font-weight:600;cursor:pointer;text-decoration:none}
+.ghost:hover{background:rgba(214,185,126,.1)}
+.ghost svg{width:20px;height:20px}
+.order{display:grid;gap:14px;margin-top:6px;border-top:1px solid var(--line);padding-top:16px}
+.order[hidden],.done[hidden],.actions[hidden]{display:none}
+.order h3{margin:0;font:italic 800 26px/1 var(--display);color:var(--gold)}
+.field{display:grid;gap:6px}
+.field>span{font-size:13px;color:var(--muted)}
+.field>span b{color:var(--gold-hi);font-weight:600}
+.field input,.field textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--text)}
+.field input:focus,.field textarea:focus{border-color:var(--gold);outline:none}
+.field textarea{min-height:70px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px;color:var(--text)}
+.opt[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:#F0A08A;font-size:13px;min-height:1em}
+.done{display:grid;gap:10px;text-align:center;padding:8px 0}
+.done h3{margin:0;font:italic 800 28px/1.1 var(--display);color:var(--gold)}
+.done p{margin:0;color:var(--muted)}
 
 /* ---------- floating IG + footer ---------- */
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;
@@ -168,10 +195,32 @@ footer a{color:var(--gold-hi)}
       <div class="team" id="dTeam"></div>
       <div id="dTitle"></div>
       <span class="tag" id="dTag"></span>
-      <a class="cta" id="dCta" href="#" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-        Ρώτα για αυτή στο Instagram
-      </a>
+      <div class="actions" id="actions">
+        <button class="cta" id="dOrder" type="button">Παράγγειλε</button>
+        <a class="ghost" id="dCta" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          Ρώτα στο Instagram
+        </a>
+      </div>
+      <form class="order" id="order" hidden novalidate>
+        <h3>Παραγγελία</h3>
+        <div class="field"><span>Μέγεθος <b>*</b></span><div class="opts" id="sizes" role="group" aria-label="Μέγεθος"></div></div>
+        <label class="field"><span>Όνομα &amp; αριθμός στην πλάτη (προαιρετικό)</span><input id="oPrint" maxlength="40" placeholder="π.χ. RONALDO 7"></label>
+        <label class="field"><span>Ονοματεπώνυμο <b>*</b></span><input id="oName" autocomplete="name" maxlength="80"></label>
+        <div class="two">
+          <label class="field"><span>Τηλέφωνο <b>*</b></span><input id="oPhone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="99 123456"></label>
+          <label class="field"><span>Πόλη / Περιοχή <b>*</b></span><input id="oCity" autocomplete="address-level2" maxlength="60" placeholder="π.χ. Λευκωσία"></label>
+        </div>
+        <div class="field"><span>Τρόπος πληρωμής <b>*</b></span><div class="opts" id="pays" role="group" aria-label="Πληρωμή"></div></div>
+        <label class="field"><span>Σημειώσεις (προαιρετικό)</span><textarea id="oNotes" maxlength="400" placeholder="π.χ. θέλω και patch Champions League"></textarea></label>
+        <div class="err" id="oErr" aria-live="polite"></div>
+        <button class="cta" type="submit">Στείλε παραγγελία</button>
+      </form>
+      <div class="done" id="done" hidden>
+        <h3>Η παραγγελία στάλθηκε!</h3>
+        <p>Θα σου απαντήσουμε σύντομα με τιμή και διαθεσιμότητα.</p>
+        <a class="ghost" id="waAgain" href="#" target="_blank" rel="noopener">Δεν άνοιξε το WhatsApp; Πάτα εδώ</a>
+      </div>
       <div class="hint" id="dHint" aria-live="polite"></div>
     </div>
   </div>
@@ -242,6 +291,8 @@ function open(item) {
   $("dTitle").textContent = item.title;
   $("dTag").textContent = item.version;
   $("dHint").textContent = "";
+  current = item;
+  $("actions").hidden = false; $("order").hidden = true; $("done").hidden = true;
   $("dlg").showModal();
   $("dCta").onclick = async () => {
     const msg = `Γεια! Ενδιαφέρομαι για: ${item.title} (${item.version}). Τι μεγέθη έχεις;`;
@@ -249,6 +300,49 @@ function open(item) {
     catch { $("dHint").textContent = `Γράψε μας: ${item.title}`; }
   };
 }
+
+const ORDER = { whatsapp: "35799393214", email: "jerseyholiccy@gmail.com" };
+const SIZES = ["S", "M", "L", "XL", "2XL", "3XL", "4XL"];
+const KID_SIZES = ["16 (3-4 ετών)", "18 (4-5)", "20 (5-6)", "22 (6-7)", "24 (8-9)", "26 (10-11)", "28 (12-13)"];
+const PAYS = ["Revolut", "Τραπεζική μεταφορά", "Αντικαταβολή"];
+let current = null, pick = { size: "", pay: "" };
+const store = { get(k){ try { return localStorage.getItem(k) || ""; } catch { return ""; } },
+                set(k,v){ try { localStorage.setItem(k, v); } catch {} } };
+function opts(el, list, key) {
+  el.innerHTML = list.map(v => `<button type="button" class="opt" data-v="${esc(v)}" aria-pressed="${pick[key] === v}">${esc(v)}</button>`).join("");
+  el.onclick = e => { const b = e.target.closest(".opt"); if (!b) return; pick[key] = b.dataset.v; opts(el, list, key); };
+}
+function showOrder() {
+  $("actions").hidden = true; $("order").hidden = false; $("done").hidden = true; $("oErr").textContent = "";
+  pick = { size: "", pay: store.get("jh_pay") };
+  opts($("sizes"), current.version === "Παιδικά" ? KID_SIZES : SIZES, "size");
+  opts($("pays"), PAYS, "pay");
+  $("oName").value = store.get("jh_name"); $("oPhone").value = store.get("jh_phone"); $("oCity").value = store.get("jh_city");
+  $("oPrint").value = ""; $("oNotes").value = "";
+  $("order").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+$("dOrder").onclick = showOrder;
+$("order").onsubmit = e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim();
+  const name = v("oName"), phone = v("oPhone"), city = v("oCity");
+  if (!pick.size) return $("oErr").textContent = "Διάλεξε μέγεθος.";
+  if (!name || !phone || !city) return $("oErr").textContent = "Συμπλήρωσε όνομα, τηλέφωνο και πόλη.";
+  if (phone.replace(/\D/g, "").length < 8) return $("oErr").textContent = "Έλεγξε το τηλέφωνο.";
+  if (!pick.pay) return $("oErr").textContent = "Διάλεξε τρόπο πληρωμής.";
+  store.set("jh_name", name); store.set("jh_phone", phone); store.set("jh_city", city); store.set("jh_pay", pick.pay);
+  const it = current, print = v("oPrint"), notes = v("oNotes");
+  const lines = ["🛒 Νέα παραγγελία – Jerseyholic CY", `Φανέλα: ${it.title}`, `Τύπος: ${it.version}`, `Μέγεθος: ${pick.size}`,
+    print ? `Όνομα/αριθμός: ${print}` : null, `Πελάτης: ${name}`, `Τηλέφωνο: ${phone}`, `Πόλη: ${city}`, `Πληρωμή: ${pick.pay}`,
+    notes ? `Σημειώσεις: ${notes}` : null, `Φωτογραφία: ${it.image}`].filter(Boolean);
+  const wa = `https://wa.me/${ORDER.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+  const body = new URLSearchParams({ _subject: `Παραγγελία: ${it.team} (${pick.size}) – ${name}`, _template: "table", _captcha: "false",
+    "Φανέλα": it.title, "Τύπος": it.version, "Μέγεθος": pick.size, "Όνομα/αριθμός": print || "-",
+    "Πελάτης": name, "Τηλέφωνο": phone, "Πόλη": city, "Πληρωμή": pick.pay, "Σημειώσεις": notes || "-", "Φωτογραφία": it.image });
+  try { fetch(`https://formsubmit.co/ajax/${ORDER.email}`, { method: "POST", body, mode: "no-cors", keepalive: true }); } catch {}
+  $("order").hidden = true; $("done").hidden = false; $("waAgain").href = wa;
+  setTimeout(() => { window.location.href = wa; }, 400);
+};
 
 $("grid").onclick = e => {
   const c = e.target.closest(".card"); if (!c) return;
