@@ -155,15 +155,41 @@ def load_extra():
 
 
 TEAM_STOP = re.compile(
-    r"\b(home|away|third|fourth|pre-?match|training|goalkeeper|gk|special|"
+    r"(\b(home|away|third|fourth|pre-?match|training|goalkeeper|gk|special|"
     r"anniversary|concept|edition|jersey|kit|shirt|suit|vest|jacket|hoodie|"
-    r"sweatshirt|tracksuit|shorts|polo|windbreaker|long sleeve|kids|women|"
-    r"fan version|player version|retro|commemorative|limited)\b", re.I)
+    r"sweatshirt|tracksuit|shorts|polo|windbreaker|long sleeve|short sleeve|kids|women|"
+    r"fan version|player version|retro|commemorative|limited|world cup|euro cup|euro|"
+    r"copa america|full[- ]zip|reversible|casual|baseball|second|season|leisure|"
+    r"ucl|champions|champions league|european cup|fa cup|final|terrace icons|"
+    r"oktoberfest|avengers|lv|snake|china knot|hollywood|night|soccer|men'?s|"
+    r"black|white|green|blue|pink|yellow|lake green|navy|gold|purple|"
+    r"\d+(st|nd|rd|th)|\d-star|\d{4})\b|\bx\b|✖|#\d|\()", re.I)
+
+TEAM_PREFIX = re.compile(r"^(unisex|youth|men'?s|women'?s|adidas|nike|puma|world cup|copa am[eé]rica)\s+", re.I)
+
+NBA_TEAMS = [
+    "Atlanta Hawks", "Boston Celtics", "Brooklyn Nets", "Charlotte Hornets", "Chicago Bulls",
+    "Cleveland Cavaliers", "Dallas Mavericks", "Denver Nuggets", "Detroit Pistons",
+    "Golden State Warriors", "Houston Rockets", "Indiana Pacers", "Los Angeles Clippers",
+    "LA Clippers", "Los Angeles Lakers", "Memphis Grizzlies", "Miami Heat", "Milwaukee Bucks",
+    "Minnesota Timberwolves", "New Orleans Pelicans", "New York Knicks", "Oklahoma City Thunder",
+    "Orlando Magic", "Philadelphia 76ers", "Phoenix Suns", "Portland Trail Blazers",
+    "Sacramento Kings", "San Antonio Spurs", "Toronto Raptors", "Utah Jazz", "Washington Wizards",
+]
+
+TEAM_ALIASES = {
+    "Bayern": "Bayern Munich", "Paris Saint-Germain": "PSG", "Inter Miami CF": "Inter Miami",
+    "Inter Miami FC": "Inter Miami", "Galatasaray S.K.": "Galatasaray", "Parma Calcio 1913": "Parma Calcio",
+    "Villarreal CF": "Villarreal", "VFB Stuttgart": "Stuttgart", "UD Las Palmas": "Las Palmas",
+    "Roma": "AS Roma", "Lyon": "Olympique Lyonnais", "LA Clippers": "Los Angeles Clippers",
+    "Messi": "Argentina", "Maradona": "Argentina", "Ronaldo": "Portugal",
+    "Paris": "Paris FC", "Inter Milan Second": "Inter Milan",
+}
 
 
 def guess_version(title):
     t = title.lower()
-    if "kid" in t or "child" in t or "baby" in t:
+    if "kid" in t or "child" in t or "baby" in t or "youth" in t:
         return "Παιδικά"
     if "women" in t or "woman" in t or "female" in t:
         return "Γυναικεία"
@@ -175,13 +201,47 @@ def guess_version(title):
 
 
 def guess_team(title):
+    if re.search(r"\b(cleats|boots)\b", title, re.I):
+        return "Παπούτσια"
+    for nba in NBA_TEAMS:
+        if nba.lower() in title.lower():
+            return TEAM_ALIASES.get(nba, nba)
     t = re.sub(r"^\s*(retro\s+)?", "", title, flags=re.I)
     t = re.sub(r"^\s*\d{2,4}(\s*[/-]\s*\d{2,4})?\s*", "", t)
     t = re.sub(r"^\s*(retro\s+)?", "", t, flags=re.I)
+    for _ in range(3):
+        t = TEAM_PREFIX.sub("", t)
     m = TEAM_STOP.search(t)
     team = t[:m.start()] if m else t
-    team = re.sub(r"\s+", " ", team).strip(" -|,")
-    return team or "Άλλα"
+    team = re.sub(r"\s+", " ", team).strip(" -|,.&")
+    return TEAM_ALIASES.get(team, team) or "Άλλα"
+
+
+def merge_teams(items):
+    """Ενώνει παραλλαγές («Juventus Del Piero» → «Juventus») και βρίσκει ομάδα για όσα έμειναν «Άλλα»."""
+    from collections import Counter
+    counts = Counter(i["team"] for i in items)
+    generic = {"FC", "New York", "Real", "Club", "Inter", "Paris", "Los Angeles", "Άλλα", "Παπούτσια"}
+    known = {n for n, c in counts.items() if c >= 2 and n not in generic}
+    nba = set(NBA_TEAMS) | set(TEAM_ALIASES.values())
+
+    def base(name):
+        if name in nba:
+            return name
+        words = name.split()
+        for n in range(1, len(words)):
+            cand = " ".join(words[:n])
+            if cand in known:
+                return cand
+        return name
+
+    for i in items:
+        team = base(i["team"])
+        if team == "Άλλα":
+            hits = [k for k in known if re.search(rf"\b{re.escape(k)}\b", i["title"], re.I)]
+            team = max(hits, key=len) if hits else team
+        i["team"] = TEAM_ALIASES.get(team, team)
+    return items
 
 
 def build():
@@ -228,6 +288,7 @@ def build():
             print(f"   σύνολο μέχρι τώρα: {len(out)}")
 
     out.extend(load_extra())
+    merge_teams(out)
 
     if not out:
         print("Δεν βρέθηκε κανένα προϊόν — δεν αλλάζω το products.json. Τρέξε --debug για έλεγχο.")
