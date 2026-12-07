@@ -182,6 +182,45 @@ dialog::backdrop{background:rgba(5,4,3,.78);-webkit-backdrop-filter:blur(4px);ba
 .badge{background:var(--gold-ink);color:var(--gold-hi);border-radius:999px;font-size:12px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
 .bump{animation:bump .4s}
 @keyframes bump{40%{transform:scale(1.12)}}
+
+/* ---------- info links, deliveries strip, info dialogs ---------- */
+.infolinks{position:relative;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.infolinks button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-2);background:rgba(23,21,15,.7);color:var(--gold-hi);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.infolinks button:hover{border-color:var(--gold);background:rgba(214,185,126,.08)}
+.infolinks svg{width:17px;height:17px}
+.deliv{padding:4px 0 22px}
+.deliv .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.deliv h2{margin:0;white-space:nowrap;font:italic 800 26px/1 var(--display);color:var(--gold)}
+.deliv .hd span{font-size:13px;color:var(--muted)}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:none;width:132px;aspect-ratio:4/5;border-radius:12px;overflow:hidden;border:1px solid var(--line);padding:0;cursor:pointer;scroll-snap-align:start;background:var(--surface);position:relative}
+@media (min-width:720px){.strip button{width:168px}}
+.strip img{width:100%;height:100%;object-fit:cover}
+.strip button::after{content:"✓ Παραδόθηκε";position:absolute;left:6px;bottom:6px;font-size:10.5px;font-weight:700;color:var(--gold-ink);background:var(--gold);border-radius:999px;padding:2px 7px}
+#lb{width:min(520px,calc(100vw - 20px))}
+#lb img{width:100%;max-height:72dvh;object-fit:contain;background:#000}
+.lbbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
+.lbbar p{margin:0;font:italic 800 22px/1.1 var(--display);color:var(--gold)}
+.lbbar small{display:block;font:500 12.5px/1.3 var(--body);color:var(--muted);margin-top:3px}
+.lbnav{display:flex;gap:6px}
+.lbnav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);background:none;color:var(--gold-hi);font-size:20px;cursor:pointer}
+.info .body{gap:12px}
+.info h2{margin:0;font:italic 800 32px/1 var(--display);color:var(--gold)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.tbl th{font-size:12px;font-weight:600;color:var(--muted);text-align:center;padding:8px 4px;border-bottom:1px solid var(--line-2)}
+.tbl td{text-align:center;padding:9px 5px;border-bottom:1px solid var(--line);white-space:nowrap}
+@media (max-width:420px){.tbl{font-size:13px}.tbl th{font-size:11px}}
+.tbl td:first-child{font-weight:700;color:var(--gold-hi)}
+.faq details{border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.faq details+details{margin-top:8px}
+.faq summary{cursor:pointer;padding:13px 40px 13px 14px;font-weight:600;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--gold-hi);font-size:20px}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0;padding:0 14px 14px;color:var(--muted);font-size:14.5px}
+.sizelink{background:none;border:none;color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px;font-size:13px;cursor:pointer;padding:0;margin-left:8px}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:20;
   background:var(--text);color:var(--gold-ink);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;transition:.25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -202,7 +241,17 @@ footer small{color:var(--dim)}
     <li><b>Βάλ' τη</b>στο καλάθι</li>
     <li><b>Στείλε</b>στο WhatsApp, σου λέμε τιμή</li>
   </ol>
+  <div class="infolinks">
+    <button type="button" data-open="deliv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4V7Z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>Παραλαβές</button>
+    <button type="button" data-open="sizesDlg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21l-4-4Z"/><path d="m7 13 2 2m1-5 2 2m1-5 2 2"/></svg>Μεγέθη</button>
+    <button type="button" data-open="faqDlg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Συχνές ερωτήσεις</button>
+  </div>
 </header>
+
+<section class="deliv wrap" id="deliv" aria-labelledby="delivH">
+  <div class="hd"><h2 id="delivH">Παραλαβές πελατών</h2><span>Πραγματικές φωτογραφίες</span></div>
+  <div class="strip" id="strip"></div>
+</section>
 
 <div class="bar">
   <div class="wrap">
@@ -249,7 +298,7 @@ footer small{color:var(--dim)}
   <img class="pimg" id="pImg" alt="">
   <div class="body">
     <div class="ptitle"><div class="team" id="pTeam"></div><p id="pTitle"></p><span class="tag" id="pTag"></span></div>
-    <fieldset class="field"><legend>Μέγεθος <b>*</b></legend><div class="opts" id="sizes"></div><p class="note" id="sizeNote" hidden></p></fieldset>
+    <fieldset class="field"><legend>Μέγεθος <b>*</b><button type="button" class="sizelink" data-open="sizesDlg">Οδηγός μεγεθών</button></legend><div class="opts" id="sizes"></div><p class="note" id="sizeNote" hidden></p></fieldset>
     <label class="field"><span>Όνομα &amp; αριθμός στην πλάτη (προαιρετικό)</span><input id="pPrint" maxlength="30" placeholder="π.χ. RONALDO 7" autocapitalize="characters"></label>
     <div class="field"><span>Ποσότητα</span><div class="qty"><button type="button" id="qMinus" aria-label="Λιγότερα">−</button><output id="qVal">1</output><button type="button" id="qPlus" aria-label="Περισσότερα">+</button></div></div>
     <p class="err" id="pErr" aria-live="polite"></p>
@@ -267,6 +316,44 @@ footer small{color:var(--dim)}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Έχεις ερώτηση; Instagram
       </a>
     </div>
+  </div>
+</dialog>
+
+<!-- lightbox -->
+<dialog id="lb" aria-label="Φωτογραφία παραλαβής">
+  <button class="x" data-close aria-label="Κλείσιμο">×</button>
+  <img id="lbImg" alt="">
+  <div class="lbbar"><p id="lbCap"></p><div class="lbnav"><button type="button" id="lbPrev" aria-label="Προηγούμενη">‹</button><button type="button" id="lbNext" aria-label="Επόμενη">›</button></div></div>
+</dialog>
+
+<!-- size guide -->
+<dialog id="sizesDlg" class="info" aria-labelledby="szH">
+  <button class="x" data-close aria-label="Κλείσιμο">×</button>
+  <div class="body">
+    <h2 id="szH">Οδηγός μεγεθών</h2>
+    <p class="note">Οι διαστάσεις είναι της φανέλας σε εκατοστά. Μπορεί να διαφέρουν 1–2 cm. Αν είσαι ανάμεσα σε δύο μεγέθη, πάρε το μεγαλύτερο.</p>
+    <div class="tabs" id="szTabs"></div>
+    <div id="szTable" style="overflow-x:auto"></div>
+    <p class="note" id="szNote"></p>
+    <a class="ghost" id="szAsk" href="https://www.instagram.com/jerseyholiccy/" target="_blank" rel="noopener">Δεν είσαι σίγουρος; Στείλε μας ύψος & κιλά</a>
+  </div>
+</dialog>
+
+<!-- FAQ -->
+<dialog id="faqDlg" class="info" aria-labelledby="faqH">
+  <button class="x" data-close aria-label="Κλείσιμο">×</button>
+  <div class="body faq">
+    <h2 id="faqH">Συχνές ερωτήσεις</h2>
+    <div>
+      <details open><summary>Πώς παραγγέλνω;</summary><p>Διαλέγεις φανέλα και μέγεθος, τη βάζεις στο καλάθι και στέλνεις την παραγγελία στο WhatsApp. Σου απαντάμε με τιμή και διαθεσιμότητα και, αφού συμφωνήσεις, προχωράμε.</p></details>
+      <details><summary>Σε πόσο καιρό έρχεται;</summary><p>Συνήθως σε 15–23 μέρες από την πληρωμή, ανάλογα με τη φανέλα.</p></details>
+      <details><summary>Πώς πληρώνω;</summary><p>Η πληρωμή γίνεται προκαταβολικά με Revolut ή τραπεζική μεταφορά, αφού σου επιβεβαιώσουμε τιμή και διαθεσιμότητα.</p></details>
+      <details><summary>Πόσο κοστίζει η αποστολή;</summary><p>Το κόστος αποστολής σου το λέμε μαζί με την τιμή και πληρώνεται μαζί με την παραγγελία. Παραδίδουμε σε όλη την Κύπρο.</p></details>
+      <details><summary>Μπορώ να βάλω όνομα και αριθμό;</summary><p>Ναι, όποιο όνομα και αριθμό θέλεις. Υπάρχει επιπλέον χρέωση, που σου τη λέμε μαζί με την τιμή.</p></details>
+      <details><summary>Αν δεν μου κάνει το μέγεθος;</summary><p>Κάθε φανέλα παραγγέλνεται ειδικά για σένα, γι' αυτό δεν γίνονται αλλαγές μεγέθους. Δες πρώτα τον οδηγό μεγεθών ή στείλε μας ύψος και κιλά και σε βοηθάμε να διαλέξεις.</p></details>
+      <details><summary>Ποια η διαφορά Fan και Player;</summary><p>Η Fan έχει κανονική, πιο άνετη εφαρμογή. Η Player είναι πιο στενή (slim fit), όπως αυτές που φορούν οι παίκτες. Αν σου αρέσει πιο άνετη, στην Player πάρε ένα νούμερο πάνω.</p></details>
+    </div>
+    <button class="ghost" type="button" data-open="sizesDlg">Δες τον οδηγό μεγεθών</button>
   </div>
 </dialog>
 
@@ -310,8 +397,9 @@ footer small{color:var(--dim)}
 "use strict";
 const ORDER = { whatsapp: "35799393214", email: "jerseyholiccy@gmail.com" };
 const SIZES = ["S", "M", "L", "XL", "2XL", "3XL", "4XL"];
+const SIZES_SLIM = ["S", "M", "L", "XL", "2XL"];
 const KID_SIZES = ["16 (3-4 ετών)", "18 (4-5)", "20 (5-6)", "22 (6-7)", "24 (8-9)", "26 (10-11)", "28 (12-13)"];
-const PAYS = ["Revolut", "Τραπεζική μεταφορά", "Αντικαταβολή"];
+const PAYS = ["Revolut", "Τραπεζική μεταφορά"];
 const PAGE = 48, COOLDOWN = 60000, MAX_LINES = 20;
 
 const state = { items: [], byId: new Map(), league: "", version: "", team: "", q: "", shown: PAGE, ig: "jerseyholiccy" };
@@ -411,7 +499,7 @@ function openProduct(item, push = true) {
   $("pImg").src = item.image; $("pImg").alt = item.title;
   $("pTeam").textContent = item.team; $("pTitle").textContent = item.title; $("pTag").textContent = item.version;
   $("pPrint").value = ""; $("qVal").textContent = "1"; $("pErr").textContent = "";
-  opts($("sizes"), item.version === "Παιδικά" ? KID_SIZES : SIZES, "size");
+  opts($("sizes"), item.version === "Παιδικά" ? KID_SIZES : (item.version === "Player" || item.version === "Γυναικεία") ? SIZES_SLIM : SIZES, "size");
   const note = item.version === "Player" ? "Οι Player φανέλες είναι πιο εφαρμοστές. Αν σου αρέσει πιο άνετη, πάρε ένα νούμερο πάνω."
     : item.version === "Παιδικά" ? "Το νούμερο αντιστοιχεί περίπου στην ηλικία σε παρένθεση." : "";
   $("sizeNote").textContent = note; $("sizeNote").hidden = !note;
@@ -509,6 +597,55 @@ $("order").onsubmit = e => {
   $("cTitle").textContent = "Ευχαριστούμε!";
   setTimeout(() => { location.href = wa; }, 500);
 };
+
+/* ---------- deliveries, size guide ---------- */
+const DELIV = [
+  ["Arsenal · Henry 14", "Retro"], ["Liverpool", ""], ["Liverpool", "Με όνομα και αριθμό"], ["Manchester United", ""],
+  ["Man United Retro", "Umbro"], ["Man United · Rooney 8", "Retro"], ["Arsenal Retro", "JVC"], ["Man United Blue", ""],
+  ["AS Roma", ""], ["AS Roma", ""], ["Roma · Totti 10", ""], ["Manchester United", ""], ["Martínez 6", "Με όνομα και αριθμό"],
+].map(([cap, sub], i) => ({ src: `p${String(i + 1).padStart(2, "0")}.webp`, cap, sub }));
+$("strip").innerHTML = DELIV.map((d, i) => `<button type="button" data-i="${i}" aria-label="${esc(d.cap)}"><img src="${d.src}" alt="${esc(d.cap)}" loading="lazy" decoding="async" width="168" height="210"></button>`).join("");
+let lbI = 0;
+function showLb(i) {
+  lbI = (i + DELIV.length) % DELIV.length; const d = DELIV[lbI];
+  $("lbImg").src = d.src; $("lbImg").alt = d.cap;
+  $("lbCap").innerHTML = `${esc(d.cap)}<small>✓ Παραδόθηκε σε πελάτη${d.sub ? " · " + esc(d.sub) : ""}</small>`;
+  if (!$("lb").open) $("lb").showModal();
+}
+$("strip").onclick = e => { const b = e.target.closest("button"); if (b) showLb(+b.dataset.i); };
+$("lbPrev").onclick = () => showLb(lbI - 1);
+$("lbNext").onclick = () => showLb(lbI + 1);
+$("lb").addEventListener("keydown", e => { if (e.key === "ArrowLeft") showLb(lbI - 1); if (e.key === "ArrowRight") showLb(lbI + 1); });
+
+const SIZE_GUIDE = {
+  "Fan": { head: ["Μέγεθος", "Μήκος", "Στήθος", "Ύψος", "Κιλά"], note: "Κανονική, πιο άνετη εφαρμογή.", rows: [
+    ["S", 72, 102, "165–175", "50–70"], ["M", 75, 106, "170–175", "70–75"], ["L", 78, 112, "170–180", "70–80"], ["XL", 80, 118, "180–190", "80–95"],
+    ["2XL", 83, 122, "180–195", "95–100"], ["3XL", 85, 126, "180–200", "95–100"], ["4XL", 88, 128, "180–200", "100–120"]] },
+  "Player": { head: ["Μέγεθος", "Μήκος", "Ώμοι", "Στήθος", "Ύψος", "Κιλά"], note: "Στενή εφαρμογή (slim fit). Αν θες πιο άνετη, πάρε ένα νούμερο πάνω.", rows: [
+    ["S", 68, 40.5, 92, "160–170", "48–58"], ["M", 70, 42, 96, "170–175", "58–65"], ["L", 72, 44, 100, "175–180", "65–70"],
+    ["XL", 74, 46, 104, "180–185", "70–80"], ["2XL", 76, 48, 108, "185–190", "80–90"]] },
+  "Παιδικά": { head: ["Μέγεθος", "Ύψος παιδιού", "Ηλικία", "Μήκος", "Πλάτος"], note: "Διάλεξε με βάση το ύψος του παιδιού, είναι πιο ακριβές από την ηλικία.", rows: [
+    ["16", "95–105", "3–4", 44, 35], ["18", "105–115", "4–5", 47, 37], ["20", "115–125", "5–6", 50, 39], ["22", "125–135", "6–7", 53, 41],
+    ["24", "135–145", "8–9", 56, 43], ["26", "145–155", "10–11", 62, 47], ["28", "155–165", "12–13", 62, 47]] },
+  "Γυναικεία": { head: ["Μέγεθος", "Ύψος", "Πλάτος", "Μήκος"], note: "", rows: [
+    ["S", "150–160", "40–41", "61–63"], ["M", "160–165", "41–44", "63–66"], ["L", "165–170", "44–47", "66–69"],
+    ["XL", "170–175", "47–50", "69–71"], ["2XL", "175–180", "50–53", "71–73"]] },
+};
+let szTab = "Fan";
+function paintSizes() {
+  $("szTabs").innerHTML = Object.keys(SIZE_GUIDE).map(k => `<button type="button" class="chip" data-k="${k}" aria-pressed="${k === szTab}">${k}</button>`).join("");
+  const g = SIZE_GUIDE[szTab];
+  $("szTable").innerHTML = `<table class="tbl"><thead><tr>${g.head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${g.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  $("szNote").textContent = g.note; $("szNote").hidden = !g.note;
+}
+$("szTabs").onclick = e => { const b = e.target.closest("[data-k]"); if (b) { szTab = b.dataset.k; paintSizes(); } };
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-open]"); if (!b) return;
+  const id = b.dataset.open;
+  if (id === "deliv") { $("deliv").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  if (id === "sizesDlg") { szTab = current && $("dlg").open && SIZE_GUIDE[current.version] ? current.version : szTab; paintSizes(); }
+  const d = $(id); if (d && !d.open) d.showModal();
+});
 
 /* ---------- wiring ---------- */
 document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
