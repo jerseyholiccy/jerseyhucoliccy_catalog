@@ -228,12 +228,12 @@ footer small{color:var(--dim)}
 </main>
 
 <footer class="wrap">
-  <span>Δεν βρίσκεις αυτό που θέλεις; <a id="igFoot" href="https://ig.me/m/jerseyholiccy" target="_blank" rel="noopener">Στείλε μας μήνυμα</a> και το βρίσκουμε.</span>
+  <span>Δεν βρίσκεις αυτό που θέλεις; <a id="igFoot" href="https://www.instagram.com/jerseyholiccy/" target="_blank" rel="noopener">Στείλε μας μήνυμα</a> και το βρίσκουμε.</span>
   <small>Instagram <a href="https://instagram.com/jerseyholiccy" target="_blank" rel="noopener">@jerseyholiccy</a> · Κύπρος</small>
 </footer>
 
 <div class="fabs">
-  <a class="fab" id="fabIg" href="https://ig.me/m/jerseyholiccy" target="_blank" rel="noopener" aria-label="Μήνυμα στο Instagram">
+  <a class="fab" id="fabIg" href="https://www.instagram.com/jerseyholiccy/" target="_blank" rel="noopener" aria-label="Instagram">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
   </a>
   <button class="fab main" id="fabCart" type="button" hidden aria-label="Καλάθι">
@@ -263,7 +263,7 @@ footer small{color:var(--dim)}
       </button>
     </div>
     <div class="links">
-      <a id="pIg" href="https://ig.me/m/jerseyholiccy" target="_blank" rel="noopener">
+      <a id="pIg" href="https://www.instagram.com/jerseyholiccy/" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Έχεις ερώτηση; Instagram
       </a>
     </div>
@@ -396,7 +396,7 @@ function render() {
   $("reset").hidden = !(state.league || state.version || state.team || state.q);
   $("more").hidden = list.length <= state.shown;
   const empty = $("empty"); empty.hidden = list.length > 0;
-  if (!list.length) empty.innerHTML = `Καμία φανέλα με αυτά τα φίλτρα. Δοκίμασε άλλη αναζήτηση ή <a href="https://ig.me/m/${esc(state.ig)}" target="_blank" rel="noopener">ρώτα μας στο Instagram</a>, μπορεί να τη βρούμε.`;
+  if (!list.length) empty.innerHTML = `Καμία φανέλα με αυτά τα φίλτρα. Δοκίμασε άλλη αναζήτηση ή <a href="https://www.instagram.com/${esc(state.ig)}/" target="_blank" rel="noopener">ρώτα μας στο Instagram</a>, μπορεί να τη βρούμε.`;
 }
 function update() { refreshFilters(); render(); writeUrl(); }
 
@@ -415,7 +415,7 @@ function openProduct(item, push = true) {
   const note = item.version === "Player" ? "Οι Player φανέλες είναι πιο εφαρμοστές. Αν σου αρέσει πιο άνετη, πάρε ένα νούμερο πάνω."
     : item.version === "Παιδικά" ? "Το νούμερο αντιστοιχεί περίπου στην ηλικία σε παρένθεση." : "";
   $("sizeNote").textContent = note; $("sizeNote").hidden = !note;
-  $("pIg").href = `https://ig.me/m/${state.ig}`;
+  $("pIg").href = `https://www.instagram.com/${state.ig}/`;
   if (push) history.replaceState(null, "", location.pathname + location.search + "#p=" + item.id);
   if (!$("dlg").open) $("dlg").showModal();
   $("dlg").scrollTop = 0;
