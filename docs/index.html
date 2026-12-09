@@ -32,7 +32,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 var(--body);
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--text);font:16px/1.5 var(--body);
   padding-bottom:env(safe-area-inset-bottom,0px);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -229,6 +229,68 @@ dialog::backdrop{background:rgba(5,4,3,.78);-webkit-backdrop-filter:blur(4px);ba
 .fres b{font:italic 800 34px/1 var(--display);color:var(--gold-hi);margin-left:6px;vertical-align:-4px}
 .fres .cta{padding:10px 14px;font-size:14px}
 .sizelink{background:none;border:none;color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px;font-size:13px;cursor:pointer;padding:0;margin-left:8px}
+
+/* ---------- animated hero ---------- */
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
+.hero>*:not(#fx){position:relative;z-index:1}
+.logo-wrap{position:relative;width:clamp(140px,36vw,200px);margin:0 auto}
+.logo-wrap .logo{width:100%}
+.logo-wrap::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,240,200,.55) 50%,transparent 65%) no-repeat;background-size:250% 100%;background-position:150% 0;
+  -webkit-mask:radial-gradient(circle,#000 68%,transparent 70%);mask:radial-gradient(circle,#000 68%,transparent 70%)}
+.fan{position:relative;height:clamp(200px,52vw,300px);margin:22px auto 0;max-width:560px;perspective:900px}
+.fan .jc{position:absolute;left:50%;top:0;width:clamp(120px,32vw,180px);aspect-ratio:4/5;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(214,185,126,.55);box-shadow:0 22px 50px rgba(0,0,0,.6);background:#0E0D0B;transform-style:preserve-3d;
+  transform:translateX(-50%) translateX(var(--x)) translateY(var(--y)) rotateZ(var(--r)) rotateY(calc(var(--ry) + var(--tx)*14deg)) rotateX(calc(var(--ty)*-10deg));
+  transition:transform .25s ease-out;will-change:transform}
+.fan .jc img{width:100%;height:100%;object-fit:cover;display:block}
+.fan .jc::after{content:"";position:absolute;inset:0;background:linear-gradient(calc(110deg + var(--tx)*30deg),transparent 40%,rgba(255,236,190,.22) 50%,transparent 60%);pointer-events:none}
+.fan .c1{--x:-62%;--y:22px;--r:-9deg;--ry:14deg;z-index:1}
+.fan .c2{--x:0%;--y:0px;--r:0deg;--ry:0deg;z-index:3}
+.fan .c3{--x:62%;--y:22px;--r:9deg;--ry:-14deg;z-index:2}
+.fan{--tx:0;--ty:0}
+@media (prefers-reduced-motion:no-preference){
+  .logo-wrap::after{animation:shine 5s 1.2s ease-in-out infinite}
+  @keyframes shine{0%,70%{background-position:150% 0}100%{background-position:-60% 0}}
+  .fan .jc{animation:float 6s ease-in-out infinite}
+  .fan .c1{animation-delay:-2s}.fan .c3{animation-delay:-4s}
+  @keyframes float{50%{translate:0 -8px}}
+  .fan{animation:fanIn 1s .25s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes fanIn{from{opacity:0;transform:translateY(30px) scale(.92)}to{opacity:1;transform:none}}
+  .card{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 35ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+
+/* ---------- marquee ---------- */
+.marq{position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(90deg,#0E0D0B,#17150F 50%,#0E0D0B);padding:12px 0;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq-track{display:flex;gap:0;width:max-content;animation:marq 60s linear infinite}
+.marq:hover .marq-track{animation-play-state:paused}
+.marq button{flex:none;background:none;border:none;cursor:pointer;color:var(--gold);font:italic 800 26px/1 var(--display);letter-spacing:.02em;padding:0 18px;white-space:nowrap;text-transform:uppercase;display:inline-flex;align-items:center;gap:18px}
+.marq button::after{content:"✦";color:var(--line-2);font-size:16px}
+.marq button:hover{color:var(--gold-hi)}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marq{overflow-x:auto}.marq-track{animation:none}}
+/* ---------- steps reveal ---------- */
+.steps li{position:relative;overflow:hidden}
+.steps .ico{display:block;width:28px;height:28px;margin:0 auto 6px;color:var(--gold)}
+.steps li::before{position:absolute;top:8px;left:8px;width:20px!important;height:20px!important;font-size:12px!important;margin:0!important}
+@media (prefers-reduced-motion:no-preference){
+  .steps.js li{opacity:0;transform:translateY(16px) scale(.96);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1),border-color .5s,box-shadow .5s}
+  .steps.js li.lit{opacity:1;transform:none;border-color:rgba(214,185,126,.6);box-shadow:0 0 0 1px rgba(214,185,126,.15),0 10px 30px rgba(214,185,126,.08)}
+  .steps.js li.lit .ico{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+  @keyframes pop{from{transform:scale(.3) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+  .steps.js li.lit::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,236,190,.14) 50%,transparent 70%);transform:translateX(-100%);animation:sweep 1.2s .2s ease-out forwards}
+  @keyframes sweep{to{transform:translateX(100%)}}
+}
+/* ---------- 3D ring ---------- */
+.ring-wrap{position:relative;overflow:hidden;height:clamp(230px,56vw,300px);perspective:520px;margin-top:6px;touch-action:pan-y;cursor:grab;user-select:none}
+.ring-wrap:active{cursor:grabbing}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.ring button{position:absolute;width:var(--cw);aspect-ratio:4/5;left:calc(var(--cw) / -2);top:calc(var(--cw) * -.625);padding:0;border:1px solid rgba(214,185,126,.5);border-radius:12px;overflow:hidden;background:#0E0D0B;cursor:pointer;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.ring img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ring-hint{text-align:center;font-size:12.5px;color:var(--dim);margin:4px 0 0}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:20;
   background:var(--text);color:var(--gold-ink);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;transition:.25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -240,14 +302,20 @@ footer small{color:var(--dim)}
 <body>
 
 <header class="hero wrap">
-  <img class="logo" src="logo.webp" alt="Jerseyholic CY" width="200" height="200">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="logo-wrap"><img class="logo" src="logo.webp" alt="Jerseyholic CY" width="200" height="200"></div>
   <p class="tagline">Your football. Your jersey.</p>
+  <div class="fan" id="fan" aria-hidden="true">
+    <div class="jc c1"><img src="j02.webp" alt="" width="180" height="225" fetchpriority="high"></div>
+    <div class="jc c3"><img src="j04.webp" alt="" width="180" height="225"></div>
+    <div class="jc c2"><img src="j01.webp" alt="" width="180" height="225" fetchpriority="high"></div>
+  </div>
   <p class="lede">Ομάδες, εθνικές, retro και NBA. Βάλε όνομα και αριθμό και στείλε την παραγγελία σου στο WhatsApp.</p>
-  <div class="stats"><span class="pill" id="total">Φόρτωση…</span><span class="pill" id="updated" hidden></span></div>
+  <div class="stats"><span class="pill" id="total">Φόρτωση…</span><span class="pill" id="teamsN" hidden></span><span class="pill" id="updated" hidden></span></div>
   <ol class="steps">
-    <li><b>Διάλεξε</b>φανέλα και μέγεθος</li>
-    <li><b>Βάλ' τη</b>στο καλάθι</li>
-    <li><b>Στείλε</b>στο WhatsApp, σου λέμε τιμή</li>
+    <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3Z"/></svg><b>Διάλεξε</b>φανέλα και μέγεθος</li>
+    <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b>Βάλ' τη</b>στο καλάθι</li>
+    <li><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg><b>Στείλε</b>στο WhatsApp, σου λέμε τιμή</li>
   </ol>
   <div class="infolinks">
     <button type="button" data-open="deliv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4V7Z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>Παραλαβές</button>
@@ -256,6 +324,7 @@ footer small{color:var(--dim)}
   </div>
 </header>
 
+<div class="marq" id="marq" aria-label="Δημοφιλείς ομάδες"><div class="marq-track" id="marqT"></div></div>
 
 <div class="bar">
   <div class="wrap">
@@ -283,6 +352,8 @@ footer small{color:var(--dim)}
 <section class="deliv wrap" id="deliv" aria-labelledby="delivH">
   <div class="hd"><h2 id="delivH">Παραλαβές πελατών</h2><span>Πραγματικές φωτογραφίες</span></div>
   <div class="strip" id="strip"></div>
+  <div class="ring-wrap" id="ringW" hidden><div class="ring" id="ring"></div></div>
+  <p class="ring-hint" id="ringHint" hidden>Σύρε για να γυρίσει · Πάτα για μεγέθυνση</p>
 </section>
 
 <footer class="wrap">
@@ -493,8 +564,8 @@ function filtered() {
 function inCart(id) { return cart.some(l => l.id === id); }
 function render() {
   const list = filtered();
-  $("grid").innerHTML = list.slice(0, state.shown).map(i => `
-    <button class="card" type="button" data-id="${esc(i.id)}">
+  $("grid").innerHTML = list.slice(0, state.shown).map((i, idx) => `
+    <button class="card" type="button" data-id="${esc(i.id)}" style="${idx < (state.animFrom || 0) ? "animation:none" : "--i:" + ((idx - (state.animFrom || 0)) % 12)}">
       <div class="ph"><img loading="lazy" decoding="async" src="${esc(i.image)}" alt="${esc(i.title)}" width="300" height="300">${inCart(i.id) ? '<span class="in">Στο καλάθι</span>' : ""}</div>
       <div class="meta"><span class="team">${esc(i.team)}</span><span class="title">${esc(i.title)}</span><span class="tag">${esc(i.version)}</span></div>
     </button>`).join("");
@@ -721,12 +792,97 @@ document.addEventListener("click", e => {
   const d = $(id); if (d && !d.open) d.showModal();
 });
 
+/* ---------- hero animation ---------- */
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cv = $("fx"), hero = cv.parentElement, ctx = cv.getContext("2d");
+  let w = 0, h = 0, dpr = 1, t = 0, run = true, raf = 0;
+  const lowEnd = (navigator.hardwareConcurrency || 4) <= 2;
+  function size() { dpr = Math.min(window.devicePixelRatio || 1, 2); w = hero.clientWidth; h = hero.clientHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    const step = w < 600 ? 22 : 28, start = h * 0.62;
+    ctx.fillStyle = "#D6B97E";
+    for (let y = start, row = 0; y < h + step; y += step * 0.866, row++) {
+      const base = (y - start) / (h - start);
+      for (let x = (row % 2 ? step / 2 : 0) - step; x < w + step; x += step) {
+        const wave = Math.sin(x / 90 + t * 1.2) * 0.12 + Math.sin(y / 60 - t * 0.8) * 0.08;
+        const k = Math.max(0, Math.min(1, base + wave)), r = step * 0.3 * Math.pow(k, 1.7);
+        if (r < 0.6) continue;
+        ctx.globalAlpha = 0.18 + 0.32 * k;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  function loop() { t += 0.016; draw(); if (run) raf = requestAnimationFrame(loop); }
+  size(); draw();
+  addEventListener("resize", () => { size(); draw(); });
+  if (!reduce && !lowEnd) {
+    new IntersectionObserver(es => { run = es[0].isIntersecting; cancelAnimationFrame(raf); if (run) loop(); }).observe(hero);
+    document.addEventListener("visibilitychange", () => { run = !document.hidden; cancelAnimationFrame(raf); if (run) loop(); });
+  }
+  // tilt the jersey fan with finger / mouse
+  const fan = $("fan");
+  if (!reduce) {
+    const tilt = (cx, cy) => { const r = fan.getBoundingClientRect(); fan.style.setProperty("--tx", Math.max(-1, Math.min(1, (cx - r.left - r.width / 2) / (r.width / 2))).toFixed(3)); fan.style.setProperty("--ty", Math.max(-1, Math.min(1, (cy - r.top - r.height / 2) / r.height)).toFixed(3)); };
+    const reset = () => { fan.style.setProperty("--tx", 0); fan.style.setProperty("--ty", 0); };
+    hero.addEventListener("pointermove", e => tilt(e.clientX, e.clientY));
+    hero.addEventListener("pointerleave", reset);
+    fan.addEventListener("touchmove", e => { const p = e.touches[0]; tilt(p.clientX, p.clientY); }, { passive: true });
+    fan.addEventListener("touchend", reset);
+  }
+  fan.onclick = () => $("deliv").scrollIntoView({ behavior: "smooth", block: "start" });
+  fan.style.cursor = "pointer";
+})();
+
+/* ---------- count-up, marquee, steps, ring ---------- */
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el, n, label) {
+  const fmt = v => `<b>${Math.round(v).toLocaleString("el-GR")}</b> ${label}`;
+  if (REDUCE) { el.innerHTML = fmt(n); return; }
+  const t0 = performance.now(), d = 1400;
+  (function f(t) { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.innerHTML = fmt(n * e); if (k < 1) requestAnimationFrame(f); })(t0);
+}
+function buildMarquee() {
+  const counts = new Map(); state.items.forEach(i => { if (i.team !== "Άλλα" && i.team !== "Παπούτσια") counts.set(i.team, (counts.get(i.team) || 0) + 1); });
+  const top = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 18).map(([t]) => t);
+  const html = top.map(t => `<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+  $("marqT").innerHTML = html + html;
+  $("marqT").onclick = e => { const b = e.target.closest("[data-t]"); if (!b) return; state.team = b.dataset.t; state.league = ""; state.shown = PAGE; update(); document.querySelector(".bar").scrollIntoView({ behavior: "smooth" }); };
+}
+(() => { // steps light up one by one
+  const ol = document.querySelector(".steps"); if (REDUCE || !("IntersectionObserver" in window)) return;
+  ol.classList.add("js");
+  new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; [...ol.children].forEach((li, i) => setTimeout(() => li.classList.add("lit"), 250 + i * 450)); o.disconnect(); }, { threshold: .4 }).observe(ol);
+})();
+(() => { // 3D ring of deliveries
+  if (REDUCE) return;
+  const wrap = $("ringW"), ring = $("ring"), n = DELIV.length;
+  $("strip").hidden = true; wrap.hidden = false; $("ringHint").hidden = false;
+  const cw = () => Math.min(150, Math.max(110, innerWidth * 0.3));
+  let rot = 0, vel = -0.08, drag = null, moved = 0, visible = false;
+  function layout() {
+    const w = cw(), r = Math.round((w + 6) * n / (2 * Math.PI));
+    ring.style.setProperty("--cw", w + "px");
+    ring.innerHTML = DELIV.map((d, i) => `<button type="button" data-i="${i}" style="transform:rotateY(${i * 360 / n}deg) translateZ(${r}px)" aria-label="${esc(d.cap)}"><img src="${d.src}" alt="" decoding="async"></button>`).join("");
+    ring.dataset.r = r;
+  }
+  function frame() { if (!drag) rot += vel; ring.style.transform = `translateZ(${-ring.dataset.r}px) rotateX(-2deg) rotateY(${rot}deg)`; if (visible) requestAnimationFrame(frame); }
+  layout(); addEventListener("resize", layout);
+  new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !visible) { visible = true; frame(); } else visible = v; }).observe(wrap);
+  wrap.addEventListener("pointerdown", e => { drag = { x: e.clientX, r: rot }; moved = 0; });
+  addEventListener("pointermove", e => { if (!drag) return; const dx = e.clientX - drag.x; moved = Math.max(moved, Math.abs(dx)); rot = drag.r + dx * 0.35; vel = 0; });
+  addEventListener("pointerup", e => { if (!drag) return; const dx = e.clientX - drag.x; vel = Math.max(-0.6, Math.min(0.6, dx * 0.004)) || -0.08; drag = null; setTimeout(() => { if (Math.abs(vel) > 0.1) vel *= 0.5; }, 600); setTimeout(() => { vel = vel < 0 ? -0.08 : 0.08; }, 1500); });
+  ring.addEventListener("click", e => { if (moved > 6) return; const b = e.target.closest("button"); if (b) showLb(+b.dataset.i); });
+})();
+
 /* ---------- wiring ---------- */
 document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
 document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
 $("grid").onclick = e => { const c = e.target.closest(".card"); if (!c) return; const it = state.byId.get(c.dataset.id); if (it) openProduct(it); };
 $("popular").onclick = e => { const b = e.target.closest("[data-t]"); if (!b) return; state.team = b.dataset.t; state.shown = PAGE; update(); };
-$("more").onclick = () => { state.shown += PAGE; render(); };
+$("more").onclick = () => { state.animFrom = state.shown; state.shown += PAGE; render(); state.animFrom = 0; };
 $("team").onchange = e => { state.team = e.target.value; state.shown = PAGE; update(); };
 $("reset").onclick = () => { Object.assign(state, { league: "", version: "", team: "", q: "", shown: PAGE }); $("q").value = ""; $("qClear").hidden = true; update(); };
 let qt;
@@ -744,7 +900,9 @@ fetch("products.json", { cache: "no-cache" })
     state.items = (d.items || []).filter(i => i && i.id && isSafeImg(String(i.image || "")));
     state.items.forEach(i => { i._s = norm(`${i.team} ${i.title} ${i.league} ${i.version}`); state.byId.set(i.id, i); });
     if (/^[\w.]{1,30}$/.test(d.instagram || "")) state.ig = d.instagram;
-    $("total").innerHTML = `<b>${state.items.length.toLocaleString("el-GR")}</b> φανέλες`;
+    countUp($("total"), state.items.length, "φανέλες");
+    const nTeams = new Set(state.items.map(i => i.team)).size; $("teamsN").hidden = false; countUp($("teamsN"), nTeams, "ομάδες");
+    buildMarquee();
     if (d.updated) { $("updated").hidden = false; $("updated").textContent = "Ενημερώθηκε " + new Date(d.updated).toLocaleDateString("el-GR", { day: "numeric", month: "long" }); }
     update(); openFromHash();
   })
