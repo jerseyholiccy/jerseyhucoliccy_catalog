@@ -1,0 +1,31 @@
+{
+ "strategies": {
+  "json": {
+   "tried": true,
+   "found": 0
+  },
+  "sitemap": {
+   "root": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <sitemap>\n    <loc>https://www.enjoyfball.vip/sitemap_pages_1.xml.gz</loc>\n  </sitemap>\n  <sitemap>\n    <loc>https://www.enjoyfball.vip/sitemap_blogs_1.xml.gz</loc>\n  </sitemap>\n  <sitemap>\n    <loc>https://www.enjoyfball.vip/sitemap_collections_1.xml.gz</loc>\n  </sitemap>\n  <sitemap>\n    <l",
+   "maps": [
+    "https://www.enjoyfball.vip/sitemap_products_1.xml.gz"
+   ],
+   "found": 0,
+   "with_image": 0,
+   "with_title": 0
+  },
+  "collections": {
+   "handles": 227,
+   "pages": 681,
+   "found": 3370,
+   "with_image": 0
+  }
+ },
+ "samples": [],
+ "notes": [],
+ "raw": 0,
+ "added": 0,
+ "duplicates": 0,
+ "skipped": 0,
+ "seconds": 919,
+ "added_samples": []
+}
