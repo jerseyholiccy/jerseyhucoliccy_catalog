@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://formsubmit.co; form-action https://formsubmit.co; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://formsubmit.co https://script.google.com https://script.googleusercontent.com; form-action https://formsubmit.co; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Jerseyholic CY · Κατάλογος</title>
 <meta name="description" content="Φανέλες ομάδων, εθνικών, retro και NBA. Διάλεξε, βάλε όνομα και αριθμό και στείλε παραγγελία στο WhatsApp. Jerseyholic CY, Κύπρος.">
@@ -141,7 +141,7 @@ dialog::backdrop{background:rgba(5,4,3,.78);-webkit-backdrop-filter:blur(4px);ba
 .qty button{width:40px;height:40px;border:none;background:none;cursor:pointer;font-size:18px;color:var(--gold-hi)}
 .qty output{min-width:32px;text-align:center;font-weight:600}
 .err{color:var(--bad);font-size:13px;min-height:1em;margin:0}
-.btns{display:grid;grid-template-columns:1fr auto;gap:8px}
+.btns{display:grid;grid-template-columns:1fr auto auto;gap:8px}
 .cta{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:var(--gold-ink);border:none;border-radius:12px;padding:14px 16px;font-weight:700;cursor:pointer;text-decoration:none;font-size:16px}
 .cta:hover{background:var(--gold-hi)}
 .cta:disabled{opacity:.6;cursor:wait}
@@ -291,6 +291,40 @@ dialog::backdrop{background:rgba(5,4,3,.78);-webkit-backdrop-filter:blur(4px);ba
   backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 14px 34px rgba(0,0,0,.55)}
 .ring img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .ring-hint{text-align:center;font-size:12.5px;color:var(--dim);margin:4px 0 0}
+
+/* ---------- xmas promo, wishlist, gift ---------- */
+.promo{position:relative;z-index:7;background:linear-gradient(90deg,#7a1414,#a51d1d 50%,#7a1414);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:9px 40px 9px 14px;line-height:1.35}
+.promo b{color:#ffe7a8}
+.promo button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:none;background:none;color:#fff;font-size:18px;cursor:pointer}
+.heart{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(14,13,11,.72);color:#fff;font-size:17px;line-height:1;cursor:pointer;z-index:1;transition:transform .15s}
+.heart.on{color:#ff4d6d}
+.heart:active{transform:scale(.85)}
+.fab.wish{font-size:22px;color:#ff4d6d}
+.fab .wbadge{position:absolute;top:-4px;right:-4px;background:var(--gold);color:var(--gold-ink);border-radius:999px;font-size:11px;font-weight:700;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.wlist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.wlist .wi{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface-2);cursor:pointer;text-align:left;padding:0;color:var(--text)}
+.wlist .wi img{width:100%;aspect-ratio:1;object-fit:cover;background:#ECE8E1;display:block}
+.wlist .wi span{display:block;padding:6px 8px 8px;font-size:12.5px;line-height:1.25}
+.wlist .wi b{display:block;font:italic 800 17px/1 var(--display);color:var(--gold)}
+.wlist .wi .x2{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:rgba(14,13,11,.75);color:#fff;border:none;cursor:pointer}
+.deal{border:1px dashed var(--gold);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--gold-hi);background:rgba(214,185,126,.06)}
+.giftbox{display:grid;gap:8px}
+.check{display:flex;gap:10px;align-items:center;font-size:15px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--gold)}
+.tracklink{background:none;border:1px solid var(--line);color:var(--gold);border-radius:999px;padding:10px 16px;font:inherit;font-size:14px;cursor:pointer;margin:6px 0}
+.tform{display:grid;gap:12px}
+.tsteps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:0}
+.tsteps li{position:relative;padding:0 0 18px 34px;color:var(--muted);font-size:15px}
+.tsteps li::before{content:"";position:absolute;left:8px;top:4px;width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:var(--bg)}
+.tsteps li::after{content:"";position:absolute;left:15px;top:20px;bottom:0;width:2px;background:var(--line)}
+.tsteps li:last-child::after{display:none}
+.tsteps li.ok{color:var(--text)}
+.tsteps li.ok::before{background:var(--gold);border-color:var(--gold)}
+.tsteps li.ok::after{background:var(--gold)}
+.tsteps li.now{color:var(--gold-hi);font-weight:700}
+.tsteps li.now::before{box-shadow:0 0 0 5px rgba(214,185,126,.25)}
+.tsteps li.now::after{background:var(--line)}
+.tmeta{font-size:13px;color:var(--muted);margin-top:4px}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:20;
   background:var(--text);color:var(--gold-ink);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;transition:.25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -300,6 +334,8 @@ footer small{color:var(--dim)}
 </style>
 </head>
 <body>
+
+<div class="promo" id="promo" hidden>🎄 Χριστουγεννιάτικη προσφορά: <b>2 φανέλες 80€</b> · <b>3 φανέλες 110€</b> · έως 20/12<button type="button" id="promoX" aria-label="Κλείσιμο">×</button></div>
 
 <header class="hero wrap">
   <canvas id="fx" aria-hidden="true"></canvas>
@@ -358,6 +394,7 @@ footer small{color:var(--dim)}
 
 <footer class="wrap">
   <span>Δεν βρίσκεις αυτό που θέλεις; <a id="igFoot" href="https://www.instagram.com/jerseyholiccy/" target="_blank" rel="noopener">Στείλε μας μήνυμα</a> και το βρίσκουμε.</span>
+  <button type="button" class="tracklink" id="trackOpen" hidden>📦 Πού είναι η παραγγελία μου;</button>
   <small>Instagram <a href="https://instagram.com/jerseyholiccy" target="_blank" rel="noopener">@jerseyholiccy</a> · Κύπρος</small>
 </footer>
 
@@ -365,6 +402,7 @@ footer small{color:var(--dim)}
   <a class="fab" id="fabIg" href="https://www.instagram.com/jerseyholiccy/" target="_blank" rel="noopener" aria-label="Instagram">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
   </a>
+  <button class="fab wish" id="fabWish" type="button" hidden aria-label="Λίστα επιθυμιών">♥<span class="wbadge" id="wBadge">0</span></button>
   <button class="fab main" id="fabCart" type="button" hidden aria-label="Καλάθι">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
     Καλάθι <span class="badge" id="badge">0</span>
@@ -387,6 +425,7 @@ footer small{color:var(--dim)}
         <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
         Βάλ' το στο καλάθι
       </button>
+      <button class="ghost" id="pWish" type="button" aria-label="Λίστα επιθυμιών" style="color:#ff4d6d;font-size:20px">♡</button>
       <button class="ghost" id="pShare" type="button" aria-label="Κοινοποίηση">
         <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
       </button>
@@ -446,12 +485,44 @@ footer small{color:var(--dim)}
   </div>
 </dialog>
 
+<!-- order tracking -->
+<dialog id="trackDlg" class="info" aria-labelledby="tH">
+  <button class="x" data-close aria-label="Κλείσιμο">×</button>
+  <div class="body">
+    <h2 id="tH">Πού είναι η παραγγελία μου;</h2>
+    <form id="trackForm" class="tform" novalidate>
+      <label class="field"><span>Κωδικός παραγγελίας</span><input id="tRef" maxlength="8" placeholder="JH-XXXXX" autocapitalize="characters" autocomplete="off"></label>
+      <label class="field"><span>4 τελευταία ψηφία τηλεφώνου</span><input id="tPhone" maxlength="4" inputmode="numeric" placeholder="π.χ. 3456" autocomplete="off"></label>
+      <button class="cta" type="submit" id="tGo">Δες την κατάσταση</button>
+      <p class="err" id="tErr" role="alert"></p>
+    </form>
+    <div id="tRes" hidden></div>
+  </div>
+</dialog>
+
+<!-- wishlist -->
+<dialog id="wishDlg" class="info" aria-labelledby="wH">
+  <button class="x" data-close aria-label="Κλείσιμο">×</button>
+  <div class="body">
+    <h2 id="wH">Λίστα επιθυμιών</h2>
+    <p class="note" id="wNote">Πάτα ♡ στις φανέλες που σου αρέσουν. Μετά στείλε τη λίστα σε όποιον θέλεις να σου κάνει δώρο 🎁</p>
+    <div class="wlist" id="wList"></div>
+    <div class="btns" style="grid-template-columns:1fr" id="wActions">
+      <button class="cta" id="wShare" type="button">🎁 Στείλε τη λίστα για δώρο</button>
+    </div>
+    <div class="btns" style="grid-template-columns:1fr" id="wImport" hidden>
+      <button class="cta" id="wSave" type="button">♥ Κράτα αυτή τη λίστα</button>
+    </div>
+  </div>
+</dialog>
+
 <!-- cart -->
 <dialog id="cart" aria-labelledby="cTitle">
   <div class="chead"><h2 id="cTitle">Καλάθι</h2><button class="x" data-close aria-label="Κλείσιμο">×</button></div>
   <div class="body">
     <div id="cartView">
       <div class="lines" id="lines"></div>
+      <div class="deal" id="deal" hidden></div>
       <form id="order" novalidate style="display:grid;gap:14px;margin-top:16px">
         <hr class="sep">
         <label class="field"><span>Ονοματεπώνυμο <b>*</b></span><input id="oName" autocomplete="name" maxlength="60" required></label>
@@ -461,6 +532,10 @@ footer small{color:var(--dim)}
         </div>
         <fieldset class="field"><legend>Τρόπος πληρωμής <b>*</b></legend><div class="opts" id="pays"></div></fieldset>
         <label class="field"><span>Σημειώσεις (προαιρετικό)</span><textarea id="oNotes" maxlength="300" placeholder="π.χ. θέλω και patch Champions League"></textarea></label>
+        <div class="giftbox">
+          <label class="check"><input type="checkbox" id="oGift"> 🎁 Είναι δώρο</label>
+          <label class="field" id="oGiftWrap" hidden><span>Ευχετήριο μήνυμα (μπαίνει μέσα στο πακέτο)</span><textarea id="oGiftMsg" maxlength="150" placeholder="π.χ. Χρόνια πολλά Γιώργο! ⚽"></textarea></label>
+        </div>
         <label class="hp" aria-hidden="true">Μην το συμπληρώσεις<input id="oHp" tabindex="-1" autocomplete="off"></label>
         <p class="err" id="oErr" aria-live="polite"></p>
         <button class="cta" id="oSend" type="submit">
@@ -477,6 +552,7 @@ footer small{color:var(--dim)}
       <div class="ref" id="ref"></div>
       <p>Αν δεν άνοιξε το WhatsApp με το μήνυμα, πάτα εδώ:</p>
       <a class="cta" id="waAgain" href="#" target="_blank" rel="noopener">Άνοιξε το WhatsApp</a>
+      <p class="note" id="doneTrack" hidden>Κράτα τον κωδικό: με αυτόν βλέπεις πού βρίσκεται η παραγγελία σου, στο «📦 Πού είναι η παραγγελία μου;» στο κάτω μέρος της σελίδας.</p>
       <button class="ghost" data-close type="button">Πίσω στον κατάλογο</button>
     </div>
   </div>
@@ -484,7 +560,7 @@ footer small{color:var(--dim)}
 
 <script>
 "use strict";
-const ORDER = { whatsapp: "35799393214", email: "jerseyholiccy@gmail.com" };
+const ORDER = { whatsapp: "35799393214", email: "jerseyholiccy@gmail.com", sheet: "" }; // sheet: το Web app URL του Google Sheet
 const SIZES = ["S", "M", "L", "XL", "2XL", "3XL", "4XL"];
 const SIZES_SLIM = ["S", "M", "L", "XL", "2XL"];
 const KID_SIZES = ["16 (3-4 ετών)", "18 (4-5)", "20 (5-6)", "22 (6-7)", "24 (8-9)", "26 (10-11)", "28 (12-13)"];
@@ -566,7 +642,7 @@ function render() {
   const list = filtered();
   $("grid").innerHTML = list.slice(0, state.shown).map((i, idx) => `
     <button class="card" type="button" data-id="${esc(i.id)}" style="${idx < (state.animFrom || 0) ? "animation:none" : "--i:" + ((idx - (state.animFrom || 0)) % 12)}">
-      <div class="ph"><img loading="lazy" decoding="async" src="${esc(i.image)}" alt="${esc(i.title)}" width="300" height="300">${inCart(i.id) ? '<span class="in">Στο καλάθι</span>' : ""}</div>
+      <div class="ph"><img loading="lazy" decoding="async" src="${esc(i.image)}" alt="${esc(i.title)}" width="300" height="300">${inCart(i.id) ? '<span class="in">Στο καλάθι</span>' : ""}<span class="heart${wish.includes(i.id) ? " on" : ""}" data-w="${esc(i.id)}" role="button" aria-label="Λίστα επιθυμιών">${wish.includes(i.id) ? "♥" : "♡"}</span></div>
       <div class="meta"><span class="team">${esc(i.team)}</span><span class="title">${esc(i.title)}</span><span class="tag">${esc(i.version)}</span></div>
     </button>`).join("");
   $("count").textContent = list.length ? `${list.length.toLocaleString("el-GR")} φανέλες` : "";
@@ -594,6 +670,7 @@ function openProduct(item, push = true) {
     : kd === "Παιδικά" ? "Το νούμερο αντιστοιχεί περίπου στην ηλικία σε παρένθεση." : kd === "Jackets" ? "Για τα jackets ισχύει ξεχωριστός πίνακας μεγεθών." : "";
   const rec = recommend(kd); if (rec) note = `Με βάση ύψος και κιλά σου προτείνουμε ${rec}. ` + note;
   $("sizeNote").textContent = note; $("sizeNote").hidden = !note;
+  $("pWish").textContent = wish.includes(item.id) ? "♥" : "♡";
   $("pIg").href = `https://www.instagram.com/${state.ig}/`;
   if (push) history.replaceState(null, "", location.pathname + location.search + "#p=" + item.id);
   if (!$("dlg").open) $("dlg").showModal();
@@ -605,7 +682,7 @@ $("pAdd").onclick = () => {
   if (!pick.size) { $("pErr").textContent = "Διάλεξε μέγεθος."; return; }
   if (cart.length >= MAX_LINES) { $("pErr").textContent = `Μέχρι ${MAX_LINES} φανέλες ανά παραγγελία.`; return; }
   const print = clean($("pPrint").value, 30).toUpperCase();
-  cart.push({ id: current.id, title: current.title, team: current.team, version: current.version, image: current.image, size: pick.size, print, qty });
+  cart.push({ id: current.id, title: current.title, team: current.team, version: current.version, image: current.image, s: current.s || "A", size: pick.size, print, qty });
   saveCart(); $("dlg").close(); render();
   toast(`✓ ${current.team} (${pick.size}) μπήκε στο καλάθι`);
   $("fabCart").classList.remove("bump"); void $("fabCart").offsetWidth; $("fabCart").classList.add("bump");
@@ -639,6 +716,7 @@ function paintCart() {
       <div><div class="t">${esc(l.title)}</div><div class="s">${esc(l.version)} · Μέγεθος ${esc(l.size)}${l.print ? " · " + esc(l.print) : ""}${l.qty > 1 ? " · ×" + l.qty : ""}</div></div>
       <button class="rm" type="button" data-i="${i}" aria-label="Αφαίρεση">×</button>
     </div>`).join("");
+  const d = dealInfo(); $("deal").hidden = !d; if (d) $("deal").innerHTML = d.html;
   pick.pay = store.get("jh_pay");
   opts($("pays"), PAYS, "pay");
   ["oName", "oPhone", "oCity"].forEach(id => { if (!$(id).value) $(id).value = store.get("jh_" + id.slice(1).toLowerCase()); });
@@ -670,18 +748,24 @@ $("order").onsubmit = e => {
   if (Date.now() - last < COOLDOWN) return err("Μόλις έστειλες παραγγελία. Περίμενε ένα λεπτό και ξαναδοκίμασε.");
   store.set("jh_name", name); store.set("jh_phone", phone); store.set("jh_city", city); store.set("jh_pay", pick.pay); store.set("jh_last", String(Date.now()));
 
-  const ref = orderRef(), total = cart.reduce((s, l) => s + l.qty, 0);
+  const ref = orderRef(), total = cart.reduce((s, l) => s + l.qty, 0), deal = dealInfo();
+  const gift = $("oGift").checked, giftMsg = clean($("oGiftMsg").value, 150);
   const itemLines = cart.map((l, i) => `${i + 1}. ${l.title} | ${l.version} | ${l.size}${l.print ? " | " + l.print : ""}${l.qty > 1 ? " | x" + l.qty : ""}`);
   const msg = [`🛒 Παραγγελία ${ref} – Jerseyholic CY`, "", ...itemLines, "", `Σύνολο: ${total} τεμ.`,
-    `Όνομα: ${name}`, `Τηλέφωνο: ${phone}`, `Πόλη: ${city}`, `Πληρωμή: ${pick.pay}`, notes ? `Σημειώσεις: ${notes}` : null].filter(x => x !== null).join("\n");
+    `Όνομα: ${name}`, `Τηλέφωνο: ${phone}`, `Πόλη: ${city}`, `Πληρωμή: ${pick.pay}`, deal ? `🎄 Προσφορά: ${deal.text}` : null, gift ? `🎁 Δώρο${giftMsg ? ": «" + giftMsg + "»" : ""}` : null, notes ? `Σημειώσεις: ${notes}` : null].filter(x => x !== null).join("\n");
   const wa = `https://wa.me/${ORDER.whatsapp}?text=${encodeURIComponent(msg)}`;
 
   const body = new URLSearchParams({
     _subject: `Παραγγελία ${ref} – ${name} (${total} τεμ.)`, _template: "table", _captcha: "false", _honey: "",
-    "Κωδικός": ref, "Πελάτης": name, "Τηλέφωνο": phone, "Πόλη": city, "Πληρωμή": pick.pay, "Σημειώσεις": notes || "-",
-    "Φανέλες": itemLines.join("\n"), "Φωτογραφίες": cart.map(l => l.image).join("\n"),
+    "Κωδικός": ref, "Πελάτης": name, "Τηλέφωνο": phone, "Πόλη": city, "Πληρωμή": pick.pay, "Σημειώσεις": notes || "-", "Προσφορά": deal ? deal.text : "-", "Δώρο": gift ? (giftMsg || "Ναι") : "Όχι",
+    "Φανέλες": itemLines.join("\n"), "Φωτογραφίες": cart.map(l => l.image).join("\n"), "Πηγή": cart.map((l, i) => `${i + 1}. ${l.s || "A"}`).join("\n"),
   });
   try { fetch(`https://formsubmit.co/ajax/${ORDER.email}`, { method: "POST", body, mode: "no-cors", keepalive: true }); } catch {}
+  if (ORDER.sheet) try {
+    fetch(ORDER.sheet, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ ref, name, phone, city, pay: pick.pay, qty: total, items: itemLines.join("\n"), deal: deal ? deal.text : "", gift: gift ? (giftMsg || "Ναι") : "", notes, hp: "" }) });
+  } catch {}
+  $("doneTrack").hidden = !ORDER.sheet;
 
   cart = []; saveCart(); render();
   $("cartView").hidden = true; $("done").hidden = false; $("ref").textContent = ref; $("waAgain").href = wa;
@@ -877,6 +961,88 @@ function buildMarquee() {
   ring.addEventListener("click", e => { if (moved > 6) return; const b = e.target.closest("button"); if (b) showLb(+b.dataset.i); });
 })();
 
+/* ---------- xmas promo, wishlist, gift ---------- */
+const PROMO_END = new Date("2026-12-21T00:00:00+02:00");
+const PROMO_ON = Date.now() < PROMO_END.getTime();
+const NON_JERSEY = /wind ?breaker|jacket|coat|hoodie|sweat|track ?suit|training suit|zip|shorts|cleat|boot|polo|vest|pants|anorak|\bkit\b|\bset\b/i;
+function dealInfo() {
+  if (!PROMO_ON) return null;
+  const n = cart.filter(l => !NON_JERSEY.test(l.title)).reduce((s, l) => s + l.qty, 0);
+  if (n < 2) return null;
+  const threes = Math.floor(n / 3), rest = n % 3;
+  let price = threes * 110 + (rest === 2 ? 80 : rest === 1 ? 45 : 0);
+  const text = `${n} φανέλες = ${price}€`;
+  return { text, html: `🎄 <b>Προσφορά Χριστουγέννων:</b> ${n} φανέλες = <b>${price}€</b><br><small style="color:var(--muted)">Ισχύει για φανέλες (όχι jackets/φούτερ). Τυπώματα και τελική τιμή επιβεβαιώνονται στο WhatsApp.</small>` };
+}
+if (PROMO_ON && store.get("jh_promoX") !== "1") $("promo").hidden = false;
+$("promoX").onclick = () => { $("promo").hidden = true; store.set("jh_promoX", "1"); };
+$("oGift").onchange = e => { $("oGiftWrap").hidden = !e.target.checked; };
+
+let wish = [];
+try { wish = JSON.parse(store.get("jh_wish", "[]")).filter(x => /^[\w-]{1,40}$/.test(x)).slice(0, 60); } catch { wish = []; }
+let wishView = null; // list shown in dialog (own or imported)
+function saveWish() { store.set("jh_wish", JSON.stringify(wish)); paintWishFab(); }
+function paintWishFab() { $("wBadge").textContent = wish.length; $("fabWish").hidden = wish.length === 0; }
+function toggleWish(id) {
+  const i = wish.indexOf(id);
+  if (i >= 0) wish.splice(i, 1); else { wish.unshift(id); toast("♥ Μπήκε στη λίστα επιθυμιών"); }
+  saveWish();
+}
+function paintWishDlg(ids, imported) {
+  wishView = ids;
+  const items = ids.map(id => state.byId.get(id)).filter(Boolean);
+  $("wH").textContent = imported ? "Λίστα δώρων 🎁" : "Λίστα επιθυμιών";
+  $("wNote").textContent = imported ? "Αυτές τις φανέλες θα ήθελε για δώρο. Πάτα σε μία για να τη βάλεις στο καλάθι." : (items.length ? "Στείλε τη λίστα σε όποιον θέλεις να σου κάνει δώρο 🎁" : "Πάτα ♡ στις φανέλες που σου αρέσουν και θα μαζευτούν εδώ.");
+  $("wList").innerHTML = items.map(i => `<button type="button" class="wi" data-id="${esc(i.id)}"><img src="${esc(i.image)}" alt="" loading="lazy"><span><b>${esc(i.team)}</b>${esc(i.version)}</span>${imported ? "" : `<span class="x2" data-rm="${esc(i.id)}" role="button" aria-label="Αφαίρεση">×</span>`}</button>`).join("");
+  $("wActions").hidden = imported || !items.length; $("wImport").hidden = !imported;
+}
+function openWish(ids = wish, imported = false) { paintWishDlg(ids, imported); if (!$("wishDlg").open) $("wishDlg").showModal(); }
+$("fabWish").onclick = () => openWish();
+$("wList").onclick = e => {
+  const rm = e.target.closest("[data-rm]"); if (rm) { e.stopPropagation(); toggleWish(rm.dataset.rm); paintWishDlg(wish, false); render(); return; }
+  const b = e.target.closest(".wi"); if (!b) return; const it = state.byId.get(b.dataset.id); if (!it) return;
+  $("wishDlg").close(); openProduct(it);
+};
+$("wShare").onclick = async () => {
+  const url = location.origin + location.pathname + "?wish=" + wish.join(",");
+  const data = { title: "Η λίστα δώρων μου · Jerseyholic CY", text: "Αυτές τις φανέλες θέλω για δώρο 🎁⚽", url };
+  try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(url); toast("Το link της λίστας αντιγράφηκε"); } catch { prompt("Αντέγραψε το link:", url); }
+};
+$("wSave").onclick = () => { (wishView || []).forEach(id => { if (!wish.includes(id)) wish.push(id); }); saveWish(); render(); $("wishDlg").close(); toast("♥ Η λίστα αποθηκεύτηκε"); };
+$("pWish").onclick = () => { if (!current) return; toggleWish(current.id); $("pWish").textContent = wish.includes(current.id) ? "♥" : "♡"; render(); };
+$("grid").addEventListener("click", e => { const h = e.target.closest(".heart"); if (!h) return; e.stopPropagation(); e.preventDefault(); toggleWish(h.dataset.w); render(); }, true);
+paintWishFab();
+
+/* ---------- order tracking ---------- */
+const TSTEPS = [["Νέα", "Λάβαμε την παραγγελία"], ["Πληρώθηκε", "Η πληρωμή επιβεβαιώθηκε"], ["Παραγγέλθηκε", "Σε ετοιμασία"],
+  ["Στάλθηκε", "Στάλθηκε · καθ' οδόν για Κύπρο"], ["Έφτασε Κύπρο", "Έφτασε Κύπρο"], ["Παραδόθηκε", "Παραδόθηκε ✅"]];
+function openTrack(ref = "") { if (ref) $("tRef").value = ref; $("tRes").hidden = true; $("tErr").textContent = ""; $("trackDlg").showModal(); }
+if (ORDER.sheet) { $("trackOpen").hidden = false; $("trackOpen").onclick = () => openTrack(); }
+$("trackForm").onsubmit = async e => {
+  e.preventDefault();
+  const ref = $("tRef").value.toUpperCase().replace(/\s/g, ""), p = $("tPhone").value.replace(/\D/g, "");
+  if (!/^JH-[A-Z0-9]{5}$/.test(ref)) return $("tErr").textContent = "Ο κωδικός μοιάζει με JH-AB3CD.";
+  if (p.length !== 4) return $("tErr").textContent = "Γράψε τα 4 τελευταία ψηφία του τηλεφώνου σου.";
+  $("tErr").textContent = ""; $("tGo").disabled = true; $("tGo").textContent = "Ψάχνω…";
+  try {
+    const r = await (await fetch(`${ORDER.sheet}?ref=${encodeURIComponent(ref)}&p=${p}`)).json();
+    if (!r.ok) { $("tErr").textContent = r.wait ? "Πολλές προσπάθειες. Δοκίμασε ξανά σε λίγο." : "Δεν βρέθηκε παραγγελία με αυτά τα στοιχεία."; $("tRes").hidden = true; return; }
+    const tracking = String(r.tracking || "").slice(0, 60);
+    let html;
+    if (r.status === "Ακυρώθηκε") html = `<p class="deal">Η παραγγελία <b>${esc(r.ref)}</b> ακυρώθηκε. Για οτιδήποτε στείλε μας στο WhatsApp.</p>`;
+    else {
+      const at = Math.max(0, TSTEPS.findIndex(s => s[0] === r.status));
+      html = `<p><b style="color:var(--gold)">${esc(r.ref)}</b> · ${esc(String(r.qty || ""))} τεμ. · ${esc(r.date || "")}</p><ol class="tsteps">` +
+        TSTEPS.map((s, i) => `<li class="${i <= at ? "ok" : ""}${i === at ? " now" : ""}">${esc(s[1])}${i === at && r.updated ? `<div class="tmeta">από ${esc(r.updated)}</div>` : ""}</li>`).join("") + "</ol>" +
+        (tracking ? `<p class="tmeta">Αριθμός αποστολής: <b style="color:var(--text)">${esc(tracking)}</b></p>` : "") +
+        (at < 5 ? `<p class="note">Η παράδοση παίρνει συνήθως 15–23 μέρες από την πληρωμή.</p>` : "");
+    }
+    $("tRes").innerHTML = html; $("tRes").hidden = false;
+  } catch { $("tErr").textContent = "Κάτι πήγε στραβά. Δοκίμασε ξανά σε λίγο."; }
+  finally { $("tGo").disabled = false; $("tGo").textContent = "Δες την κατάσταση"; }
+};
+
 /* ---------- wiring ---------- */
 document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
 document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
@@ -904,7 +1070,11 @@ fetch("products.json", { cache: "no-cache" })
     const nTeams = new Set(state.items.map(i => i.team)).size; $("teamsN").hidden = false; countUp($("teamsN"), nTeams, "ομάδες");
     buildMarquee();
     if (d.updated) { $("updated").hidden = false; $("updated").textContent = "Ενημερώθηκε " + new Date(d.updated).toLocaleDateString("el-GR", { day: "numeric", month: "long" }); }
+    const wq = new URLSearchParams(location.search).get("wish");
+    const tq = new URLSearchParams(location.search).get("track");
     update(); openFromHash();
+    if (tq && ORDER.sheet && /^JH-[A-Z0-9]{5}$/i.test(tq)) openTrack(tq.toUpperCase());
+    if (wq) { const ids = wq.split(",").filter(x => /^[\w-]{1,40}$/.test(x) && state.byId.has(x)).slice(0, 60); if (ids.length) openWish(ids, true); }
   })
   .catch(() => { $("grid").innerHTML = ""; $("empty").hidden = false; $("empty").textContent = "Ο κατάλογος δεν φόρτωσε. Ανανέωσε τη σελίδα."; $("total").textContent = "—"; });
 </script>
