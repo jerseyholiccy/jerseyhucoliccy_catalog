@@ -7,6 +7,7 @@
 Ό,τι κι αν γίνει, δεν σταματά ποτέ τον κύριο scraper.
 Γράφει και ένα docs/ef_probe.json με το τι δούλεψε, για έλεγχο.
 """
+import gzip
 import hashlib
 import json
 import re
@@ -14,7 +15,29 @@ import time
 from collections import Counter
 from urllib.parse import urljoin
 
+import requests
 from bs4 import BeautifulSoup
+
+_s = requests.Session()
+_s.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                   "(KHTML, like Gecko) Chrome/124.0 Safari/537.36", "Accept-Language": "en-US,en;q=0.9"})
+
+
+def fetch_xml(url):
+    """Κατεβάζει sitemap (και .gz)."""
+    for _ in range(3):
+        try:
+            r = _s.get(url, timeout=40)
+            if r.status_code == 404:
+                return None
+            r.raise_for_status()
+            b = r.content
+            if b[:2] == b"\x1f\x8b":
+                b = gzip.decompress(b)
+            return b.decode("utf-8", "replace")
+        except Exception:  # noqa: BLE001
+            time.sleep(3)
+    return None
 
 BASE = "https://www.enjoyfball.vip"
 TIME_BUDGET = 40 * 60          # δευτερόλεπτα το πολύ
@@ -80,7 +103,7 @@ def via_json(get):
 # ---------- 2) sitemap με εικόνες ----------
 def via_sitemap(get):
     out, st = [], {}
-    root = get(f"{BASE}/sitemap.xml")
+    root = fetch_xml(f"{BASE}/sitemap.xml")
     st["root"] = (root or "")[:400]
     if not root:
         probe["strategies"]["sitemap"] = st
@@ -89,7 +112,7 @@ def via_sitemap(get):
     prod_maps = [m for m in maps if "product" in m.lower()] or ([f"{BASE}/sitemap.xml"] if "/products/" in root else [])
     st["maps"] = prod_maps[:20]
     for sm in prod_maps[:30]:
-        xml = root if sm == f"{BASE}/sitemap.xml" else get(sm.replace("&amp;", "&"))
+        xml = root if sm == f"{BASE}/sitemap.xml" else fetch_xml(sm.replace("&amp;", "&"))
         if not xml:
             continue
         for block in re.findall(r"<url>(.*?)</url>", xml, re.S):
@@ -98,6 +121,8 @@ def via_sitemap(get):
                 continue
             img = re.search(r"<image:loc>\s*([^<]+?)\s*</image:loc>", block)
             ttl = re.search(r"<image:title>\s*(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?\s*</image:title>", block, re.S)
+            if "first_sitemap_block" not in probe:
+                probe["first_sitemap_block"] = block[:1500]
             out.append({"url": loc.group(1).split("?")[0], "image": _img(img.group(1)) if img else None,
                         "title": (ttl.group(1) if ttl else "")})
         time.sleep(0.5)
@@ -118,6 +143,17 @@ def parse_cards(html, page_url):
         url = urljoin(page_url, a["href"]).split("?")[0].split("#")[0]
         e = found.setdefault(url, {"url": url, "title": "", "image": None})
         img = a.find("img")
+        node = a
+        for _ in range(4):
+            if img is not None:
+                break
+            node = node.parent
+            if node is None:
+                break
+            links = {x["href"].split("?")[0] for x in node.find_all("a", href=True) if "/products/" in x["href"]}
+            if len(links) > 1:
+                break
+            img = node.find("img")
         if img is not None and not e["image"]:
             for attr in ("data-src", "data-original", "data-lazy", "data-srcset", "srcset", "src"):
                 v = img.get(attr)
@@ -150,8 +186,9 @@ def via_collections(get, started):
             if not html:
                 break
             cards = parse_cards(html, url)
-            if pages == 1:
-                probe["first_collection_html"] = html[:15000]
+            if "first_collection_html" not in probe and "/products/" in html:
+                i = html.find("/products/")
+                probe["first_collection_html"] = html[max(0, i - 6000):i + 9000]
             new = [c for c in cards if c["url"] not in out]
             for c in cards:
                 old = out.get(c["url"])
@@ -189,21 +226,30 @@ def collect(get, existing, guess_team, guess_version):
     """Επιστρέφει νέα προϊόντα του enjoyfball που δεν υπάρχουν ήδη."""
     started = time.time()
     raw = []
-    for name, fn in (("json", lambda: via_json(get)), ("sitemap", lambda: via_sitemap(get)),
-                     ("collections", lambda: via_collections(get, started))):
-        try:
-            got = fn()
-        except Exception as e:  # noqa: BLE001
-            probe["strategies"].setdefault(name, {})["error"] = repr(e)[:300]
-            got = []
-        good = [p for p in got if p.get("title") and p.get("image")]
-        if len(good) >= 50:
-            raw = good
-            probe["used"] = name
-            break
-        if len(good) > len(raw):
-            raw = good
-            probe["used"] = name
+    try:
+        raw = [p for p in via_json(get) if p.get("title") and p.get("image")]
+    except Exception as e:  # noqa: BLE001
+        probe["strategies"].setdefault("json", {})["error"] = repr(e)[:300]
+    if len(raw) >= 50:
+        probe["used"] = "json"
+    else:
+        merged = {}
+        for name, fn in (("sitemap", lambda: via_sitemap(get)), ("collections", lambda: via_collections(get, started))):
+            try:
+                got = fn()
+            except Exception as e:  # noqa: BLE001
+                probe["strategies"].setdefault(name, {})["error"] = repr(e)[:300]
+                got = []
+            for p in got:
+                m = merged.setdefault(p["url"], {"url": p["url"], "title": "", "image": None})
+                if p.get("image") and not m["image"]:
+                    m["image"] = p["image"]
+                t = (p.get("title") or "").strip()
+                if t and (not m["title"] or name == "collections"):
+                    m["title"] = t
+        raw = [p for p in merged.values() if p["title"] and p["image"]]
+        probe["used"] = "sitemap+collections"
+        probe["merged"] = len(merged)
 
     # ομάδα → πρωτάθλημα από τον πρώτο προμηθευτή
     league_of = {}
