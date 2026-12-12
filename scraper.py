@@ -287,8 +287,27 @@ def build():
                 })
             print(f"   σύνολο μέχρι τώρα: {len(out)}")
 
-    out.extend(load_extra())
     merge_teams(out)
+    if CONFIG.get("enjoyfball", True) and out:
+        try:
+            import enjoyfball
+            print("→ Δεύτερος προμηθευτής (B)")
+            extra = enjoyfball.collect(get, out, guess_team, guess_version)
+            print(f"   +{len(extra)} νέα προϊόντα")
+            out.extend(extra)
+            merge_teams(out)
+        except Exception as e:  # ποτέ δεν σταματάμε τον κύριο κατάλογο
+            print(f"  ! Προμηθευτής B απέτυχε: {e}")
+            try:
+                enjoyfball.probe["fatal"] = repr(e)[:500]
+            except Exception:
+                pass
+        try:
+            OUT_DIR.mkdir(exist_ok=True)
+            (OUT_DIR / "ef_probe.json").write_text(json.dumps(enjoyfball.probe, ensure_ascii=False, indent=1), encoding="utf-8")
+        except Exception:
+            pass
+    out.extend(load_extra())
 
     if not out:
         print("Δεν βρέθηκε κανένα προϊόν — δεν αλλάζω το products.json. Τρέξε --debug για έλεγχο.")
