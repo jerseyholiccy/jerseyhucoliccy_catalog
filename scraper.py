@@ -296,6 +296,7 @@ def build():
             print(f"   +{len(extra)} νέα προϊόντα")
             out.extend(extra)
             merge_teams(out)
+            enjoyfball.relink(out)
         except Exception as e:  # ποτέ δεν σταματάμε τον κύριο κατάλογο
             print(f"  ! Προμηθευτής B απέτυχε: {e}")
             try:

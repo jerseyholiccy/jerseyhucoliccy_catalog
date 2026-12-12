@@ -44,7 +44,40 @@ TIME_BUDGET = 40 * 60          # δευτερόλεπτα το πολύ
 MAX_PAGES = 1500               # αιτήματα σελίδων το πολύ
 PLACEHOLDER = ("b2f55490760ccb382f29dd8acbc6cd35", "data:image", "placeholder", "blank.gif", "loading")
 SKIP = re.compile(r"\b(f1|racing|formula|helmet|cap|hat|bag|scarf|ball|socks|gloves|keychain|"
-                  r"shipping|insurance|patch|badge|tip|gift card)\b", re.I)
+                  r"shipping|insurance|patch|badge|tip|gift card|custom\w*|personali[sz]ed|wholesale|oem|"
+                  r"sublimation|own design|design your own|uniforms?|bape)\b", re.I)
+
+ALIASES = {
+    "psg paris saint-germain": "PSG", "paris saint-germain": "PSG", "internazionale milan": "Inter Milan",
+    "internazionale": "Inter Milan", "sporting lisbon": "Sporting CP", "porto": "FC Porto", "dortmund": "Borussia Dortmund",
+    "lyonnais": "Olympique Lyonnais", "lyon": "Olympique Lyonnais", "leverkusen": "Bayer 04 Leverkusen",
+    "frankfurt": "Eintracht Frankfurt", "rangers": "Glasgow Rangers", "fenerbahçe": "Fenerbahce",
+    "côte d'ivoire": "Ivory Coast", "cote d'ivoire": "Ivory Coast", "united states": "USA", "korea": "South Korea",
+    "al-nassr": "Al Nassr", "al-hilal saudi": "Al Hilal Saudi", "al-hilal": "Al Hilal Saudi", "al-ahli sfc": "Al Ahli Saudi",
+    "al ahli sfc": "Al Ahli Saudi", "ittihad": "Al Ittihad", "al-ittihad": "Al Ittihad", "são paulo": "Sao Paulo FC",
+    "sao paulo": "Sao Paulo FC", "flamengo": "CR Flamengo", "palmeiras": "SE Palmeiras", "pachuca": "CF Pachuca",
+    "hamburger sv": "HSV Hamburg", "afc bournemouth": "Bournemouth F.C", "bournemouth": "Bournemouth F.C",
+    "bosnia/herzegovina": "Bosnia and Herzegovina", "la coruña": "Deportivo de La Coruña", "parma": "Parma Calcio",
+    "manchester long zipped": "Manchester United", "ronaldo": "Portugal", "ronaldo personal": "Portugal",
+    "athletic bilbao": "Athletic", "athletic club": "Athletic", "tottenham hotspur": "Tottenham",
+}
+EXTRA_LEAGUE = {
+    "Μεξικό": ["América", "Club America", "Tigres", "Toluca", "Leon", "Club Leon", "Puebla", "Monterrey", "Cruz Azul", "Chivas", "Pumas", "Santos Laguna", "Atlas", "Necaxa", "Tijuana"],
+    "Σαουδική Αραβία": ["Al Ittihad", "Al Nassr", "Al Hilal Saudi", "Al Ahli Saudi", "Al Qadsiah", "Al Shabab"],
+    "Premier League": ["Ipswich Town", "Leicester City", "Southampton", "Sunderland", "Leeds United", "Burnley"],
+    "Serie A": ["Venezia", "Como", "Genoa", "Torino", "Udinese", "Lecce", "Cagliari", "Empoli", "Sassuolo", "Pisa"],
+    "La Liga": ["RCD Mallorca", "Mallorca", "Getafe", "Osasuna", "Celta Vigo", "Girona", "Rayo Vallecano", "Espanyol", "Elche", "Levante", "Real Oviedo"],
+    "Bundesliga": ["Köln", "FC Köln", "HSV Hamburg", "Werder Bremen", "Wolfsburg", "Union Berlin", "Freiburg", "Mainz", "St. Pauli", "Hoffenheim", "Augsburg", "Heidenheim"],
+    "Ligue 1": ["Lens", "Nice", "Rennes", "Nantes", "Strasbourg", "Toulouse", "Brest", "Lorient", "Metz", "Auxerre", "Angers", "Le Havre", "Paris FC"],
+    "Πορτογαλία": ["Braga", "SC Braga", "Vitória Guimarães", "Santa Clara", "Benfica", "Sporting CP", "FC Porto"],
+    "Βραζιλία": ["Vitória", "Fluminense", "Cruzeiro", "Corinthians", "Botafogo", "Vasco da Gama", "Gremio", "Grêmio", "Atletico Mineiro", "Bahia", "Fortaleza"],
+    "Τουρκία": ["Beşiktaş", "Besiktas", "Trabzonspor", "Fenerbahce", "Galatasaray"],
+    "Εθνικές Ευρώπης": ["Turkey", "Austria", "Czech Republic", "Albania", "Bosnia and Herzegovina", "Hungary", "Romania", "Slovakia", "Slovenia", "Ukraine", "Iceland", "Finland", "Greece", "Cyprus", "Georgia", "Northern Ireland", "Israel"],
+    "Εθνικές Αφρικής": ["Mali", "Burkina Faso", "Ivory Coast", "Cameroon", "Ghana", "Nigeria", "Egypt", "Tunisia", "Algeria", "Senegal", "Morocco", "South Africa", "DR Congo", "Cape Verde"],
+    "Εθνικές Ασίας": ["Palestine", "United Arab Emirates", "Saudi Arabia", "Qatar", "Iran", "Iraq", "Jordan", "China", "Thailand", "Vietnam", "Indonesia", "Uzbekistan"],
+    "Εθνικές Β. Αμερικής": ["USA", "Honduras", "Costa Rica", "Panama", "Jamaica", "Haiti", "Curacao", "El Salvador", "Guatemala"],
+}
+LEAGUE_FOR = {t.lower(): lg for lg, ts in EXTRA_LEAGUE.items() for t in ts}
 
 probe = {"strategies": {}, "samples": [], "notes": []}
 
@@ -69,6 +102,8 @@ def clean_title(t):
     t = re.sub(r"\bfootball shirt\b|\bsoccer shirt\b|\bsoccer jersey\b|\bfootball jersey\b", "Jersey", t, flags=re.I)
     t = re.sub(r"\bjersey\s+jersey\b", "Jersey", t, flags=re.I)
     t = re.sub(r"\bset\s+jersey\b", "Set", t, flags=re.I)
+    t = re.sub(r"\s+national team\b", "", t, flags=re.I)
+    t = re.sub(r"\b(windbreaker|jacket|hoodie|tracksuit|training suit|coat)\b((?:\s+\w+){0,2}?)\s+jersey\b", r"\1\2", t, flags=re.I)
     m = re.match(r"^((?:\d{4}(?:/\d{2})?\s+)?)player version\s+(.*)$", t, flags=re.I)   # «Player Version X» → «X Player Version»
     if m:
         t = f"{m.group(1)}{m.group(2)} Player Version"
@@ -267,7 +302,11 @@ def collect(get, existing, guess_team, guess_version):
             skipped += 1
             continue
         team = guess_team(title)
+        team = ALIASES.get(team.lower(), team)
         team = canon.get(team.lower(), team)
+        if not re.search(r"\b(19|20)\d\d\b", title) and team.lower() not in league_of:
+            skipped += 1
+            continue
         if team.lower() not in league_of:
             hits = [n for n in canon.values() if n.lower() in league_of and len(n) > 3
                     and re.search(rf"\b{re.escape(n)}\b", title, re.I)]
@@ -285,6 +324,20 @@ def collect(get, existing, guess_team, guess_version):
     probe["samples"] = [{"title": p["title"], "image": p["image"]} for p in raw[:8]]
     probe["added_samples"] = out[:8]
     return out
+
+
+def relink(items):
+    """Μετά το merge_teams: ξαναβρίσκει πρωτάθλημα για τα προϊόντα B."""
+    league_of = {}
+    for team, rows in _group([i for i in items if i.get("s") != "B"]).items():
+        c = Counter(r["league"] for r in rows if r["league"] not in ("Retro", "Παιδικά", "Γυναικεία"))
+        if c:
+            league_of[team.lower()] = c.most_common(1)[0][0]
+    for i in items:
+        if i.get("s") == "B":
+            i["team"] = ALIASES.get(i["team"].lower(), i["team"])
+            i["league"] = league_of.get(i["team"].lower()) or LEAGUE_FOR.get(i["team"].lower()) or "Άλλες ομάδες"
+    return items
 
 
 def _group(items):
