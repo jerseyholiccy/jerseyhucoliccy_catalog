@@ -15,8 +15,8 @@
   },
   "collections": {
    "handles": 227,
-   "pages": 681,
-   "found": 3370,
+   "pages": 676,
+   "found": 3348,
    "with_image": 0
   }
  },
@@ -60,10 +60,10 @@
  "used": "sitemap+collections",
  "merged": 3540,
  "raw": 3530,
- "added": 2300,
- "duplicates": 1200,
- "skipped": 30,
- "seconds": 596,
+ "added": 1980,
+ "duplicates": 1124,
+ "skipped": 426,
+ "seconds": 977,
  "added_samples": [
   {
    "id": "f2fc5ad460cb",
@@ -123,7 +123,7 @@
    "id": "9cca085caa6e",
    "title": "2026/27 Bologna Home Jersey",
    "team": "Bologna",
-   "league": "Άλλες ομάδες",
+   "league": "Serie A",
    "version": "Fan",
    "image": "https://img.staticdj.com/b3a1852c799387fc48e63e712a52baa4.jpg",
    "s": "B"
