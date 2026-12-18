@@ -15,8 +15,8 @@
   },
   "collections": {
    "handles": 227,
-   "pages": 676,
-   "found": 3346,
+   "pages": 677,
+   "found": 3351,
    "with_image": 0
   }
  },
@@ -63,7 +63,7 @@
  "added": 1977,
  "duplicates": 1123,
  "skipped": 425,
- "seconds": 917,
+ "seconds": 999,
  "added_samples": [
   {
    "id": "f2fc5ad460cb",
