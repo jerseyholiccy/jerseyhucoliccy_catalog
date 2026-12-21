@@ -5,7 +5,7 @@
    "found": 0
   },
   "sitemap": {
-   "root": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <sitemap>\n    <loc>https://www.enjoyfball.vip/sitemap_pages_1.xml.gz</loc>\n  </sitemap>\n  <sitemap>\n    <loc>https://www.enjoyfball.vip/sitemap_collections_1.xml.gz</loc>\n  </sitemap>\n  <sitemap>\n    <loc>https://www.enjoyfball.vip/sitemap_blogs_1.xml.gz</loc>\n  </sitemap>\n  <sitemap>\n    <l",
+   "root": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <sitemap>\n    <loc>https://www.enjoyfball.vip/sitemap_blogs_1.xml.gz</loc>\n  </sitemap>\n  <sitemap>\n    <loc>https://www.enjoyfball.vip/sitemap_pages_1.xml.gz</loc>\n  </sitemap>\n  <sitemap>\n    <loc>https://www.enjoyfball.vip/sitemap_collections_1.xml.gz</loc>\n  </sitemap>\n  <sitemap>\n    <l",
    "maps": [
     "https://www.enjoyfball.vip/sitemap_products_1.xml.gz"
    ],
@@ -63,7 +63,7 @@
  "added": 1977,
  "duplicates": 1123,
  "skipped": 425,
- "seconds": 920,
+ "seconds": 881,
  "added_samples": [
   {
    "id": "f2fc5ad460cb",
