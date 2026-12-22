@@ -77,7 +77,12 @@ svg.i{width:20px;height:20px;flex:none}
 .search input::-webkit-search-cancel-button{display:none}
 .clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:none;background:none;color:var(--muted);cursor:pointer;font-size:20px;border-radius:50%}
 .clear[hidden]{display:none}
-.row{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;-webkit-mask:linear-gradient(90deg,#000 92%,transparent);mask:linear-gradient(90deg,#000 92%,transparent)}
+.row{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;cursor:grab}
+.row.fr{-webkit-mask:linear-gradient(90deg,#000 90%,transparent);mask:linear-gradient(90deg,#000 90%,transparent)}
+.row.fl{-webkit-mask:linear-gradient(90deg,transparent,#000 10%);mask:linear-gradient(90deg,transparent,#000 10%)}
+.row.fl.fr{-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.row.drag{cursor:grabbing;user-select:none}
+@media(min-width:760px){#leagues{flex-wrap:wrap;overflow:visible;cursor:default;-webkit-mask:none!important;mask:none!important}}
 .row::-webkit-scrollbar{display:none}
 .row2{display:flex;gap:8px;align-items:center}
 .row2 .row{flex:1;min-width:0}
@@ -636,11 +641,40 @@ function chips(el, values, key, allLabel) {
     if (key === "league") state.team = "";
     update(); b.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
   };
+  rail(el);
+}
+// οριζόντια γραμμή φίλτρων: fade στις άκρες όπου υπάρχουν κι άλλα chips, σύρσιμο με ποντίκι, τροχός → οριζόντιο scroll
+function rail(el) {
+  const upd = () => {
+    const max = el.scrollWidth - el.clientWidth;
+    el.classList.toggle("fl", el.scrollLeft > 4);
+    el.classList.toggle("fr", max > 4 && el.scrollLeft < max - 4);
+  };
+  upd();
+  if (el._rail) return; el._rail = true;
+  el.addEventListener("scroll", upd, { passive: true });
+  addEventListener("resize", upd);
+  el.addEventListener("wheel", e => {
+    if (el.scrollWidth <= el.clientWidth || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    const max = el.scrollWidth - el.clientWidth;
+    if ((e.deltaY > 0 && el.scrollLeft >= max) || (e.deltaY < 0 && el.scrollLeft <= 0)) return;
+    e.preventDefault(); el.scrollLeft += e.deltaY;
+  }, { passive: false });
+  let sx = 0, sl = 0, down = false, moved = false;
+  el.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; down = true; moved = false; sx = e.clientX; sl = el.scrollLeft; });
+  addEventListener("pointermove", e => {
+    if (!down) return; const dx = e.clientX - sx;
+    if (!moved && Math.abs(dx) > 5) { moved = true; el.classList.add("drag"); }
+    if (moved) el.scrollLeft = sl - dx;
+  });
+  addEventListener("pointerup", () => { if (down && moved) setTimeout(() => el.classList.remove("drag"), 0); down = false; });
+  el.addEventListener("click", e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
 }
 function countBy(list, key) { const m = new Map(); list.forEach(i => m.set(i[key], (m.get(i[key]) || 0) + 1)); return m; }
 
 function refreshFilters() {
-  const leagues = [...countBy(state.items, "league")].sort((a, b) => b[1] - a[1]).map(([l]) => [l, l]);
+  const PIN = "Ελλάδα & Κύπρος";
+  const leagues = [...countBy(state.items, "league")].sort((a, b) => (b[0] === PIN) - (a[0] === PIN) || b[1] - a[1]).map(([l]) => [l, l]);
   chips($("leagues"), leagues, "league", "Όλα");
   const order = ["Fan", "Player", "Retro", "Παιδικά", "Γυναικεία"];
   const versions = [...new Set(state.items.map(i => i.version))].sort((a, b) => order.indexOf(a) - order.indexOf(b)).map(v => [v, v]);
