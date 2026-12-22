@@ -308,6 +308,24 @@ def build():
             (OUT_DIR / "ef_probe.json").write_text(json.dumps(enjoyfball.probe, ensure_ascii=False, indent=1), encoding="utf-8")
         except Exception:
             pass
+    if CONFIG.get("vfe", True) and out:
+        try:
+            import vfe
+            print("→ Ελλάδα & Κύπρος (πηγή C)")
+            extra = vfe.collect()
+            print(f"   +{len(extra)} νέα προϊόντα")
+            out.extend(extra)
+        except Exception as e:  # ποτέ δεν σταματάμε τον κύριο κατάλογο
+            print(f"  ! Πηγή C απέτυχε: {e}")
+        try:
+            OUT_DIR.mkdir(exist_ok=True)
+            (OUT_DIR / "vfe_probe.json").write_text(json.dumps(vfe.probe, ensure_ascii=False, indent=1), encoding="utf-8")
+        except Exception:
+            pass
+    GR = {"Olympiacos", "Panathinaikos", "PAOK", "AEK Athens", "AEK Larnaca", "Omonia", "Aris", "APOEL", "Anorthosis", "Greece", "Cyprus"}
+    for i in out:
+        if i["team"] in GR:
+            i["league"] = "Ελλάδα & Κύπρος"
     out.extend(load_extra())
 
     if not out:

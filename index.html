@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://formsubmit.co https://script.google.com https://script.googleusercontent.com; form-action https://formsubmit.co; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Jerseyholic CY · Κατάλογος</title>
+<meta name="description" content="Φανέλες ομάδων, εθνικών, retro και NBA. Διάλεξε, βάλε όνομα και αριθμό και στείλε παραγγελία στο WhatsApp. Jerseyholic CY, Κύπρος.">
+<meta name="theme-color" content="#0E0D0B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jerseyholic CY">
+<meta property="og:title" content="Jerseyholic CY · Κατάλογος φανέλων">
+<meta property="og:description" content="Your football. Your jersey. Χιλιάδες φανέλες, παραγγελία στο WhatsApp.">
+<meta property="og:url" content="https://jerseyholiccy.github.io/jerseyhucoliccy_catalog/">
+<meta property="og:image" content="https://jerseyholiccy.github.io/jerseyhucoliccy_catalog/icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Fira+Sans+Extra+Condensed:ital,wght@0,600;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E0D0B; --surface:#17150F; --surface-2:#1F1C15; --line:#2F2A20; --line-2:#463E2E;
+  --gold:#D6B97E; --gold-hi:#EAD3A0; --gold-ink:#14100A;
+  --text:#F1EBDD; --muted:#A69D8A; --dim:#7D7566; --bad:#F0A08A; --wa:#25D366;
+  --display:"Fira Sans Extra Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Commissioner",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--text);font:16px/1.5 var(--body);
+  padding-bottom:env(safe-area-inset-bottom,0px);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.i{width:20px;height:20px;flex:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;text-align:center;padding-top:calc(30px + env(safe-area-inset-top,0px));padding-bottom:22px;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:-60px;width:640px;height:640px;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(214,185,126,.20),rgba(214,185,126,0) 70%);pointer-events:none}
+.logo{position:relative;width:clamp(140px,36vw,200px);height:auto;aspect-ratio:1;margin:0 auto;filter:drop-shadow(0 18px 40px rgba(0,0,0,.6))}
+.tagline{position:relative;margin:14px 0 0;font:italic 800 clamp(28px,6.4vw,42px)/1 var(--display);color:var(--gold);letter-spacing:.01em}
+.lede{position:relative;max-width:46ch;margin:10px auto 0;color:var(--muted)}
+.stats{position:relative;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted);background:rgba(23,21,15,.6)}
+.pill b{color:var(--gold-hi);font-weight:600}
+.steps{position:relative;list-style:none;margin:22px auto 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:640px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 10px;font-size:13px;color:var(--muted);line-height:1.35}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:26px;height:26px;margin:0 auto 6px;border-radius:50%;
+  background:var(--gold);color:var(--gold-ink);font:italic 800 16px/1 var(--display)}
+.steps b{display:block;color:var(--text);font-weight:600;font-size:14px;margin-bottom:2px}
+@media (max-width:600px){.steps{gap:6px;margin-top:18px}.steps li{padding:9px 6px;font-size:12px}.steps li::before{width:22px;height:22px;font-size:14px;margin-bottom:4px}.steps b{font-size:13px}}
+@media (prefers-reduced-motion:no-preference){
+  .logo{animation:arrive .9s cubic-bezier(.2,.8,.2,1) both}
+  .tagline,.lede,.stats,.steps{animation:fade .8s .3s both}
+  @keyframes arrive{from{opacity:0;transform:scale(.86) rotate(-8deg)}to{opacity:1;transform:none}}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+
+/* ---------- filter bar ---------- */
+.bar{position:sticky;top:0;z-index:5;background:rgba(14,13,11,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px}
+.bar .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+.search{position:relative;display:block}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+.search input{width:100%;padding:12px 40px 12px 42px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:border-color .15s;font-size:16px}
+.search input::placeholder{color:var(--dim)}
+.search input:focus{border-color:var(--gold);outline:none}
+.search input::-webkit-search-cancel-button{display:none}
+.clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:none;background:none;color:var(--muted);cursor:pointer;font-size:20px;border-radius:50%}
+.clear[hidden]{display:none}
+.row{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;cursor:grab}
+.row.fr{-webkit-mask:linear-gradient(90deg,#000 90%,transparent);mask:linear-gradient(90deg,#000 90%,transparent)}
+.row.fl{-webkit-mask:linear-gradient(90deg,transparent,#000 10%);mask:linear-gradient(90deg,transparent,#000 10%)}
+.row.fl.fr{-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.row.drag{cursor:grabbing;user-select:none}
+@media(min-width:760px){#leagues{flex-wrap:wrap;overflow:visible;cursor:default;-webkit-mask:none!important;mask:none!important}}
+.row::-webkit-scrollbar{display:none}
+.row2{display:flex;gap:8px;align-items:center}
+.row2 .row{flex:1;min-width:0}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;cursor:pointer;font-size:14px;white-space:nowrap;color:var(--text);transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--line-2)}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);font-weight:600}
+.chip small{opacity:.6;font-size:12px;margin-left:4px}
+.teams{flex:none;max-width:46%;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:14px}
+
+/* ---------- grid ---------- */
+main{padding:18px 0 40px}
+.popular{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px;align-items:center}
+.popular[hidden]{display:none}
+.popular>span{font-size:13px;color:var(--muted);margin-right:2px}
+.popular .chip{font-size:13px;padding:5px 11px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px;min-height:30px}
+.count{color:var(--muted);font-size:14px;margin:0}
+.reset{border:none;background:none;color:var(--gold-hi);font-size:14px;cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.reset[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:12px}
+@media (min-width:720px){.grid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(214,185,126,.55);transform:translateY(-2px)}
+.card .ph{position:relative;aspect-ratio:1;background:#ECE8E1}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .in{position:absolute;top:8px;right:8px;background:var(--gold);color:var(--gold-ink);font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px}
+.card .meta{padding:10px 12px 13px;display:grid;gap:3px}
+.team{font:italic 800 21px/1.05 var(--display);color:var(--gold);letter-spacing:.01em}
+.title{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{justify-self:start;margin-top:6px;font-size:11.5px;color:var(--gold-hi);border:1px solid rgba(214,185,126,.35);border-radius:6px;padding:1px 7px}
+.more{display:block;margin:30px auto 0;border:1px solid var(--gold);background:transparent;color:var(--gold-hi);border-radius:12px;padding:12px 24px;cursor:pointer;font-weight:600}
+.more:hover{background:var(--gold);color:var(--gold-ink)}
+.empty{padding:60px 0;text-align:center;color:var(--muted)}
+.empty a{color:var(--gold-hi)}
+.skel{aspect-ratio:.78;border-radius:14px;background:linear-gradient(100deg,var(--surface) 30%,var(--surface-2) 50%,var(--surface) 70%);background-size:300% 100%;animation:sh 1.4s infinite linear}
+@keyframes sh{to{background-position:-150% 0}}
+
+/* ---------- dialogs ---------- */
+dialog{border:1px solid var(--line);padding:0;border-radius:18px;background:var(--surface);color:var(--text);
+  width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(5,4,3,.78);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.x{position:absolute;top:10px;right:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(14,13,11,.85);color:var(--text);cursor:pointer;font-size:22px;line-height:1}
+.pimg{width:100%;aspect-ratio:1;object-fit:contain;background:#ECE8E1}
+.body{padding:18px 20px 22px;display:grid;gap:14px}
+.ptitle{display:grid;gap:4px}
+.ptitle .team{font-size:34px}
+.ptitle p{margin:0;color:var(--muted);font-size:14px}
+.field{display:grid;gap:7px;border:0;margin:0;padding:0;min-width:0}
+.field>span,.field>legend{font-size:13px;color:var(--muted);padding:0}
+.field b{color:var(--gold-hi);font-weight:600}
+.field input,.field textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--text);font-size:16px}
+.field input:focus,.field textarea:focus{border-color:var(--gold);outline:none}
+.field input::placeholder,.field textarea::placeholder{color:var(--dim)}
+.field textarea{min-height:64px;resize:vertical}
+.note{font-size:12.5px;color:var(--muted);margin:0}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opt{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:8px 13px;cursor:pointer;font-size:14px;color:var(--text);min-width:46px}
+.opt[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface-2);justify-self:start}
+.qty button{width:40px;height:40px;border:none;background:none;cursor:pointer;font-size:18px;color:var(--gold-hi)}
+.qty output{min-width:32px;text-align:center;font-weight:600}
+.err{color:var(--bad);font-size:13px;min-height:1em;margin:0}
+.btns{display:grid;grid-template-columns:1fr auto auto;gap:8px}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:var(--gold-ink);border:none;border-radius:12px;padding:14px 16px;font-weight:700;cursor:pointer;text-decoration:none;font-size:16px}
+.cta:hover{background:var(--gold-hi)}
+.cta:disabled{opacity:.6;cursor:wait}
+.ghost{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line-2);color:var(--gold-hi);background:transparent;border-radius:12px;padding:12px 14px;font-weight:600;cursor:pointer;text-decoration:none;font-size:15px}
+.ghost:hover{border-color:var(--gold);background:rgba(214,185,126,.08)}
+.links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:14px}
+.links a,.links button{color:var(--muted);background:none;border:none;cursor:pointer;display:inline-flex;gap:6px;align-items:center;text-decoration:none;padding:4px}
+.links a:hover,.links button:hover{color:var(--gold-hi)}
+.links svg{width:17px;height:17px}
+
+/* cart sheet */
+#cart{width:min(520px,100vw);max-width:100vw;max-height:100dvh;height:100dvh;margin:0 0 0 auto;border-radius:0;border-width:0 0 0 1px}
+@media (max-width:600px){#cart{height:auto;max-height:94dvh;margin:auto 0 0;border-radius:20px 20px 0 0;border-width:1px 0 0}}
+.chead{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.chead h2{margin:0;font:italic 800 30px/1 var(--display);color:var(--gold)}
+.chead .x{position:static}
+.lines{display:grid;gap:10px}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--surface-2)}
+.line img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:#ECE8E1}
+.line .t{font-weight:600;font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.line .s{font-size:12.5px;color:var(--muted);margin-top:2px}
+.line .rm{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;font-size:18px}
+.line .rm:hover{color:var(--bad);border-color:var(--bad)}
+.sep{border:0;border-top:1px solid var(--line);margin:4px 0}
+.cart-empty{text-align:center;color:var(--muted);padding:30px 0}
+.done{display:grid;gap:12px;text-align:center;padding:10px 0}
+.done h3{margin:0;font:italic 800 32px/1.05 var(--display);color:var(--gold)}
+.done p{margin:0;color:var(--muted)}
+.ref{font:600 15px/1 var(--body);color:var(--gold-hi);letter-spacing:.05em}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* ---------- floating buttons, toast, footer ---------- */
+.fabs{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;display:grid;gap:10px;justify-items:end}
+.fab{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-2);background:var(--surface);color:var(--gold-hi);box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:pointer;text-decoration:none;position:relative}
+.fab svg{width:25px;height:25px}
+.fab.main{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);width:auto;padding:0 20px 0 16px;border-radius:999px;gap:8px;display:flex;align-items:center;font-weight:700}
+.fab.main[hidden]{display:none}
+.badge{background:var(--gold-ink);color:var(--gold-hi);border-radius:999px;font-size:12px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
+.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.12)}}
+
+/* ---------- info links, deliveries strip, info dialogs ---------- */
+.infolinks{position:relative;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.infolinks button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-2);background:rgba(23,21,15,.7);color:var(--gold-hi);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.infolinks button:hover{border-color:var(--gold);background:rgba(214,185,126,.08)}
+.infolinks svg{width:17px;height:17px}
+.newsec{padding-top:22px;padding-bottom:8px;scroll-margin-top:90px}
+.newsec .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.newsec h2{margin:0;white-space:nowrap;font:italic 800 26px/1 var(--display);color:var(--gold)}
+.newsec .hd span{font-size:13px;color:var(--muted)}
+.newrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 12px;-webkit-overflow-scrolling:touch}
+.newrow .card{flex:0 0 176px;scroll-snap-align:start}
+@media (min-width:720px){.newrow .card{flex-basis:215px}}
+.card .nb{position:absolute;top:8px;left:8px;background:#B3202F;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;letter-spacing:.04em}
+.card .pr{margin-left:auto;font-weight:800;color:var(--gold-hi)}
+.mbanner{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--gold);border-radius:16px;background:linear-gradient(100deg,#1b1810,#0f0e0b);padding:10px 14px 10px 10px;cursor:pointer;color:var(--text)}
+.mbanner img{width:72px;height:72px;border-radius:12px;object-fit:cover;flex:none}
+.mbanner span{display:grid;gap:3px;font-size:13.5px;color:var(--muted);line-height:1.35;flex:1}
+.mbanner b{font:italic 800 19px/1.1 var(--display);color:var(--gold-hi)}
+.mbanner i{font-style:normal;font-weight:700;font-size:13px;background:var(--gold);color:var(--gold-ink);border-radius:999px;padding:7px 13px;flex:none}
+.strip button.nw::after{content:"Νέο"}
+.thumbs{display:flex;gap:8px;padding:8px 14px 0;overflow-x:auto}
+.thumbs button{flex:0 0 58px;height:58px;border:2px solid var(--line);border-radius:10px;overflow:hidden;padding:0;background:#ECE8E1;cursor:pointer}
+.thumbs button[aria-pressed="true"]{border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.promo a{color:#fff;text-decoration:underline}
+.deliv{padding:28px 0 26px;border-top:1px solid var(--line);scroll-margin-top:180px}
+.deliv .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.deliv h2{margin:0;white-space:nowrap;font:italic 800 26px/1 var(--display);color:var(--gold)}
+.deliv .hd span{font-size:13px;color:var(--muted)}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:none;width:132px;aspect-ratio:4/5;border-radius:12px;overflow:hidden;border:1px solid var(--line);padding:0;cursor:pointer;scroll-snap-align:start;background:#0E0D0B;position:relative}
+@media (min-width:720px){.strip button{width:168px}}
+.strip img{width:100%;height:100%;object-fit:cover}
+.strip button::after{content:"✓ Παραδόθηκε";position:absolute;left:6px;top:6px;font-size:10.5px;font-weight:700;color:var(--gold-ink);background:var(--gold);border-radius:999px;padding:2px 7px}
+#lb{width:min(520px,calc(100vw - 20px))}
+#lb img{width:100%;max-height:72dvh;object-fit:contain;background:#0E0D0B}
+.lbbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
+.lbbar p{margin:0;font:italic 800 22px/1.1 var(--display);color:var(--gold)}
+.lbbar small{display:block;font:500 12.5px/1.3 var(--body);color:var(--muted);margin-top:3px}
+.lbnav{display:flex;gap:6px}
+.lbnav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);background:none;color:var(--gold-hi);font-size:20px;cursor:pointer}
+.info .body{gap:12px}
+.info h2{margin:0;font:italic 800 32px/1 var(--display);color:var(--gold)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.tbl th{font-size:12px;font-weight:600;color:var(--muted);text-align:center;padding:8px 4px;border-bottom:1px solid var(--line-2)}
+.tbl td{text-align:center;padding:9px 5px;border-bottom:1px solid var(--line);white-space:nowrap}
+@media (max-width:420px){.tbl{font-size:13px}.tbl th{font-size:11px}}
+.tbl td:first-child{font-weight:700;color:var(--gold-hi)}
+.faq details{border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.faq details+details{margin-top:8px}
+.faq summary{cursor:pointer;padding:13px 40px 13px 14px;font-weight:600;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--gold-hi);font-size:20px}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0;padding:0 14px 14px;color:var(--muted);font-size:14.5px}
+.finder{border:1px solid var(--line-2);border-radius:14px;background:var(--surface-2);padding:14px;display:grid;gap:10px}
+.finder h3{margin:0;font:italic 800 22px/1 var(--display);color:var(--gold)}
+.finder .two input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font-size:16px}
+.finder .two input:focus{border-color:var(--gold);outline:none}
+.fres{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;min-height:44px}
+.fres p{margin:0;color:var(--muted);font-size:14px}
+.fres b{font:italic 800 34px/1 var(--display);color:var(--gold-hi);margin-left:6px;vertical-align:-4px}
+.fres .cta{padding:10px 14px;font-size:14px}
+.sizelink{background:none;border:none;color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px;font-size:13px;cursor:pointer;padding:0;margin-left:8px}
+
+/* ---------- animated hero ---------- */
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
+.hero>*:not(#fx){position:relative;z-index:1}
+.logo-wrap{position:relative;width:clamp(140px,36vw,200px);margin:0 auto}
+.logo-wrap .logo{width:100%}
+.logo-wrap::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,240,200,.55) 50%,transparent 65%) no-repeat;background-size:250% 100%;background-position:150% 0;
+  -webkit-mask:radial-gradient(circle,#000 68%,transparent 70%);mask:radial-gradient(circle,#000 68%,transparent 70%)}
+.fan{position:relative;height:clamp(200px,52vw,300px);margin:22px auto 0;max-width:560px;perspective:900px}
+.fan .jc{position:absolute;left:50%;top:0;width:clamp(120px,32vw,180px);aspect-ratio:4/5;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(214,185,126,.55);box-shadow:0 22px 50px rgba(0,0,0,.6);background:#0E0D0B;transform-style:preserve-3d;
+  transform:translateX(-50%) translateX(var(--x)) translateY(var(--y)) rotateZ(var(--r)) rotateY(calc(var(--ry) + var(--tx)*14deg)) rotateX(calc(var(--ty)*-10deg));
+  transition:transform .25s ease-out;will-change:transform}
+.fan .jc img{width:100%;height:100%;object-fit:cover;display:block}
+.fan .jc::after{content:"";position:absolute;inset:0;background:linear-gradient(calc(110deg + var(--tx)*30deg),transparent 40%,rgba(255,236,190,.22) 50%,transparent 60%);pointer-events:none}
+.fan .c1{--x:-62%;--y:22px;--r:-9deg;--ry:14deg;z-index:1}
+.fan .c2{--x:0%;--y:0px;--r:0deg;--ry:0deg;z-index:3}
+.fan .c3{--x:62%;--y:22px;--r:9deg;--ry:-14deg;z-index:2}
+.fan{--tx:0;--ty:0}
+@media (prefers-reduced-motion:no-preference){
+  .logo-wrap::after{animation:shine 5s 1.2s ease-in-out infinite}
+  @keyframes shine{0%,70%{background-position:150% 0}100%{background-position:-60% 0}}
+  .fan .jc{animation:float 6s ease-in-out infinite}
+  .fan .c1{animation-delay:-2s}.fan .c3{animation-delay:-4s}
+  @keyframes float{50%{translate:0 -8px}}
+  .fan{animation:fanIn 1s .25s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes fanIn{from{opacity:0;transform:translateY(30px) scale(.92)}to{opacity:1;transform:none}}
+  .card{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 35ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+
+/* ---------- marquee ---------- */
+.marq{position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(90deg,#0E0D0B,#17150F 50%,#0E0D0B);padding:12px 0;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq-track{display:flex;gap:0;width:max-content;animation:marq 60s linear infinite}
+.marq:hover .marq-track{animation-play-state:paused}
+.marq button{flex:none;background:none;border:none;cursor:pointer;color:var(--gold);font:italic 800 26px/1 var(--display);letter-spacing:.02em;padding:0 18px;white-space:nowrap;text-transform:uppercase;display:inline-flex;align-items:center;gap:18px}
+.marq button::after{content:"✦";color:var(--line-2);font-size:16px}
+.marq button:hover{color:var(--gold-hi)}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marq{overflow-x:auto}.marq-track{animation:none}}
+/* ---------- steps reveal ---------- */
+.steps li{position:relative;overflow:hidden}
+.steps .ico{display:block;width:28px;height:28px;margin:0 auto 6px;color:var(--gold)}
+.steps li::before{position:absolute;top:8px;left:8px;width:20px!important;height:20px!important;font-size:12px!important;margin:0!important}
+@media (prefers-reduced-motion:no-preference){
+  .steps.js li{opacity:0;transform:translateY(16px) scale(.96);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1),border-color .5s,box-shadow .5s}
+  .steps.js li.lit{opacity:1;transform:none;border-color:rgba(214,185,126,.6);box-shadow:0 0 0 1px rgba(214,185,126,.15),0 10px 30px rgba(214,185,126,.08)}
+  .steps.js li.lit .ico{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+  @keyframes pop{from{transform:scale(.3) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+  .steps.js li.lit::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,236,190,.14) 50%,transparent 70%);transform:translateX(-100%);animation:sweep 1.2s .2s ease-out forwards}
+  @keyframes sweep{to{transform:translateX(100%)}}
+}
+/* ---------- 3D ring ---------- */
+.ring-wrap{position:relative;overflow:hidden;height:clamp(230px,56vw,300px);perspective:520px;margin-top:6px;touch-action:pan-y;cursor:grab;user-select:none}
+.ring-wrap:active{cursor:grabbing}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.ring button{position:absolute;width:var(--cw);aspect-ratio:4/5;left:calc(var(--cw) / -2);top:calc(var(--cw) * -.625);padding:0;border:1px solid rgba(214,185,126,.5);border-radius:12px;overflow:hidden;background:#0E0D0B;cursor:pointer;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.ring img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ring-hint{text-align:center;font-size:12.5px;color:var(--dim);margin:4px 0 0}
+
+/* ---------- xmas promo, wishlist, gift ---------- */
+.promo{position:relative;z-index:7;background:linear-gradient(90deg,#7a1414,#a51d1d 50%,#7a1414);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:9px 40px 9px 14px;line-height:1.35}
+.promo b{color:#ffe7a8}
+.promo button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:none;background:none;color:#fff;font-size:18px;cursor:pointer}
+.heart{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(14,13,11,.72);color:#fff;font-size:17px;line-height:1;cursor:pointer;z-index:1;transition:transform .15s}
+.heart.on{color:#ff4d6d}
+.heart:active{transform:scale(.85)}
+.fab.wish{font-size:22px;color:#ff4d6d}
+.fab .wbadge{position:absolute;top:-4px;right:-4px;background:var(--gold);color:var(--gold-ink);border-radius:999px;font-size:11px;font-weight:700;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.wlist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.wlist .wi{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface-2);cursor:pointer;text-align:left;padding:0;color:var(--text)}
+.wlist .wi img{width:100%;aspect-ratio:1;object-fit:cover;background:#ECE8E1;display:block}
+.wlist .wi span{display:block;padding:6px 8px 8px;font-size:12.5px;line-height:1.25}
+.wlist .wi b{display:block;font:italic 800 17px/1 var(--display);color:var(--gold)}
+.wlist .wi .x2{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:rgba(14,13,11,.75);color:#fff;border:none;cursor:pointer}
+.deal{border:1px dashed var(--gold);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--gold-hi);background:rgba(214,185,126,.06)}
+.giftbox{display:grid;gap:8px}
+.check{display:flex;gap:10px;align-items:center;font-size:15px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--gold)}
+.tracklink{background:none;border:1px solid var(--line);color:var(--gold);border-radius:999px;padding:10px 16px;font:inherit;font-size:14px;cursor:pointer;margin:6px 0}
+.tform{display:grid;gap:12px}
+.tsteps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:0}
+.tsteps li{position:relative;padding:0 0 18px 34px;color:var(--muted);font-size:15px}
+.tsteps li::before{content:"";position:absolute;left:8px;top:4px;width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:var(--bg)}
+.tsteps li::after{content:"";position:absolute;left:15px;top:20px;bottom:0;width:2px;background:var(--line)}
+.tsteps li:last-child::after{display:none}
+.tsteps li.ok{color:var(--text)}
+.tsteps li.ok::before{background:var(--gold);border-color:var(--gold)}
+.tsteps li.ok::after{background:var(--gold)}
+.tsteps li.now{color:var(--gold-hi);font-weight:700}
+.tsteps li.now::before{box-shadow:0 0 0 5px rgba(214,185,126,.25)}
+.tsteps li.now::after{background:var(--line)}
+.tmeta{font-size:13px;color:var(--muted);margin-top:4px}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:20;
+  background:var(--text);color:var(--gold-ink);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;transition:.25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:26px 0 110px;color:var(--muted);font-size:14px;text-align:center;display:grid;gap:8px}
+footer a{color:var(--gold-hi)}
+footer small{color:var(--dim)}
+</style>
+</head>
+<body>
+
+<div class="promo" id="promo" hidden><span id="promoT">🎄 Χριστουγεννιάτικη προσφορά: <b>2 φανέλες 80€</b> · <b>3 φανέλες 110€</b> · έως 20/12</span><button type="button" id="promoX" aria-label="Κλείσιμο">×</button></div>
+
+<header class="hero wrap">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="logo-wrap"><img class="logo" src="logo.webp" alt="Jerseyholic CY" width="200" height="200"></div>
+  <p class="tagline">Your football. Your jersey.</p>
+  <div class="fan" id="fan" aria-hidden="true">
+    <div class="jc c1"><img src="j02.webp" alt="" width="180" height="225" fetchpriority="high"></div>
+    <div class="jc c3"><img src="j04.webp" alt="" width="180" height="225"></div>
+    <div class="jc c2"><img src="j01.webp" alt="" width="180" height="225" fetchpriority="high"></div>
+  </div>
+  <p class="lede">Ομάδες, εθνικές, retro και NBA. Βάλε όνομα και αριθμό και στείλε την παραγγελία σου στο WhatsApp.</p>
+  <div class="stats"><span class="pill" id="total">Φόρτωση…</span><span class="pill" id="teamsN" hidden></span><span class="pill" id="updated" hidden></span></div>
+  <ol class="steps">
+    <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3Z"/></svg><b>Διάλεξε</b>φανέλα και μέγεθος</li>
+    <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b>Βάλ' τη</b>στο καλάθι</li>
+    <li><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg><b>Στείλε</b>στο WhatsApp, σου λέμε τιμή</li>
+  </ol>
+  <div class="infolinks">
+    <button type="button" data-open="deliv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4V7Z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>Παραλαβές</button>
+    <button type="button" data-open="sizesDlg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21l-4-4Z"/><path d="m7 13 2 2m1-5 2 2m1-5 2 2"/></svg>Μεγέθη</button>
+    <button type="button" data-open="faqDlg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Συχνές ερωτήσεις</button>
+  </div>
+</header>
+
+<section class="newsec wrap" id="new" aria-label="Mystery Box">
+  <div class="newrow" id="newRow"></div>
+</section>
+
+<div class="marq" id="marq" aria-label="Δημοφιλείς ομάδες"><div class="marq-track" id="marqT"></div></div>
+
+<div class="bar">
+  <div class="wrap">
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Ψάξε ομάδα, παίκτη ή σεζόν, π.χ. Real 26/27" aria-label="Αναζήτηση" autocomplete="off" enterkeyhint="search">
+      <button class="clear" id="qClear" type="button" aria-label="Καθαρισμός" hidden>×</button>
+    </label>
+    <div class="row" id="leagues" role="group" aria-label="Κατηγορία"></div>
+    <div class="row2">
+      <div class="row" id="versions" role="group" aria-label="Τύπος"></div>
+      <select class="teams" id="team" aria-label="Ομάδα"><option value="">Όλες οι ομάδες</option></select>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="popular" id="popular" hidden></div>
+  <div class="head"><p class="count" id="count"></p><button class="reset" id="reset" type="button" hidden>Καθαρισμός φίλτρων</button></div>
+  <div class="grid" id="grid"></div>
+  <button class="more" id="more" type="button" hidden>Δείξε περισσότερες</button>
+  <div class="empty" id="empty" hidden></div>
+</main>
+
+<section class="deliv wrap" id="deliv" aria-labelledby="delivH">
+  <div class="hd"><h2 id="delivH">Παραλαβές πελατών</h2><span>Πραγματικές φωτογραφίες</span></div>
+  <div class="strip" id="strip"></div>
+  <div class="ring-wrap" id="ringW" hidden><div class="ring" id="ring"></div></div>
+  <p class="ring-hint" id="ringHint" hidden>Σύρε για να γυρίσει · Πάτα για μεγέθυνση</p>
+</section>
+
+<footer class="wrap">
+  <span>Δεν βρίσκεις αυτό που θέλεις; <a id="igFoot" href="https://www.instagram.com/jerseyholiccy/" target="_blank" rel="noopener">Στείλε μας μήνυμα</a> και το βρίσκουμε.</span>
+  <button type="button" class="tracklink" id="trackOpen" hidden>📦 Πού είναι η παραγγελία μου;</button>
+  <small>Instagram <a href="https://instagram.com/jerseyholiccy" target="_blank" rel="noopener">@jerseyholiccy</a> · Κύπρος</small>
+</footer>
+
+<div class="fabs">
+  <a class="fab" id="fabIg" href="https://www.instagram.com/jerseyholiccy/" target="_blank" rel="noopener" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+  </a>
+  <button class="fab wish" id="fabWish" type="button" hidden aria-label="Λίστα επιθυμιών">♥<span class="wbadge" id="wBadge">0</span></button>
+  <button class="fab main" id="fabCart" type="button" hidden aria-label="Καλάθι">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+    Καλάθι <span class="badge" id="badge">0</span>
+  </button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- product -->
+<dialog id="dlg" aria-labelledby="pTeam">
+  <button class="x" data-close aria-label="Κλείσιμο">×</button>
+  <img class="pimg" id="pImg" alt="">
+  <div class="thumbs" id="pThumbs" hidden></div>
+  <div class="body">
+    <div class="ptitle"><div class="team" id="pTeam"></div><p id="pTitle"></p><span class="tag" id="pTag"></span></div>
+    <fieldset class="field"><legend>Μέγεθος <b>*</b><button type="button" class="sizelink" data-open="sizesDlg">Βρες το μέγεθός σου</button></legend><div class="opts" id="sizes"></div><p class="note" id="sizeNote" hidden></p></fieldset>
+    <fieldset class="field" id="pMystery" hidden><legend>Τι θέλεις να περιέχει; <b>*</b></legend><div class="opts" id="mCats"></div>
+      <label class="field" style="margin-top:8px"><span>Ομάδες που ΔΕΝ θες (προαιρετικό)</span><input id="mNo" maxlength="60" placeholder="π.χ. Barcelona, Παναθηναϊκός"></label>
+      <p class="note" style="margin:6px 0 0">Δεν ξέρεις τι θα βγει, αλλά η φανέλα κοστίζει κανονικά 45€. Εσύ διαλέγεις μέγεθος, κατηγορία και ποιες ομάδες δεν θες.</p></fieldset>
+    <label class="field" id="pPrintWrap"><span>Όνομα &amp; αριθμός στην πλάτη (προαιρετικό)</span><input id="pPrint" maxlength="30" placeholder="π.χ. RONALDO 7" autocapitalize="characters"></label>
+    <div class="field"><span>Ποσότητα</span><div class="qty"><button type="button" id="qMinus" aria-label="Λιγότερα">−</button><output id="qVal">1</output><button type="button" id="qPlus" aria-label="Περισσότερα">+</button></div></div>
+    <p class="err" id="pErr" aria-live="polite"></p>
+    <div class="btns">
+      <button class="cta" id="pAdd" type="button">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        Βάλ' το στο καλάθι
+      </button>
+      <button class="ghost" id="pWish" type="button" aria-label="Λίστα επιθυμιών" style="color:#ff4d6d;font-size:20px">♡</button>
+      <button class="ghost" id="pShare" type="button" aria-label="Κοινοποίηση">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+      </button>
+    </div>
+    <div class="links">
+      <a id="pIg" href="https://www.instagram.com/jerseyholiccy/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Έχεις ερώτηση; Instagram
+      </a>
+    </div>
+  </div>
+</dialog>
+
+<!-- lightbox -->
+<dialog id="lb" aria-label="Φωτογραφία παραλαβής">
+  <button class="x" data-close aria-label="Κλείσιμο">×</button>
+  <img id="lbImg" alt="">
+  <div class="lbbar"><p id="lbCap"></p><div class="lbnav"><button type="button" id="lbPrev" aria-label="Προηγούμενη">‹</button><button type="button" id="lbNext" aria-label="Επόμενη">›</button></div></div>
+</dialog>
+
+<!-- size guide -->
+<dialog id="sizesDlg" class="info" aria-labelledby="szH">
+  <button class="x" data-close aria-label="Κλείσιμο">×</button>
+  <div class="body">
+    <h2 id="szH">Οδηγός μεγεθών</h2>
+    <p class="note">Οι διαστάσεις είναι του ρούχου σε εκατοστά. Μπορεί να διαφέρουν 1–4 cm. Αν είσαι ανάμεσα σε δύο μεγέθη, πάρε το μεγαλύτερο.</p>
+    <div class="finder" id="finder">
+      <h3>Βρες το μέγεθός σου</h3>
+      <div class="two">
+        <label class="field"><span>Ύψος (cm)</span><input id="fH" type="number" inputmode="numeric" min="90" max="220" placeholder="π.χ. 178"></label>
+        <label class="field"><span>Κιλά</span><input id="fW" type="number" inputmode="numeric" min="15" max="160" placeholder="π.χ. 75"></label>
+      </div>
+      <div class="opts" id="fFit" role="group" aria-label="Εφαρμογή"></div>
+      <div class="fres" id="fRes"><p>Γράψε ύψος και κιλά για πρόταση.</p></div>
+    </div>
+    <div class="tabs" id="szTabs"></div>
+    <div id="szTable" style="overflow-x:auto"></div>
+    <p class="note" id="szNote"></p>
+    <a class="ghost" id="szAsk" href="https://www.instagram.com/jerseyholiccy/" target="_blank" rel="noopener">Δεν είσαι σίγουρος; Στείλε μας ύψος & κιλά</a>
+  </div>
+</dialog>
+
+<!-- FAQ -->
+<dialog id="faqDlg" class="info" aria-labelledby="faqH">
+  <button class="x" data-close aria-label="Κλείσιμο">×</button>
+  <div class="body faq">
+    <h2 id="faqH">Συχνές ερωτήσεις</h2>
+    <div>
+      <details open><summary>Πώς παραγγέλνω;</summary><p>Διαλέγεις φανέλα και μέγεθος, τη βάζεις στο καλάθι και στέλνεις την παραγγελία στο WhatsApp. Σου απαντάμε με τιμή και διαθεσιμότητα και, αφού συμφωνήσεις, προχωράμε.</p></details>
+      <details><summary>Σε πόσο καιρό έρχεται;</summary><p>Συνήθως σε 15–23 μέρες από την πληρωμή, ανάλογα με τη φανέλα.</p></details>
+      <details><summary>Πώς πληρώνω;</summary><p>Η πληρωμή γίνεται προκαταβολικά με Revolut ή τραπεζική μεταφορά, αφού σου επιβεβαιώσουμε τιμή και διαθεσιμότητα.</p></details>
+      <details><summary>Πόσο κοστίζει η αποστολή;</summary><p>Το κόστος αποστολής σου το λέμε μαζί με την τιμή και πληρώνεται μαζί με την παραγγελία. Παραδίδουμε σε όλη την Κύπρο.</p></details>
+      <details><summary>Μπορώ να βάλω όνομα και αριθμό;</summary><p>Ναι, όποιο όνομα και αριθμό θέλεις. Υπάρχει επιπλέον χρέωση, που σου τη λέμε μαζί με την τιμή.</p></details>
+      <details><summary>Αν δεν μου κάνει το μέγεθος;</summary><p>Κάθε φανέλα παραγγέλνεται ειδικά για σένα, γι' αυτό δεν γίνονται αλλαγές μεγέθους. Δες πρώτα τον οδηγό μεγεθών ή στείλε μας ύψος και κιλά και σε βοηθάμε να διαλέξεις.</p></details>
+      <details><summary>Ποια η διαφορά Fan και Player;</summary><p>Η Fan έχει κανονική, πιο άνετη εφαρμογή. Η Player είναι πιο στενή (slim fit), όπως αυτές που φορούν οι παίκτες. Αν σου αρέσει πιο άνετη, στην Player πάρε ένα νούμερο πάνω.</p></details>
+    </div>
+    <button class="ghost" type="button" data-open="sizesDlg">Δες τον οδηγό μεγεθών</button>
+  </div>
+</dialog>
+
+<!-- order tracking -->
+<dialog id="trackDlg" class="info" aria-labelledby="tH">
+  <button class="x" data-close aria-label="Κλείσιμο">×</button>
+  <div class="body">
+    <h2 id="tH">Πού είναι η παραγγελία μου;</h2>
+    <form id="trackForm" class="tform" novalidate>
+      <label class="field"><span>Κωδικός παραγγελίας</span><input id="tRef" maxlength="8" placeholder="JH-XXXXX" autocapitalize="characters" autocomplete="off"></label>
+      <label class="field"><span>4 τελευταία ψηφία τηλεφώνου</span><input id="tPhone" maxlength="4" inputmode="numeric" placeholder="π.χ. 3456" autocomplete="off"></label>
+      <button class="cta" type="submit" id="tGo">Δες την κατάσταση</button>
+      <p class="err" id="tErr" role="alert"></p>
+    </form>
+    <div id="tRes" hidden></div>
+  </div>
+</dialog>
+
+<!-- wishlist -->
+<dialog id="wishDlg" class="info" aria-labelledby="wH">
+  <button class="x" data-close aria-label="Κλείσιμο">×</button>
+  <div class="body">
+    <h2 id="wH">Λίστα επιθυμιών</h2>
+    <p class="note" id="wNote">Πάτα ♡ στις φανέλες που σου αρέσουν. Μετά στείλε τη λίστα σε όποιον θέλεις να σου κάνει δώρο 🎁</p>
+    <div class="wlist" id="wList"></div>
+    <div class="btns" style="grid-template-columns:1fr" id="wActions">
+      <button class="cta" id="wShare" type="button">🎁 Στείλε τη λίστα για δώρο</button>
+    </div>
+    <div class="btns" style="grid-template-columns:1fr" id="wImport" hidden>
+      <button class="cta" id="wSave" type="button">♥ Κράτα αυτή τη λίστα</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- cart -->
+<dialog id="cart" aria-labelledby="cTitle">
+  <div class="chead"><h2 id="cTitle">Καλάθι</h2><button class="x" data-close aria-label="Κλείσιμο">×</button></div>
+  <div class="body">
+    <div id="cartView">
+      <div class="lines" id="lines"></div>
+      <div class="deal" id="deal" hidden></div>
+      <form id="order" novalidate style="display:grid;gap:14px;margin-top:16px">
+        <hr class="sep">
+        <label class="field"><span>Ονοματεπώνυμο <b>*</b></span><input id="oName" autocomplete="name" maxlength="60" required></label>
+        <div class="two">
+          <label class="field"><span>Τηλέφωνο <b>*</b></span><input id="oPhone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="99 123456" required></label>
+          <label class="field"><span>Πόλη / Περιοχή <b>*</b></span><input id="oCity" autocomplete="address-level2" maxlength="50" placeholder="π.χ. Λευκωσία" required></label>
+        </div>
+        <fieldset class="field"><legend>Τρόπος πληρωμής <b>*</b></legend><div class="opts" id="pays"></div></fieldset>
+        <label class="field"><span>Σημειώσεις (προαιρετικό)</span><textarea id="oNotes" maxlength="300" placeholder="π.χ. θέλω και patch Champions League"></textarea></label>
+        <div class="giftbox">
+          <label class="check"><input type="checkbox" id="oGift"> 🎁 Είναι δώρο</label>
+          <label class="field" id="oGiftWrap" hidden><span>Ευχετήριο μήνυμα (μπαίνει μέσα στο πακέτο)</span><textarea id="oGiftMsg" maxlength="150" placeholder="π.χ. Χρόνια πολλά Γιώργο! ⚽"></textarea></label>
+        </div>
+        <label class="hp" aria-hidden="true">Μην το συμπληρώσεις<input id="oHp" tabindex="-1" autocomplete="off"></label>
+        <p class="err" id="oErr" aria-live="polite"></p>
+        <button class="cta" id="oSend" type="submit">
+          <svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg>
+          Στείλε παραγγελία στο WhatsApp
+        </button>
+        <p class="note" style="text-align:center">Τα στοιχεία σου χρησιμοποιούνται μόνο για την παραγγελία. Δεν πληρώνεις τίποτα τώρα: σου απαντάμε πρώτα με τιμή και διαθεσιμότητα.</p>
+      </form>
+    </div>
+    <div class="cart-empty" id="cartEmpty" hidden>Το καλάθι σου είναι άδειο.<br><br><button class="ghost" data-close type="button" style="margin:0 auto">Συνέχισε να ψάχνεις</button></div>
+    <div class="done" id="done" hidden>
+      <h3>Η παραγγελία στάλθηκε!</h3>
+      <p>Κωδικός παραγγελίας</p>
+      <div class="ref" id="ref"></div>
+      <p>Αν δεν άνοιξε το WhatsApp με το μήνυμα, πάτα εδώ:</p>
+      <a class="cta" id="waAgain" href="#" target="_blank" rel="noopener">Άνοιξε το WhatsApp</a>
+      <p class="note" id="doneTrack" hidden>Κράτα τον κωδικό: με αυτόν βλέπεις πού βρίσκεται η παραγγελία σου, στο «📦 Πού είναι η παραγγελία μου;» στο κάτω μέρος της σελίδας.</p>
+      <button class="ghost" data-close type="button">Πίσω στον κατάλογο</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+const ORDER = { whatsapp: "35799393214", email: "jerseyholiccy@gmail.com", sheet: "" }; // sheet: το Web app URL του Google Sheet
+const SIZES = ["S", "M", "L", "XL", "2XL", "3XL", "4XL"];
+const SIZES_SLIM = ["S", "M", "L", "XL", "2XL"];
+const KID_SIZES = ["16 (3-4 ετών)", "18 (4-5)", "20 (5-6)", "22 (6-7)", "24 (8-9)", "26 (10-11)", "28 (12-13)"];
+const PAYS = ["Revolut", "Τραπεζική μεταφορά"];
+const PAGE = 48, COOLDOWN = 60000, MAX_LINES = 20;
+
+const state = { items: [], byId: new Map(), league: "", version: "", team: "", q: "", shown: PAGE, ig: "jerseyholiccy" };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const clean = (s, n) => String(s || "").replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+const store = {
+  get(k, d = "") { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+};
+const isSafeImg = u => /^https:\/\/[^\s\"'<>]+$/i.test(u) || /^(img\/)?[\w.-]+\.(webp|jpg|png)$/i.test(u);
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2200); }
+
+/* ---------- URL state ---------- */
+function readUrl() {
+  const p = new URLSearchParams(location.search);
+  state.league = p.get("league") || ""; state.version = p.get("type") || ""; state.team = p.get("team") || ""; state.q = p.get("q") || "";
+  $("q").value = state.q;
+}
+function writeUrl() {
+  const p = new URLSearchParams();
+  if (state.league) p.set("league", state.league);
+  if (state.version) p.set("type", state.version);
+  if (state.team) p.set("team", state.team);
+  if (state.q) p.set("q", state.q);
+  const s = p.toString();
+  history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash);
+}
+
+/* ---------- filters ---------- */
+function chips(el, values, key, allLabel) {
+  el.innerHTML = [["", allLabel], ...values].map(([v, l]) =>
+    `<button class="chip" type="button" data-v="${esc(v)}" aria-pressed="${state[key] === v}">${esc(l ?? v)}</button>`).join("");
+  el.onclick = e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    state[key] = b.dataset.v; state.shown = PAGE;
+    if (key === "league") state.team = "";
+    update(); b.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+  };
+  rail(el);
+}
+// οριζόντια γραμμή φίλτρων: fade στις άκρες όπου υπάρχουν κι άλλα chips, σύρσιμο με ποντίκι, τροχός → οριζόντιο scroll
+function rail(el) {
+  const upd = () => {
+    const max = el.scrollWidth - el.clientWidth;
+    el.classList.toggle("fl", el.scrollLeft > 4);
+    el.classList.toggle("fr", max > 4 && el.scrollLeft < max - 4);
+  };
+  upd();
+  if (el._rail) return; el._rail = true;
+  el.addEventListener("scroll", upd, { passive: true });
+  addEventListener("resize", upd);
+  el.addEventListener("wheel", e => {
+    if (el.scrollWidth <= el.clientWidth || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    const max = el.scrollWidth - el.clientWidth;
+    if ((e.deltaY > 0 && el.scrollLeft >= max) || (e.deltaY < 0 && el.scrollLeft <= 0)) return;
+    e.preventDefault(); el.scrollLeft += e.deltaY;
+  }, { passive: false });
+  let sx = 0, sl = 0, down = false, moved = false;
+  el.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; down = true; moved = false; sx = e.clientX; sl = el.scrollLeft; });
+  addEventListener("pointermove", e => {
+    if (!down) return; const dx = e.clientX - sx;
+    if (!moved && Math.abs(dx) > 5) { moved = true; el.classList.add("drag"); }
+    if (moved) el.scrollLeft = sl - dx;
+  });
+  addEventListener("pointerup", () => { if (down && moved) setTimeout(() => el.classList.remove("drag"), 0); down = false; });
+  el.addEventListener("click", e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+}
+function countBy(list, key) { const m = new Map(); list.forEach(i => m.set(i[key], (m.get(i[key]) || 0) + 1)); return m; }
+
+function refreshFilters() {
+  const PIN = "Ελλάδα & Κύπρος";
+  const leagues = [...countBy(state.items, "league")].sort((a, b) => (b[0] === PIN) - (a[0] === PIN) || b[1] - a[1]).map(([l]) => [l, l]);
+  chips($("leagues"), leagues, "league", "Όλα");
+  const order = ["Fan", "Player", "Retro", "Παιδικά", "Γυναικεία"];
+  const versions = [...new Set(state.items.map(i => i.version))].sort((a, b) => order.indexOf(a) - order.indexOf(b)).map(v => [v, v]);
+  chips($("versions"), versions, "version", "Όλοι οι τύποι");
+  const scope = state.items.filter(i => !state.league || i.league === state.league);
+  const teams = [...countBy(scope, "team").keys()].sort((a, b) => a.localeCompare(b, "el"));
+  if (state.team && !teams.includes(state.team)) teams.unshift(state.team);
+  $("team").innerHTML = `<option value="">Όλες οι ομάδες</option>` + teams.map(t => `<option ${t === state.team ? "selected" : ""}>${esc(t)}</option>`).join("");
+  // popular teams for current league
+  const pop = [...countBy(scope, "team")].filter(([t]) => t !== "Άλλα").sort((a, b) => b[1] - a[1]).slice(0, 10);
+  const showPop = !state.team && !state.q && pop.length > 3;
+  $("popular").hidden = !showPop;
+  if (showPop) $("popular").innerHTML = `<span>Δημοφιλείς:</span>` + pop.map(([t]) => `<button class="chip" type="button" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+}
+
+function filtered() {
+  const words = norm(state.q.trim()).split(/\s+/).filter(Boolean);
+  return state.items.filter(i =>
+    (!state.league || i.league === state.league) &&
+    (!state.version || i.version === state.version) &&
+    (!state.team || i.team === state.team) &&
+    (!words.length || words.every(w => i._s.includes(w))));
+}
+
+function inCart(id) { return cart.some(l => l.id === id); }
+function render() {
+  const list = filtered();
+  $("grid").innerHTML = list.slice(0, state.shown).map((i, idx) => `
+    <button class="card" type="button" data-id="${esc(i.id)}" style="${idx < (state.animFrom || 0) ? "animation:none" : "--i:" + ((idx - (state.animFrom || 0)) % 12)}">
+      <div class="ph"><img loading="lazy" decoding="async" src="${esc(i.image)}" alt="${esc(i.title)}" width="300" height="300">${inCart(i.id) ? '<span class="in">Στο καλάθι</span>' : ""}<span class="heart${wish.includes(i.id) ? " on" : ""}" data-w="${esc(i.id)}" role="button" aria-label="Λίστα επιθυμιών">${wish.includes(i.id) ? "♥" : "♡"}</span></div>
+      <div class="meta"><span class="team">${esc(i.team)}</span><span class="title">${esc(i.title)}</span><span class="tag">${esc(i.version)}</span></div>
+    </button>`).join("");
+  $("count").textContent = list.length ? `${list.length.toLocaleString("el-GR")} φανέλες` : "";
+  $("reset").hidden = !(state.league || state.version || state.team || state.q);
+  $("more").hidden = list.length <= state.shown;
+  const empty = $("empty"); empty.hidden = list.length > 0;
+  if (!list.length) empty.innerHTML = `Καμία φανέλα με αυτά τα φίλτρα. Δοκίμασε άλλη αναζήτηση ή <a href="https://www.instagram.com/${esc(state.ig)}/" target="_blank" rel="noopener">ρώτα μας στο Instagram</a>, μπορεί να τη βρούμε.`;
+}
+function update() { refreshFilters(); render(); writeUrl(); }
+
+/* ---------- new arrivals (own stock) ---------- */
+const MYS_CATS = ["Φανέλες ομάδων", "Retro", "Εθνικές", "Ό,τι τύχει"];
+const NEW_ITEMS = [
+  { id: "new-mystery", team: "Mystery Box", title: "Mystery Box 35€", version: "Έκπληξη", image: "n_mystery.webp", imgs: [], s: "own", badge: "ΠΡΟΣΦΟΡΑ", mystery: true, price: "35€" },
+];
+NEW_ITEMS.forEach(i => state.byId.set(i.id, i));
+$("newRow").innerHTML = `<button class="mbanner" type="button" data-new="new-mystery"><img src="n_mystery.webp" alt="" width="96" height="96"><span><b>Mystery Box · 35€</b>Διάλεξε μέγεθος και κατηγορία. Η φανέλα είναι έκπληξη.</span><i>Δες το</i></button>`;
+$("newRow").onclick = e => { const b = e.target.closest("[data-new]"); if (b) openProduct(state.byId.get(b.dataset.new)); };
+
+/* ---------- product dialog ---------- */
+let current = null, pick = { size: "", pay: "" }, qty = 1;
+function opts(el, list, key) {
+  el.innerHTML = list.map(v => `<button type="button" class="opt" data-v="${esc(v)}" aria-pressed="${pick[key] === v}">${esc(v)}</button>`).join("");
+  el.onclick = e => { const b = e.target.closest(".opt"); if (!b) return; pick[key] = b.dataset.v; opts(el, list, key); $("pErr").textContent = ""; };
+}
+function openProduct(item, push = true) {
+  current = item; qty = 1; pick.size = "";
+  $("pImg").src = item.image; $("pImg").alt = item.title;
+  pick.cat = ""; $("mNo").value = "";
+  const th = $("pThumbs"); th.hidden = !(item.imgs && item.imgs.length > 1);
+  th.innerHTML = th.hidden ? "" : item.imgs.map((u, k) => `<button type="button" data-u="${esc(u)}" aria-pressed="${k === 0}" aria-label="Φωτογραφία ${k + 1}"><img src="${esc(u)}" alt=""></button>`).join("");
+  th.onclick = e => { const b = e.target.closest("button"); if (!b) return; $("pImg").src = b.dataset.u; th.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); };
+  $("pMystery").hidden = !item.mystery; $("pPrintWrap").hidden = !!item.mystery;
+  if (item.mystery) opts($("mCats"), MYS_CATS, "cat");
+  $("pTeam").textContent = item.team; $("pTitle").textContent = item.title; $("pTag").textContent = item.version;
+  $("pPrint").value = ""; $("qVal").textContent = "1"; $("pErr").textContent = "";
+  const kd = kindOf(item);
+  opts($("sizes"), kd === "Παιδικά" ? KID_SIZES : (kd === "Player" || kd === "Γυναικεία" || kd === "Jackets") ? SIZES_SLIM : SIZES, "size");
+  let note = kd === "Player" ? "Οι Player φανέλες είναι πιο εφαρμοστές. Αν σου αρέσει πιο άνετη, πάρε ένα νούμερο πάνω."
+    : kd === "Παιδικά" ? "Το νούμερο αντιστοιχεί περίπου στην ηλικία σε παρένθεση." : kd === "Jackets" ? "Για τα jackets ισχύει ξεχωριστός πίνακας μεγεθών." : "";
+  const rec = recommend(kd); if (rec) note = `Με βάση ύψος και κιλά σου προτείνουμε ${rec}. ` + note;
+  $("sizeNote").textContent = note; $("sizeNote").hidden = !note;
+  $("pWish").textContent = wish.includes(item.id) ? "♥" : "♡";
+  $("pIg").href = `https://www.instagram.com/${state.ig}/`;
+  if (push) history.replaceState(null, "", location.pathname + location.search + "#p=" + item.id);
+  if (!$("dlg").open) $("dlg").showModal();
+  $("dlg").scrollTop = 0;
+}
+$("qMinus").onclick = () => { qty = Math.max(1, qty - 1); $("qVal").textContent = qty; };
+$("qPlus").onclick = () => { qty = Math.min(10, qty + 1); $("qVal").textContent = qty; };
+$("pAdd").onclick = () => {
+  if (!pick.size) { $("pErr").textContent = "Διάλεξε μέγεθος."; return; }
+  if (cart.length >= MAX_LINES) { $("pErr").textContent = `Μέχρι ${MAX_LINES} φανέλες ανά παραγγελία.`; return; }
+  if (current.mystery && !pick.cat) { $("pErr").textContent = "Διάλεξε τι θέλεις να περιέχει το box."; return; }
+  const no = current.mystery ? clean($("mNo").value, 60) : "";
+  const print = current.mystery ? (no ? "ΟΧΙ: " + no : "") : clean($("pPrint").value, 30).toUpperCase();
+  cart.push({ id: current.id, title: current.title, team: current.team, version: current.mystery ? pick.cat : current.version, image: current.image, s: current.s || "A", size: pick.size, print, qty });
+  saveCart(); $("dlg").close(); render();
+  toast(`✓ ${current.team} (${pick.size}) μπήκε στο καλάθι`);
+  $("fabCart").classList.remove("bump"); void $("fabCart").offsetWidth; $("fabCart").classList.add("bump");
+};
+$("pShare").onclick = async () => {
+  const url = location.origin + location.pathname + "#p=" + current.id;
+  const data = { title: `${current.team} · Jerseyholic CY`, text: current.title, url };
+  try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(url); toast("Το link αντιγράφηκε"); } catch { prompt("Αντέγραψε το link:", url); }
+};
+$("dlg").addEventListener("close", () => { if (location.hash.startsWith("#p=")) history.replaceState(null, "", location.pathname + location.search); });
+
+/* ---------- cart ---------- */
+let cart = [];
+try { cart = JSON.parse(store.get("jh_cart", "[]")); if (!Array.isArray(cart)) cart = []; } catch { cart = []; }
+cart = cart.filter(l => l && l.id && l.size && isSafeImg(String(l.image || ""))).slice(0, MAX_LINES);
+function saveCart() { store.set("jh_cart", JSON.stringify(cart)); paintFab(); }
+function paintFab() {
+  const n = cart.reduce((s, l) => s + (l.qty || 1), 0);
+  $("badge").textContent = n; $("fabCart").hidden = n === 0;
+  $("fabCart").setAttribute("aria-label", `Καλάθι, ${n} φανέλες`);
+}
+function paintCart() {
+  $("done").hidden = true;
+  const empty = cart.length === 0;
+  $("cartView").hidden = empty; $("cartEmpty").hidden = !empty;
+  $("cTitle").textContent = empty ? "Καλάθι" : `Καλάθι (${cart.reduce((s, l) => s + l.qty, 0)})`;
+  $("lines").innerHTML = cart.map((l, i) => `
+    <div class="line">
+      <img src="${esc(l.image)}" alt="" loading="lazy">
+      <div><div class="t">${esc(l.title)}</div><div class="s">${esc(l.version)} · Μέγεθος ${esc(l.size)}${l.print ? " · " + esc(l.print) : ""}${l.qty > 1 ? " · ×" + l.qty : ""}</div></div>
+      <button class="rm" type="button" data-i="${i}" aria-label="Αφαίρεση">×</button>
+    </div>`).join("");
+  const d = dealInfo(); $("deal").hidden = !d; if (d) $("deal").innerHTML = d.html;
+  pick.pay = store.get("jh_pay");
+  opts($("pays"), PAYS, "pay");
+  ["oName", "oPhone", "oCity"].forEach(id => { if (!$(id).value) $(id).value = store.get("jh_" + id.slice(1).toLowerCase()); });
+  $("oErr").textContent = "";
+}
+function openCart() { paintCart(); if (!$("cart").open) $("cart").showModal(); }
+$("fabCart").onclick = openCart;
+$("lines").onclick = e => {
+  const b = e.target.closest(".rm"); if (!b) return;
+  cart.splice(+b.dataset.i, 1); saveCart(); paintCart(); render();
+};
+
+function orderRef() {
+  const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = new Uint32Array(5); crypto.getRandomValues(r);
+  return "JH-" + [...r].map(x => a[x % a.length]).join("");
+}
+$("order").onsubmit = e => {
+  e.preventDefault();
+  const err = m => { $("oErr").textContent = m; };
+  if ($("oHp").value) return;                          // bot
+  const name = clean($("oName").value, 60), phone = clean($("oPhone").value, 20), city = clean($("oCity").value, 50), notes = clean($("oNotes").value, 300);
+  if (!cart.length) return err("Το καλάθι είναι άδειο.");
+  if (name.length < 3) return err("Γράψε το ονοματεπώνυμό σου.");
+  const digits = phone.replace(/\D/g, "");
+  if (digits.length < 8 || digits.length > 15) return err("Έλεγξε το τηλέφωνο.");
+  if (city.length < 2) return err("Γράψε πόλη ή περιοχή.");
+  if (!pick.pay) return err("Διάλεξε τρόπο πληρωμής.");
+  const last = +store.get("jh_last", "0");
+  if (Date.now() - last < COOLDOWN) return err("Μόλις έστειλες παραγγελία. Περίμενε ένα λεπτό και ξαναδοκίμασε.");
+  store.set("jh_name", name); store.set("jh_phone", phone); store.set("jh_city", city); store.set("jh_pay", pick.pay); store.set("jh_last", String(Date.now()));
+
+  const ref = orderRef(), total = cart.reduce((s, l) => s + l.qty, 0), deal = dealInfo();
+  const gift = $("oGift").checked, giftMsg = clean($("oGiftMsg").value, 150);
+  const itemLines = cart.map((l, i) => `${i + 1}. ${l.title} | ${l.version} | ${l.size}${l.print ? " | " + l.print : ""}${l.qty > 1 ? " | x" + l.qty : ""}`);
+  const msg = [`🛒 Παραγγελία ${ref} – Jerseyholic CY`, "", ...itemLines, "", `Σύνολο: ${total} τεμ.`,
+    `Όνομα: ${name}`, `Τηλέφωνο: ${phone}`, `Πόλη: ${city}`, `Πληρωμή: ${pick.pay}`, deal ? `🎄 Προσφορά: ${deal.text}` : null, gift ? `🎁 Δώρο${giftMsg ? ": «" + giftMsg + "»" : ""}` : null, notes ? `Σημειώσεις: ${notes}` : null].filter(x => x !== null).join("\n");
+  const wa = `https://wa.me/${ORDER.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+  const body = new URLSearchParams({
+    _subject: `Παραγγελία ${ref} – ${name} (${total} τεμ.)`, _template: "table", _captcha: "false", _honey: "",
+    "Κωδικός": ref, "Πελάτης": name, "Τηλέφωνο": phone, "Πόλη": city, "Πληρωμή": pick.pay, "Σημειώσεις": notes || "-", "Προσφορά": deal ? deal.text : "-", "Δώρο": gift ? (giftMsg || "Ναι") : "Όχι",
+    "Φανέλες": itemLines.join("\n"), "Φωτογραφίες": cart.map(l => { try { return new URL(l.image, location.href).href; } catch { return l.image; } }).join("\n"), "Πηγή": cart.map((l, i) => `${i + 1}. ${l.s || "A"}`).join("\n"),
+  });
+  try { fetch(`https://formsubmit.co/ajax/${ORDER.email}`, { method: "POST", body, mode: "no-cors", keepalive: true }); } catch {}
+  if (ORDER.sheet) try {
+    fetch(ORDER.sheet, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ ref, name, phone, city, pay: pick.pay, qty: total, items: itemLines.join("\n"), deal: deal ? deal.text : "", gift: gift ? (giftMsg || "Ναι") : "", notes, hp: "" }) });
+  } catch {}
+  $("doneTrack").hidden = !ORDER.sheet;
+
+  cart = []; saveCart(); render();
+  $("cartView").hidden = true; $("done").hidden = false; $("ref").textContent = ref; $("waAgain").href = wa;
+  $("cTitle").textContent = "Ευχαριστούμε!";
+  setTimeout(() => { location.href = wa; }, 500);
+};
+
+/* ---------- deliveries, size guide ---------- */
+const DELIV_NEW = [
+  { src: "n_ger1.webp", cap: "Germany · adidas Track Jacket", sub: "", nw: 1 },
+  { src: "n_bay1.webp", cap: "FC Bayern · adidas Windbreaker", sub: "", nw: 1 },
+  { src: "n_ger2.webp", cap: "Germany · adidas Track Jacket", sub: "", nw: 1 },
+  { src: "n_bay2.webp", cap: "FC Bayern · adidas Windbreaker", sub: "", nw: 1 },
+];
+const DELIV_OLD = [
+  ["Ελλάδα", ""],
+  ["Argentina · Messi 10", ""],
+  ["Ολυμπιακός", ""],
+  ["Arsenal · Henry 14", "Retro"],
+  ["Spain · Lamine Yamal 19", ""],
+  ["Παναθηναϊκός", "Retro"],
+  ["Inter · Ronaldo 10", "Retro"],
+  ["Portugal · Ronaldo 7", ""],
+  ["France 98", "Retro"],
+  ["Argentina · Messi 10", ""],
+  ["Brasil · Neymar Jr 10", ""],
+  ["Man United · Rooney 8", "Retro"],
+  ["Liverpool", ""],
+  ["Japan", ""],
+  ["Brasil", ""],
+  ["Man United", "Retro"],
+  ["Jamaica", ""],
+  ["Arsenal", ""],
+  ["Romania", "Retro"],
+  ["Fiorentina", "Retro"],
+].map(([cap, sub], i) => ({ src: `j${String(i + 1).padStart(2, "0")}.webp`, cap, sub }));
+const DELIV = [...DELIV_NEW, ...DELIV_OLD];
+$("strip").innerHTML = DELIV.map((d, i) => `<button type="button"${d.nw ? ' class="nw"' : ""} data-i="${i}" aria-label="${esc(d.cap)}"><img src="${d.src}" alt="${esc(d.cap)}" decoding="async" width="168" height="210"></button>`).join("");
+let lbI = 0;
+function showLb(i) {
+  lbI = (i + DELIV.length) % DELIV.length; const d = DELIV[lbI];
+  $("lbImg").src = d.src; $("lbImg").alt = d.cap;
+  $("lbCap").innerHTML = `${esc(d.cap)}<small>${d.nw ? "Νέα παραλαβή · πραγματική φωτογραφία" : "✓ Παραδόθηκε σε πελάτη" + (d.sub ? " · " + esc(d.sub) : "")}</small>`;
+  if (!$("lb").open) $("lb").showModal();
+}
+$("strip").onclick = e => { const b = e.target.closest("button"); if (b) showLb(+b.dataset.i); };
+$("lbPrev").onclick = () => showLb(lbI - 1);
+$("lbNext").onclick = () => showLb(lbI + 1);
+$("lb").addEventListener("keydown", e => { if (e.key === "ArrowLeft") showLb(lbI - 1); if (e.key === "ArrowRight") showLb(lbI + 1); });
+
+const SIZE_GUIDE = {
+  "Fan": { head: ["Μέγεθος", "Μήκος", "Στήθος", "Ύψος", "Κιλά"], note: "Κανονική, πιο άνετη εφαρμογή.", rows: [
+    ["S", 72, 102, "165–175", "50–70"], ["M", 75, 106, "170–175", "70–75"], ["L", 78, 112, "170–180", "70–80"], ["XL", 80, 118, "180–190", "80–95"],
+    ["2XL", 83, 122, "180–195", "95–100"], ["3XL", 85, 126, "180–200", "95–100"], ["4XL", 88, 128, "180–200", "100–120"]] },
+  "Player": { head: ["Μέγεθος", "Μήκος", "Ώμοι", "Στήθος", "Ύψος", "Κιλά"], note: "Στενή εφαρμογή (slim fit). Αν θες πιο άνετη, πάρε ένα νούμερο πάνω.", rows: [
+    ["S", 68, 40.5, 92, "160–170", "48–58"], ["M", 70, 42, 96, "170–175", "58–65"], ["L", 72, 44, 100, "175–180", "65–70"],
+    ["XL", 74, 46, 104, "180–185", "70–80"], ["2XL", 76, 48, 108, "185–190", "80–90"]] },
+  "Παιδικά": { head: ["Μέγεθος", "Ύψος παιδιού", "Ηλικία", "Μήκος", "Πλάτος"], note: "Διάλεξε με βάση το ύψος του παιδιού, είναι πιο ακριβές από την ηλικία.", rows: [
+    ["16", "95–105", "3–4", 44, 35], ["18", "105–115", "4–5", 47, 37], ["20", "115–125", "5–6", 50, 39], ["22", "125–135", "6–7", 53, 41],
+    ["24", "135–145", "8–9", 56, 43], ["26", "145–155", "10–11", 62, 47], ["28", "155–165", "12–13", 62, 47]] },
+  "Jackets": { head: ["Μέγεθος", "Μήκος", "Στήθος*", "Μανίκι", "Ύψος", "Κιλά"], note: "Για windbreakers και jackets. *Πλάτος στήθους με το ρούχο απλωμένο. Μπορεί να διαφέρει 2–4 cm.", rows: [
+    ["S", 65, 53, 78, "160–165", "50–60"], ["M", 67, 55, 80, "166–170", "60–65"], ["L", 69, 57, 82, "171–175", "65–70"],
+    ["XL", 71, 59, 84, "176–180", "70–80"], ["2XL", 73, 61, 86, "180–195", "80–90"]] },
+  "Γυναικεία": { head: ["Μέγεθος", "Ύψος", "Πλάτος", "Μήκος"], note: "", rows: [
+    ["S", "150–160", "40–41", "61–63"], ["M", "160–165", "41–44", "63–66"], ["L", "165–170", "44–47", "66–69"],
+    ["XL", "170–175", "47–50", "69–71"], ["2XL", "175–180", "50–53", "71–73"]] },
+};
+const COLS = { "Fan": [3, 4], "Player": [4, 5], "Jackets": [4, 5], "Παιδικά": [1, -1], "Γυναικεία": [1, -1] };
+const JACKET_RE = /wind ?breaker|jacket|coat|anorak/i;
+function kindOf(item) {
+  if (!item) return "Fan";
+  if (item.version === "Παιδικά") return "Παιδικά";
+  if (item.version === "Γυναικεία") return "Γυναικεία";
+  if (JACKET_RE.test(item.title || "")) return "Jackets";
+  return item.version === "Player" ? "Player" : "Fan";
+}
+const rng = v => String(v).split(/[–-]/).map(Number);
+let fit = store.get("jh_fit", "Κανονική");
+function recommend(kind, h = +store.get("jh_h", "0"), w = +store.get("jh_w", "0"), f = fit) {
+  const g = SIZE_GUIDE[kind], [hc, wc] = COLS[kind]; if (!g || !h) return "";
+  const rows = g.rows, last = rows.length - 1;
+  const idx = (col, v) => { for (let i = 0; i <= last; i++) if (v <= rng(rows[i][col])[1]) return i; return last; };
+  let i = idx(hc, h);
+  if (wc >= 0) { if (!w) return ""; i = Math.max(i, idx(wc, w)); }
+  if (f === "Στενή") i -= 1; if (f === "Φαρδιά") i += 1;
+  i = Math.min(last, Math.max(0, i));
+  return String(rows[i][0]);
+}
+function paintFinder() {
+  $("fFit").innerHTML = ["Στενή", "Κανονική", "Φαρδιά"].map(v => `<button type="button" class="opt" data-v="${v}" aria-pressed="${v === fit}">${v}</button>`).join("");
+  const h = +$("fH").value, w = +$("fW").value, needW = COLS[szTab][1] >= 0;
+  const r = (h >= 90 && h <= 220 && (!needW || (w >= 15 && w <= 160))) ? recommend(szTab, h, w, fit) : "";
+  if (h) store.set("jh_h", String(h)); if (w) store.set("jh_w", String(w));
+  const canPick = r && $("dlg").open && current && kindOf(current) === szTab;
+  $("fRes").innerHTML = r ? `<p>Σου προτείνουμε<b>${esc(r)}</b><br>${szTab === "Παιδικά" || szTab === "Γυναικεία" ? "με βάση το ύψος" : "με βάση ύψος και κιλά"} · ${esc(szTab)}</p>${canPick ? `<button type="button" class="cta" id="fPick">Διάλεξε ${esc(r)}</button>` : ""}`
+    : `<p>${needW ? "Γράψε ύψος και κιλά για πρόταση." : "Γράψε ύψος για πρόταση."}</p>`;
+  if (canPick) $("fPick").onclick = () => { const list = [...$("sizes").querySelectorAll(".opt")].map(b => b.dataset.v); const m = list.find(v => v.split(" ")[0] === r) || r; pick.size = m; $("sizes").querySelector(`[data-v="${CSS.escape(m)}"]`)?.click(); $("sizesDlg").close(); };
+}
+$("fH").oninput = $("fW").oninput = paintFinder;
+$("fFit").onclick = e => { const b = e.target.closest(".opt"); if (!b) return; fit = b.dataset.v; store.set("jh_fit", fit); paintFinder(); };
+let szTab = "Fan";
+function paintSizes() {
+  $("szTabs").innerHTML = Object.keys(SIZE_GUIDE).map(k => `<button type="button" class="chip" data-k="${k}" aria-pressed="${k === szTab}">${k}</button>`).join("");
+  const g = SIZE_GUIDE[szTab];
+  $("szTable").innerHTML = `<table class="tbl"><thead><tr>${g.head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${g.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  $("szNote").textContent = g.note; $("szNote").hidden = !g.note;
+  paintFinder();
+}
+$("szTabs").onclick = e => { const b = e.target.closest("[data-k]"); if (b) { szTab = b.dataset.k; paintSizes(); } };
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-open]"); if (!b) return;
+  const id = b.dataset.open;
+  if (id === "deliv") { $("deliv").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  if (id === "sizesDlg") { if (current && $("dlg").open) szTab = kindOf(current); if (!$("fH").value) $("fH").value = store.get("jh_h", "") || ""; if (!$("fW").value) $("fW").value = store.get("jh_w", "") || ""; paintSizes(); }
+  const d = $(id); if (d && !d.open) d.showModal();
+});
+
+/* ---------- hero animation ---------- */
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cv = $("fx"), hero = cv.parentElement, ctx = cv.getContext("2d");
+  let w = 0, h = 0, dpr = 1, t = 0, run = true, raf = 0;
+  const lowEnd = (navigator.hardwareConcurrency || 4) <= 2;
+  function size() { dpr = Math.min(window.devicePixelRatio || 1, 2); w = hero.clientWidth; h = hero.clientHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    const step = w < 600 ? 22 : 28, start = h * 0.62;
+    ctx.fillStyle = "#D6B97E";
+    for (let y = start, row = 0; y < h + step; y += step * 0.866, row++) {
+      const base = (y - start) / (h - start);
+      for (let x = (row % 2 ? step / 2 : 0) - step; x < w + step; x += step) {
+        const wave = Math.sin(x / 90 + t * 1.2) * 0.12 + Math.sin(y / 60 - t * 0.8) * 0.08;
+        const k = Math.max(0, Math.min(1, base + wave)), r = step * 0.3 * Math.pow(k, 1.7);
+        if (r < 0.6) continue;
+        ctx.globalAlpha = 0.18 + 0.32 * k;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  function loop() { t += 0.016; draw(); if (run) raf = requestAnimationFrame(loop); }
+  size(); draw();
+  addEventListener("resize", () => { size(); draw(); });
+  if (!reduce && !lowEnd) {
+    new IntersectionObserver(es => { run = es[0].isIntersecting; cancelAnimationFrame(raf); if (run) loop(); }).observe(hero);
+    document.addEventListener("visibilitychange", () => { run = !document.hidden; cancelAnimationFrame(raf); if (run) loop(); });
+  }
+  // tilt the jersey fan with finger / mouse
+  const fan = $("fan");
+  if (!reduce) {
+    const tilt = (cx, cy) => { const r = fan.getBoundingClientRect(); fan.style.setProperty("--tx", Math.max(-1, Math.min(1, (cx - r.left - r.width / 2) / (r.width / 2))).toFixed(3)); fan.style.setProperty("--ty", Math.max(-1, Math.min(1, (cy - r.top - r.height / 2) / r.height)).toFixed(3)); };
+    const reset = () => { fan.style.setProperty("--tx", 0); fan.style.setProperty("--ty", 0); };
+    hero.addEventListener("pointermove", e => tilt(e.clientX, e.clientY));
+    hero.addEventListener("pointerleave", reset);
+    fan.addEventListener("touchmove", e => { const p = e.touches[0]; tilt(p.clientX, p.clientY); }, { passive: true });
+    fan.addEventListener("touchend", reset);
+  }
+  fan.onclick = () => $("deliv").scrollIntoView({ behavior: "smooth", block: "start" });
+  fan.style.cursor = "pointer";
+})();
+
+/* ---------- count-up, marquee, steps, ring ---------- */
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el, n, label) {
+  const fmt = v => `<b>${Math.round(v).toLocaleString("el-GR")}</b> ${label}`;
+  if (REDUCE) { el.innerHTML = fmt(n); return; }
+  const t0 = performance.now(), d = 1400;
+  (function f(t) { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.innerHTML = fmt(n * e); if (k < 1) requestAnimationFrame(f); })(t0);
+}
+function buildMarquee() {
+  const counts = new Map(); state.items.forEach(i => { if (i.team !== "Άλλα" && i.team !== "Παπούτσια") counts.set(i.team, (counts.get(i.team) || 0) + 1); });
+  const top = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 18).map(([t]) => t);
+  const html = top.map(t => `<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+  $("marqT").innerHTML = html + html;
+  $("marqT").onclick = e => { const b = e.target.closest("[data-t]"); if (!b) return; state.team = b.dataset.t; state.league = ""; state.shown = PAGE; update(); document.querySelector(".bar").scrollIntoView({ behavior: "smooth" }); };
+}
+(() => { // steps light up one by one
+  const ol = document.querySelector(".steps"); if (REDUCE || !("IntersectionObserver" in window)) return;
+  ol.classList.add("js");
+  new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; [...ol.children].forEach((li, i) => setTimeout(() => li.classList.add("lit"), 250 + i * 450)); o.disconnect(); }, { threshold: .4 }).observe(ol);
+})();
+(() => { // 3D ring of deliveries
+  if (REDUCE) return;
+  const wrap = $("ringW"), ring = $("ring"), n = DELIV.length;
+  $("strip").hidden = true; wrap.hidden = false; $("ringHint").hidden = false;
+  const cw = () => Math.min(150, Math.max(110, innerWidth * 0.3));
+  let rot = 0, vel = -0.08, drag = null, moved = 0, visible = false;
+  function layout() {
+    const w = cw(), r = Math.round((w + 6) * n / (2 * Math.PI));
+    ring.style.setProperty("--cw", w + "px");
+    ring.innerHTML = DELIV.map((d, i) => `<button type="button" data-i="${i}" style="transform:rotateY(${i * 360 / n}deg) translateZ(${r}px)" aria-label="${esc(d.cap)}"><img src="${d.src}" alt="" decoding="async"></button>`).join("");
+    ring.dataset.r = r;
+  }
+  function frame() { if (!drag) rot += vel; ring.style.transform = `translateZ(${-ring.dataset.r}px) rotateX(-2deg) rotateY(${rot}deg)`; if (visible) requestAnimationFrame(frame); }
+  layout(); addEventListener("resize", layout);
+  new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !visible) { visible = true; frame(); } else visible = v; }).observe(wrap);
+  wrap.addEventListener("pointerdown", e => { drag = { x: e.clientX, r: rot }; moved = 0; });
+  addEventListener("pointermove", e => { if (!drag) return; const dx = e.clientX - drag.x; moved = Math.max(moved, Math.abs(dx)); rot = drag.r + dx * 0.35; vel = 0; });
+  addEventListener("pointerup", e => { if (!drag) return; const dx = e.clientX - drag.x; vel = Math.max(-0.6, Math.min(0.6, dx * 0.004)) || -0.08; drag = null; setTimeout(() => { if (Math.abs(vel) > 0.1) vel *= 0.5; }, 600); setTimeout(() => { vel = vel < 0 ? -0.08 : 0.08; }, 1500); });
+  ring.addEventListener("click", e => { if (moved > 6) return; const b = e.target.closest("button"); if (b) showLb(+b.dataset.i); });
+})();
+
+/* ---------- xmas promo, wishlist, gift ---------- */
+const PROMO_END = new Date("2026-12-21T00:00:00+02:00");
+const PROMO_ON = Date.now() < PROMO_END.getTime();
+const NON_JERSEY = /mystery|wind ?breaker|jacket|coat|hoodie|sweat|track ?suit|training suit|zip|shorts|cleat|boot|polo|vest|pants|anorak|\bkit\b|\bset\b/i;
+function dealInfo() {
+  if (!PROMO_ON) return null;
+  const n = cart.filter(l => !NON_JERSEY.test(l.title)).reduce((s, l) => s + l.qty, 0);
+  if (n < 2) return null;
+  const threes = Math.floor(n / 3), rest = n % 3;
+  let price = threes * 110 + (rest === 2 ? 80 : rest === 1 ? 45 : 0);
+  const text = `${n} φανέλες = ${price}€`;
+  return { text, html: `🎄 <b>Προσφορά Χριστουγέννων:</b> ${n} φανέλες = <b>${price}€</b><br><small style="color:var(--muted)">Ισχύει για φανέλες (όχι jackets/φούτερ). Τυπώματα και τελική τιμή επιβεβαιώνονται στο WhatsApp.</small>` };
+}
+const PK = PROMO_ON ? "jh_promoX" : "jh_promoX2";
+if (!PROMO_ON) $("promoT").innerHTML = '🎁 <b>Mystery Box 35€</b>: φανέλα έκπληξη στο μέγεθός σου · <a href="#new">Δες το</a>';
+if (store.get(PK) !== "1") $("promo").hidden = false;
+$("promoX").onclick = () => { $("promo").hidden = true; store.set(PK, "1"); };
+$("oGift").onchange = e => { $("oGiftWrap").hidden = !e.target.checked; };
+
+let wish = [];
+try { wish = JSON.parse(store.get("jh_wish", "[]")).filter(x => /^[\w-]{1,40}$/.test(x)).slice(0, 60); } catch { wish = []; }
+let wishView = null; // list shown in dialog (own or imported)
+function saveWish() { store.set("jh_wish", JSON.stringify(wish)); paintWishFab(); }
+function paintWishFab() { $("wBadge").textContent = wish.length; $("fabWish").hidden = wish.length === 0; }
+function toggleWish(id) {
+  const i = wish.indexOf(id);
+  if (i >= 0) wish.splice(i, 1); else { wish.unshift(id); toast("♥ Μπήκε στη λίστα επιθυμιών"); }
+  saveWish();
+}
+function paintWishDlg(ids, imported) {
+  wishView = ids;
+  const items = ids.map(id => state.byId.get(id)).filter(Boolean);
+  $("wH").textContent = imported ? "Λίστα δώρων 🎁" : "Λίστα επιθυμιών";
+  $("wNote").textContent = imported ? "Αυτές τις φανέλες θα ήθελε για δώρο. Πάτα σε μία για να τη βάλεις στο καλάθι." : (items.length ? "Στείλε τη λίστα σε όποιον θέλεις να σου κάνει δώρο 🎁" : "Πάτα ♡ στις φανέλες που σου αρέσουν και θα μαζευτούν εδώ.");
+  $("wList").innerHTML = items.map(i => `<button type="button" class="wi" data-id="${esc(i.id)}"><img src="${esc(i.image)}" alt="" loading="lazy"><span><b>${esc(i.team)}</b>${esc(i.version)}</span>${imported ? "" : `<span class="x2" data-rm="${esc(i.id)}" role="button" aria-label="Αφαίρεση">×</span>`}</button>`).join("");
+  $("wActions").hidden = imported || !items.length; $("wImport").hidden = !imported;
+}
+function openWish(ids = wish, imported = false) { paintWishDlg(ids, imported); if (!$("wishDlg").open) $("wishDlg").showModal(); }
+$("fabWish").onclick = () => openWish();
+$("wList").onclick = e => {
+  const rm = e.target.closest("[data-rm]"); if (rm) { e.stopPropagation(); toggleWish(rm.dataset.rm); paintWishDlg(wish, false); render(); return; }
+  const b = e.target.closest(".wi"); if (!b) return; const it = state.byId.get(b.dataset.id); if (!it) return;
+  $("wishDlg").close(); openProduct(it);
+};
+$("wShare").onclick = async () => {
+  const url = location.origin + location.pathname + "?wish=" + wish.join(",");
+  const data = { title: "Η λίστα δώρων μου · Jerseyholic CY", text: "Αυτές τις φανέλες θέλω για δώρο 🎁⚽", url };
+  try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(url); toast("Το link της λίστας αντιγράφηκε"); } catch { prompt("Αντέγραψε το link:", url); }
+};
+$("wSave").onclick = () => { (wishView || []).forEach(id => { if (!wish.includes(id)) wish.push(id); }); saveWish(); render(); $("wishDlg").close(); toast("♥ Η λίστα αποθηκεύτηκε"); };
+$("pWish").onclick = () => { if (!current) return; toggleWish(current.id); $("pWish").textContent = wish.includes(current.id) ? "♥" : "♡"; render(); };
+$("grid").addEventListener("click", e => { const h = e.target.closest(".heart"); if (!h) return; e.stopPropagation(); e.preventDefault(); toggleWish(h.dataset.w); render(); }, true);
+paintWishFab();
+
+/* ---------- order tracking ---------- */
+const TSTEPS = [["Νέα", "Λάβαμε την παραγγελία"], ["Πληρώθηκε", "Η πληρωμή επιβεβαιώθηκε"], ["Παραγγέλθηκε", "Σε ετοιμασία"],
+  ["Στάλθηκε", "Στάλθηκε · καθ' οδόν για Κύπρο"], ["Έφτασε Κύπρο", "Έφτασε Κύπρο"], ["Παραδόθηκε", "Παραδόθηκε ✅"]];
+function openTrack(ref = "") { if (ref) $("tRef").value = ref; $("tRes").hidden = true; $("tErr").textContent = ""; $("trackDlg").showModal(); }
+if (ORDER.sheet) { $("trackOpen").hidden = false; $("trackOpen").onclick = () => openTrack(); }
+$("trackForm").onsubmit = async e => {
+  e.preventDefault();
+  const ref = $("tRef").value.toUpperCase().replace(/\s/g, ""), p = $("tPhone").value.replace(/\D/g, "");
+  if (!/^JH-[A-Z0-9]{5}$/.test(ref)) return $("tErr").textContent = "Ο κωδικός μοιάζει με JH-AB3CD.";
+  if (p.length !== 4) return $("tErr").textContent = "Γράψε τα 4 τελευταία ψηφία του τηλεφώνου σου.";
+  $("tErr").textContent = ""; $("tGo").disabled = true; $("tGo").textContent = "Ψάχνω…";
+  try {
+    const r = await (await fetch(`${ORDER.sheet}?ref=${encodeURIComponent(ref)}&p=${p}`)).json();
+    if (!r.ok) { $("tErr").textContent = r.wait ? "Πολλές προσπάθειες. Δοκίμασε ξανά σε λίγο." : "Δεν βρέθηκε παραγγελία με αυτά τα στοιχεία."; $("tRes").hidden = true; return; }
+    const tracking = String(r.tracking || "").slice(0, 60);
+    let html;
+    if (r.status === "Ακυρώθηκε") html = `<p class="deal">Η παραγγελία <b>${esc(r.ref)}</b> ακυρώθηκε. Για οτιδήποτε στείλε μας στο WhatsApp.</p>`;
+    else {
+      const at = Math.max(0, TSTEPS.findIndex(s => s[0] === r.status));
+      html = `<p><b style="color:var(--gold)">${esc(r.ref)}</b> · ${esc(String(r.qty || ""))} τεμ. · ${esc(r.date || "")}</p><ol class="tsteps">` +
+        TSTEPS.map((s, i) => `<li class="${i <= at ? "ok" : ""}${i === at ? " now" : ""}">${esc(s[1])}${i === at && r.updated ? `<div class="tmeta">από ${esc(r.updated)}</div>` : ""}</li>`).join("") + "</ol>" +
+        (tracking ? `<p class="tmeta">Αριθμός αποστολής: <b style="color:var(--text)">${esc(tracking)}</b></p>` : "") +
+        (at < 5 ? `<p class="note">Η παράδοση παίρνει συνήθως 15–23 μέρες από την πληρωμή.</p>` : "");
+    }
+    $("tRes").innerHTML = html; $("tRes").hidden = false;
+  } catch { $("tErr").textContent = "Κάτι πήγε στραβά. Δοκίμασε ξανά σε λίγο."; }
+  finally { $("tGo").disabled = false; $("tGo").textContent = "Δες την κατάσταση"; }
+};
+
+/* ---------- wiring ---------- */
+document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
+document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
+$("grid").onclick = e => { const c = e.target.closest(".card"); if (!c) return; const it = state.byId.get(c.dataset.id); if (it) openProduct(it); };
+$("popular").onclick = e => { const b = e.target.closest("[data-t]"); if (!b) return; state.team = b.dataset.t; state.shown = PAGE; update(); };
+$("more").onclick = () => { state.animFrom = state.shown; state.shown += PAGE; render(); state.animFrom = 0; };
+$("team").onchange = e => { state.team = e.target.value; state.shown = PAGE; update(); };
+$("reset").onclick = () => { Object.assign(state, { league: "", version: "", team: "", q: "", shown: PAGE }); $("q").value = ""; $("qClear").hidden = true; update(); };
+let qt;
+$("q").oninput = e => { $("qClear").hidden = !e.target.value; clearTimeout(qt); qt = setTimeout(() => { state.q = clean(e.target.value, 60); state.shown = PAGE; update(); }, 160); };
+$("qClear").onclick = () => { $("q").value = ""; $("qClear").hidden = true; state.q = ""; update(); $("q").focus(); };
+window.addEventListener("hashchange", openFromHash);
+function openFromHash() { const m = location.hash.match(/^#p=([\w-]+)$/); if (m && state.byId.has(m[1])) openProduct(state.byId.get(m[1]), false); }
+
+$("grid").innerHTML = Array.from({ length: 8 }, () => '<div class="skel"></div>').join("");
+readUrl(); $("qClear").hidden = !state.q; paintFab();
+
+fetch("products.json", { cache: "no-cache" })
+  .then(r => { if (!r.ok) throw 0; return r.json(); })
+  .then(d => {
+    state.items = (d.items || []).filter(i => i && i.id && isSafeImg(String(i.image || "")));
+    state.items.forEach(i => { i._s = norm(`${i.team} ${i.title} ${i.league} ${i.version}`); state.byId.set(i.id, i); });
+    if (/^[\w.]{1,30}$/.test(d.instagram || "")) state.ig = d.instagram;
+    countUp($("total"), state.items.length, "φανέλες");
+    const nTeams = new Set(state.items.map(i => i.team)).size; $("teamsN").hidden = false; countUp($("teamsN"), nTeams, "ομάδες");
+    buildMarquee();
+    if (d.updated) { $("updated").hidden = false; $("updated").textContent = "Ενημερώθηκε " + new Date(d.updated).toLocaleDateString("el-GR", { day: "numeric", month: "long" }); }
+    const wq = new URLSearchParams(location.search).get("wish");
+    const tq = new URLSearchParams(location.search).get("track");
+    update(); openFromHash();
+    if (tq && ORDER.sheet && /^JH-[A-Z0-9]{5}$/i.test(tq)) openTrack(tq.toUpperCase());
+    if (wq) { const ids = wq.split(",").filter(x => /^[\w-]{1,40}$/.test(x) && state.byId.has(x)).slice(0, 60); if (ids.length) openWish(ids, true); }
+  })
+  .catch(() => { $("grid").innerHTML = ""; $("empty").hidden = false; $("empty").textContent = "Ο κατάλογος δεν φόρτωσε. Ανανέωσε τη σελίδα."; $("total").textContent = "—"; });
+</script>
+</body>
+</html>
