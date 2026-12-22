@@ -1,0 +1,28 @@
+{
+ "api": {
+  "category:other-football-shirts": 152,
+  "search:olympiacos": 10,
+  "search:panathinaikos": 10,
+  "search:paok": 1,
+  "search:aek": 11,
+  "search:omonia": 1,
+  "search:aris thessaloniki": 0,
+  "search:apoel": 0,
+  "search:anorthosis": 0,
+  "search:greece": 4,
+  "search:cyprus": 0,
+  "search:trabzonspor": 3,
+  "search:gremio": 2,
+  "search:botafogo": 1,
+  "search:fortaleza": 1,
+  "search:hajduk": 2,
+  "search:red star": 4
+ },
+ "html": {
+  "search:aris thessaloniki": 0,
+  "search:apoel": 0,
+  "search:anorthosis": 0,
+  "search:cyprus": 0
+ },
+ "kept": 34
+}
