@@ -37,17 +37,31 @@ PLACEHOLDER_HINTS = ("img-reloading", "loading", "blank.gif", "placeholder", "da
 IMG_ATTRS = ("data-src", "data-original", "data-lazy", "data-lazy-src", "lazy-src", "src")
 
 
+_blocked_streak = 0
+
+
 def get(url):
-    for attempt in range(3):
+    """429/timeout → αργή υποχώρηση (30s, 60s, 120s) αντί για γρήγορες επαναλήψεις που χειροτερεύουν το μπλοκάρισμα."""
+    global _blocked_streak
+    for attempt in range(4):
         try:
             r = session.get(url, timeout=30)
             if r.status_code == 404:
                 return None
+            if r.status_code == 429:
+                wait = min(int(r.headers.get("Retry-After", 0) or 0) or 30 * 2 ** attempt, 120)
+                print(f"  ! {url}: 429 Too Many Requests — περιμένω {wait}s (προσπάθεια {attempt + 1})")
+                if attempt == 3:
+                    _blocked_streak += 1
+                    return None
+                time.sleep(wait)
+                continue
             r.raise_for_status()
+            _blocked_streak = 0
             return r.text
         except requests.RequestException as e:
             print(f"  ! {url}: {e} (προσπάθεια {attempt + 1})")
-            time.sleep(3)
+            time.sleep(5 * (attempt + 1))
     return None
 
 
@@ -113,7 +127,7 @@ def scrape_collection(slug):
             seen.add(p["url"])
         items.extend(new)
         url = next_url or f"{BASE}/collections/{slug}?page={page + 1}"
-        time.sleep(0.7)  # ευγένεια προς τον server
+        time.sleep(1.5)  # ευγένεια προς τον server
     return items
 
 
@@ -249,6 +263,9 @@ def build():
     out, seen_urls = [], set()
 
     for col in CONFIG.get("collections", []):
+        if _blocked_streak >= 3:
+            print("! Ο A μας μπλόκαρε (3 συνεχόμενες συλλογές με 429) — σταματάω να τον ζορίζω για σήμερα")
+            break
         print(f"→ {col['league']} ({col['slug']})")
         for p in scrape_collection(col["slug"]):
             if p["url"] in seen_urls:
@@ -287,6 +304,15 @@ def build():
                 })
             print(f"   σύνολο μέχρι τώρα: {len(out)}")
 
+    if not out:
+        try:
+            prev = json.loads((OUT_DIR / "products.json").read_text(encoding="utf-8"))["items"]
+            extra_ids = {e["id"] for e in load_extra()}
+            out = [i for i in prev if i.get("s") not in ("B", "C", "D") and i.get("id") not in extra_ids]
+            print(f"! Ο προμηθευτής A δεν απάντησε — κρατάω τα {len(out)} προηγούμενα προϊόντα του και συνεχίζω με τους άλλους")
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! δεν βρέθηκε προηγούμενος κατάλογος: {e}")
+
     merge_teams(out)
     if CONFIG.get("enjoyfball", True) and out:
         try:
@@ -320,6 +346,26 @@ def build():
         try:
             OUT_DIR.mkdir(exist_ok=True)
             (OUT_DIR / "vfe_probe.json").write_text(json.dumps(vfe.probe, ensure_ascii=False, indent=1), encoding="utf-8")
+        except Exception:
+            pass
+    if CONFIG.get("jst", True) and out:
+        try:
+            import jst
+            print("→ Τέταρτος προμηθευτής (D · jerseystonker)")
+            extra = jst.collect(out, guess_team, guess_version, CONFIG.get("jst_refresh_days", 7))
+            print(f"   +{len(extra)} νέα προϊόντα")
+            out.extend(extra)
+            merge_teams(out)
+            jst.relink(out)
+        except Exception as e:  # ποτέ δεν σταματάμε τον κύριο κατάλογο
+            print(f"  ! Πηγή D απέτυχε: {e}")
+            try:
+                jst.probe["fatal"] = repr(e)[:500]
+            except Exception:
+                pass
+        try:
+            OUT_DIR.mkdir(exist_ok=True)
+            (OUT_DIR / "jst_probe.json").write_text(json.dumps(jst.probe, ensure_ascii=False, indent=1), encoding="utf-8")
         except Exception:
             pass
     GR = {"Olympiacos", "Panathinaikos", "PAOK", "AEK Athens", "AEK Larnaca", "Omonia", "Aris", "APOEL", "Anorthosis", "Greece", "Cyprus"}
