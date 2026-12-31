@@ -5,136 +5,136 @@
    "found": 0
   },
   "sitemap": {
-   "root": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <sitemap>\n    <loc>https://www.enjoyfball.vip/sitemap_pages_1.xml.gz</loc>\n  </sitemap>\n  <sitemap>\n    <loc>https://www.enjoyfball.vip/sitemap_blogs_1.xml.gz</loc>\n  </sitemap>\n  <sitemap>\n    <loc>https://www.enjoyfball.vip/sitemap_collections_1.xml.gz</loc>\n  </sitemap>\n  <sitemap>\n    <l",
+   "root": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <sitemap>\n    <loc>https://www.enjoyfball.info/sitemap_pages_1.xml.gz</loc>\n  </sitemap>\n  <sitemap>\n    <loc>https://www.enjoyfball.info/sitemap_collections_1.xml.gz</loc>\n  </sitemap>\n  <sitemap>\n    <loc>https://www.enjoyfball.info/sitemap_blogs_1.xml.gz</loc>\n  </sitemap>\n  <sitemap>\n   ",
    "maps": [
-    "https://www.enjoyfball.vip/sitemap_products_1.xml.gz"
+    "https://www.enjoyfball.info/sitemap_products_1.xml.gz"
    ],
-   "found": 3525,
-   "with_image": 3525,
-   "with_title": 3525
+   "found": 4603,
+   "with_image": 4603,
+   "with_title": 4603
   },
   "collections": {
-   "handles": 227,
-   "pages": 675,
-   "found": 3379,
+   "handles": 241,
+   "pages": 764,
+   "found": 4154,
    "with_image": 0
   }
  },
  "samples": [
   {
-   "title": "2026/2027 Aston Villa Home Football Shirt 1:1 Thai Quality Kids Size",
-   "image": "https://img.staticdj.com/fd6fb13cb00a6c24dcfd1767000f4dda.jpg"
+   "title": "2023 Guatemala Away Soccer Jersey",
+   "image": "https://img.staticdj.com/b7a7e93bb2afaf8b469a157fb34385d0.jpg"
   },
   {
-   "title": "2026 World Cup Badge",
-   "image": "https://img.staticdj.com/8967f0bae82a8bf63822c6b30e610fe2.jpg"
+   "title": "2023/2024 AC Milan Long Zipped Jacket Red Soccer Jersey 1:1 Thai Quality Set",
+   "image": "https://img.staticdj.com/31c2f72b1e5c82dc50d1b364e55783b3.jpg"
   },
   {
-   "title": "2026 France Pre-Match Suit Blue Football Shirt 1:1 Thai Quality",
-   "image": "https://img.staticdj.com/4ffb7f17771c48f0bd8b0077ef2638d2.jpg"
+   "title": "1996 Retro Turkey National Team Home Football Shirt 1:1 Thai Quality",
+   "image": "https://img.staticdj.com/e46e58a7a34ae890793d0e149545838e.jpg"
   },
   {
-   "title": "2026/2027 Olympique de Marseille Home Football Shirt 1:1 Thai Quality",
-   "image": "https://img.staticdj.com/bf84d9ca5d10b9b0b3ebe4f747d9c26e.jpg"
+   "title": "2024/2025 Chelsea Windbreaker Navy",
+   "image": "https://img.staticdj.com/f99e501ff235690dcd978bc8829fcf0d.jpg"
   },
   {
-   "title": "2026/2027 Newcastle United Home Football Jersey  Shirt 1:1 Thai Quality",
-   "image": "https://img.staticdj.com/24d7405b5b07b7421096ff017f77ea67.jpg"
+   "title": "2024/2025 Inter Miami Third Away Soccer Jersey 1:1 Thai Quality",
+   "image": "https://img.staticdj.com/fbf6c53a813a0fc5f516b74948c9d741.jpg"
   },
   {
-   "title": "2026/2027 Player Version Long Sleeve Manchester United Away Football Shirt 1:1 Thai Quality",
-   "image": "https://img.staticdj.com/dee891eded144c9aecd3bc53896fd1ad.jpg"
+   "title": "2025 Player Version Morocco National Team Home Football Shirt 1:1 Thai Quality",
+   "image": "https://img.staticdj.com/0d72b8624d7d41f8a8a846086f33abd2.jpg"
   },
   {
-   "title": "2025/2026 Como 1907 Fourth Away Football Jersey 1:1 Thai Quality",
-   "image": "https://img.staticdj.com/c809b1e08ee432330c6cca1f8b749de6.jpg"
+   "title": "2024/2025 Crystal Palace Home Football Shirt 1:1 Thai Quality",
+   "image": "https://img.staticdj.com/2e8c11c383ba62d7b3a8460223bad508.jpg"
   },
   {
-   "title": "2026/2027 Bologna Home Soccer Jersey 1:1 Thai Quality",
-   "image": "https://img.staticdj.com/b3a1852c799387fc48e63e712a52baa4.jpg"
+   "title": "1988/1989 Retro Dortmund Home Football Shirt",
+   "image": "https://img.staticdj.com/76afd25f2861da31b9d415e53fdb96fe.jpg"
   }
  ],
  "notes": [],
- "first_sitemap_block": "\n    <loc>https://www.enjoyfball.vip/products/2026-2027-aston-villa-home-football-shirt-1-1-thai-quality-kids-size</loc>\n    <lastmod>2026-07-05T12:52:17Z</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n    <image:image>\n      <image:loc>https://img.staticdj.com/fd6fb13cb00a6c24dcfd1767000f4dda.jpg</image:loc>\n      <image:title>2026/2027 Aston Villa Home Football Shirt 1:1 Thai Quality Kids Size</image:title>\n    </image:image>\n  ",
- "first_collection_html": "lter(e=>!t||!t.hasOwnProperty(e)).forEach(t=>{n.apply(this,[t,e[t]])})};function i(t){return function(){const n=this.hasOwnProperty(t+\"_\")?this[t+\"_\"]:this.xhr[t],s=(e[t]||{}).getter;return s&&s(n,this)||n}}function a(t){return function(n){const s=this.xhr,r=this,o=e[t];if(\"on\"===t.substring(0,2))r[t+\"_\"]=n,s[t]=function(o){const i=e[t]&&e[t].call(r,s,o);i?i.then(()=>n.call(r,o)):n.call(r,o)};else{const e=(o||{}).setter;n=e&&e(n,r)||n,this[t+\"_\"]=n;try{s[t]=n}catch(e){}}}}function c(t){return function(){const n=[].slice.call(arguments);if(e[t]){const s=e[t].call(this,n,this.xhr);if(s&&s.then)return s.then(()=>this.xhr[t].apply(this.xhr,[].slice.call(arguments)))}return this.xhr[t].apply(this.xhr,n)}}t.XMLHttpRequest.prototype.setRequestHeader=function(e,t){return this._headers=Object.assign({},this._headers||{},{[e]:t}),n.apply(this,arguments)},t.XMLHttpRequest.prototype.open=function(e,t){return this._method=e||\"GET\",this._url=t,s.apply(this,arguments)},t.XMLHttpRequest.prototype.send=function(e){return this.requestProxy_=new h(this._url,this._method,this._headers,e),this.requestProxy_.intercept((e,t,n)=>{t&&(s.apply(this,[this._method,t]),o.apply(this,[this._headers,n])),o.apply(this,[n]),r.call(this,e)})},t.XMLHttpRequest=function(){const e=new t.__xhr;for(let t in e){\"function\"===typeof e[t]?this[t]=c(t):Object.defineProperty(this,t,{get:i(t),set:a(t),enumerable:!0})}this.xhr=e},t.XMLHttpRequest.prototype=t.__xhr.prototype,Object.assign(t.XMLHttpRequest,{UNSENT:0,OPENED:1,HEADERS_RECEIVED:2,LOADING:3,DONE:4}),t.__xhr}({onreadystatechange:e,onload:e,onloadend:e,addEventListener:function(t,n){const s=this;if([\"load\",\"loadend\",\"timeout\",\"error\",\"readystatechange\",\"abort\"].includes(t[0]))return e.call(s,n)}})}function f(e){const t=e.getAllResponseHeaders().trim().split(/[\\r\\n]+/);var n={};return t.forEach(e=>{const t=e.split(\": \"),s=t.shift(),r=t.shift();n[s]=r}),n}const v=[\"checkout\",\"thank_you\"],y=()=>{var e;v.includes(null===(e=window.C_SETTINGS)||void 0===e||null===(e=e.meta)||void 0===e||null===(e=e.page)||void 0===e?void 0:e.template_name)||(window.djInterceptors={request:new s,response:new s,track:new s,proxy:new s},_(),function(){const e=window.fetch;\"function\"==typeof e&&(window.fetch=function(t,n={}){const s=(null==n?void 0:n.method)||\"GET\";return new h(t,s,null==n?void 0:n.headers,null==n?void 0:n.body).intercept((s,r,o)=>(n.body=s,o&&(n.headers&&\"function\"==typeof n.headers.set?Object.getOwnPropertyNames(o).forEach(e=>n.headers.set(e,o[e])):(n.headers||(n.headers={}),Object.assign(n.headers,o))),t=r||t,e.call(this,t,n)))})}())}},function(e,t,n){\"use strict\";n.d(t,\"a\",(function(){return w}));var s=n(1),r=n(0);const o=location.origin+\"__recently-viewed-productIds__\",i=(e,t)=>{try{window.localStorage.setItem(e,JSON.stringify(t))}catch(e){console.error(e)}},a=e=>{try{const t=window.localStorage.getItem(e);return t&&JSON.parse(t)}catch(e){console.error(e)}},c=({product:e,selected:t,qty:n,quantity:o})=>{var i;let a=e,c=t;const{product:d,selected:u}=l()||{};(null==e?void 0:e.id)!==(null==d?void 0:d.id)||null!=d&&null!==(i=d.options)&&void 0!==i&&i.length||(a=d,c=u),Object(s.d)(r.s,{product:a||{},selected:c||{},qty:n||o||1,source:\"pageview\"})},d=(e,t,n)=>{if(C_SETTINGS.meta.page.template_name===t)try{window.addEventListener(e,n)}catch{}},u=(e,t)=>{d(\"load\",e,t)};function l(){let e=document.querySelector(\"#product-json\");return e?JSON.parse(e.innerHTML):\"function\"==typeof $?$(document).data(\"djproduct\"):void 0}const p=()=>{u(\"product\",()=>{let e={product:{},selected:{},qty:1},t=l();t&&Object.assign(e,t),requestAnimationFrame(()=>c(e)),requestAnimationFrame(()=>{let e=a(o)||[];const n=t&&t.product&&t.product.id;if(n){const t=e.indexOf(n);-1!==t&&e.splice(t,1),e.unshift(n),i(o,e)}})}),Object(s.a)(r.r,(e,t)=>{\"complete\"===document.readyState&&(t&&[\"initial_load\",\"quantity_change\"].includes(t.source)||c(t))})};function h(){p(),u(\"search\",()=>{const e=Object(s.b)(location.search).q,t=Number.parseInt(\"\",10)||0;Object(s.d)(r.o,{keyword:e,total:t,hasResult:t>0,keyWord:e,source:\"pageview\"})}),u(\"thank_you\",()=>{var e;const t=null===(e=window.ORDER)||void 0===e?void 0:e.id,n=a(\"__thank_you_already_event_map__\")||{};null!=n&&n[t]||(n[t]=!0,i(\"__thank_you_already_event_map__\",n),Object(s.d)(r.p,Object.assign({},window.ORDER||{},{order_count:window.ORDER.customer&&window.ORDER.customer.order_count})))}),u(\"thank_you\",()=>{Object(s.d)(r.m,Object.assign({},window.ORDER||{}))}),u(\"product\",()=>{Object(s.d)(r.m,Object.assign({},l()||{}))})}const _=(e,t)=>{e>=200&&e<300&&t()},f=e=>{var t;if(!e)return{};const n=e.quantity||1,s=e.add_quantity||e.quantity||1;let r={option1:\"\",option2:\"\",option3:\"\"};return null===(t=e.options)||void 0===t||t.forEach((e,t)=>{r[\"option\"+(t+1)]=e.value}),{product_id:e.product_id,variant_id:e.variant_id,variant:r,name:e.product_title,item_price:e.price,quantity:n,number:s,properties:e.properties,sku:e.sku,vendor:e.vendor,image:e.image,type:\"\"}},v=(e,t)=>{const n=(e=>{try{var t,n,s;const r=null===(t=l())||void 0===t?void 0:t.product;if(!e||!r||r.id!==e.product_id)return{};const o=null===(n=r.variants)||void 0===n?void 0:n.find(t=>t.id===e.variant_id),i=null!=o&&null!==(s=o.image)&&void 0!==s&&s.src?o.image:r.image;return{name:r.title,image:null!=i&&i.src?i:void 0,sku:null==o?void 0:o.sku,vendor:r.vendor}}catch(e){return{}}})(t);return[\"name\",\"image\",\"sku\",\"vendor\"].forEach(t=>{!e[t]&&n[t]&&(e[t]=n[t])}),e},y=[{path:/\\/api\\/customers\\/sign_up$/,method:\"post\",events:{[r.q]:({body:e},t)=>{t({accout:e.email,sign_up_method:e.email.indexOf(\"@\")<0?\"手机号\":\"邮箱\"})}}}],m=[{path:/\\/api\\/cart$/,method:\"get\",events:{[r.e]:({response:e},t)=>{_(e.status,()=>{var n;(n=e.data,\"[object Object]\"===Object.prototype.toString.call(n))&&t(e.data.cart)})}}},{path:/\\/api\\/search$/,method:\"get\",events:{[r.o]:({response:e,url:t},n)=>{_(e.status,()=>{const r=e.data.data||{},{total:o}=r;let i=r.keyword;i||(i=Object(s.b)(t).keyword),n({keyWord:i,total:o,hasResult:o>0,source:\"api\"})})}}},{path:new RegExp(\"/api/products/[0-9a-fA-F]{4}(?:[0-9a-fA-F]{4}-){4}[0-9a-fA-F]{12}$\"),method:\"get\",events:{[r.s]:({response:e},t)=>{_(e.status,()=>{var n;t({product:null===(n=e.data)||void 0===n||null===(n=n.data)||void 0===n?void 0:n.product,selected:{},qty:1,source:\"api\"})})}}},{path:/\\/api\\/cart$/,method:\"post\",events:{[r.a]:({response:e},t)=>{_(e.status,()=>{var n;const s=null===(n=e.data.data)||void 0===n||null===(n=n.items)||void 0===n?void 0:n[0];t(f(s))})},[r.b]:({response:e},t)=>{_(e.status,()=>{t()})}}},{path:/\\/api\\/cart\\/batch$/,method:\"post\",events:{[r.a]:({response:e},t)=>{_(e.status,()=>{var n;null===(n=e.data.items)||void 0===n||n.map(e=>{t(f(e))})})},[r.b]:({response:e},t)=>{_(e.status,()=>{t()})}}},{path:/\\/api\\/checkout\\/order$/,method:\"post\",events:{[r.a]:({body:e,response:t},n)=>{_(t.status,()=>{var s;const r=null===(s=e.refer_info)||void 0===s?void 0:s.source;if(\"buy_now\"==r){var o,i,a;const s=null===(o=t.data.data)||void 0===o||null===(o=o.items)||void 0===o?void 0:o[0],c=null===(i=e.refer_info)||void 0===i?void 0:i.pay_method,d=null===(a=t.data.data)||void 0===a?void 0:a.trade_id,u=Object.assign({},f(s),{source:r,pay_method:c,trade_id:d});n(v(u,s))}})},[r.f]:({body:e,response:t},n)=>{_(t.status,()=>{n({line_items:e&&e.line_items||[],refer_info:e&&e.refer_info||{}})})}}},{path:/\\/api\\/customers\\/password_reset$/,method:\"patch\",events:{[r.n]:({response:e},t)=>{200===e.status?t({forget:!0}):422===e.status&&t({forget:!1})}}},{path:/\\/api\\/customers\\/sign_up$/,method:\"post\",events:{[r.g]:({response:e},t)=>{_(e.status,()=>{t(\"register\")})}}},{path:/\\/api\\/customers\\/sign_in$/,method:\"post\",events:{[r.k]:({body:e,response:t},n)=>{const s=function(t,s){var r;n({login_method:e.email.indexOf(\"@\")<0?\"手机号\":\"邮箱\",shop_name:null===(r=window.C_SETTINGS.shop)||void 0===r?void 0:r.shop_name,login_result:t,fail_reason:s||\"\"})};if(200===t.status)s(!0);else if(422===t.status){const e=t.data.errors;s(!1,null!=e&&e.join?e.join(\",\"):e)}}}},{path:/\\/api\\/customers\\/sign_out$/,method:\"post\",events:{[r.l]:({response:e},t)=>{_(e.status,()=>{t()})}}},{path:/\\/api\\/customers\\/newsletters$/,method:\"post\",events:{[r.j]:({response:e},t)=>{_(e.status,()=>{t()})}}},{path:/\\/api\\/cart\\/[\\w\\-]+$/,method:\"patch\",events:{[r.b]:({response:e},t)=>{_(e.status,()=>{t(e.data.cart)})},[r.e]:({response:e},t)=>{_(e.status,()=>{t(e.data.cart)})},[r.c]:({body:e,response:t},n)=>{_(t.status,()=>{n({cart:t.data.cart,item:e})})}}},{path:/\\/api\\/cart\\/[\\w\\-]+$/,method:\"delete\",events:{[r.b]:({response:e},t)=>{_(e.status,()=>{t(e.data.cart)})},[r.e]:({response:e},t)=>{_(e.status,()=>{t(e.data.cart)})},[r.d]:({body:e,response:t},n)=>{_(t.status,()=>{n({cart:t.data.cart,item:e})})}}}],g=(e,t,n)=>{const r=Object(s.c)(t).pathname;return e.find(e=>{const t=e.path;if(e.method!==n.toLowerCase())return!1;if(t instanceof RegExp){if(t.test(r))return!0}else if(t===r)return!0})},b=(e,t)=>{if(!e)return;const n=(e=>{var t;const n={};return null===(t=window.djInterceptors)||void 0===t||null===(t=t.track)||void 0===t||t.forEach((t,s)=>{var r;null!=e&&null!==(r=e.events)&&void 0!==r&&r[t.event]&&(n[t.event]=Object.assign({},n[t.event],t.params),(null==t.once||t.once)&&window.djInterceptors.track.eject(s))}),n})(e);Object.keys((null==e?void 0:e.events)||{}).forEach(r=>{e.events[r](t,e=>{[\"undefined\",\"object\"].includes(typeof e)&&(e=Object.assign({},e,{_extra:n[r]})),Object(s.d)(r,e)})})};function w(){Object(s.a)(r.h,(e,{url:t,method:n,body:s})=>{const r=g(y,t,n);b(r,{url:t,body:s})}),Object(s.a)(r.i,(e,{request:t,response:n})=>{const{url:s,method:r,body:o}=t,i=g(m,s,r);b(i,{url:s,method:r,body:o,response:n})}),h()}},function(e,t){try{(()=>{const e=e=>{const t=e.split(\"&&\")[0];if(!t)return[];const n=t.indexOf(\"=\");let s=\"\";return-1!==n&&(s=t.slice(n+1)),s?s.split(\";\").filter(e=>e):[]},t=(e,t)=>{if(!t)return;if(/\\/cuttlefish\\//.test(t))return;return e.some(e=>{let n=t;return t.replace&&(n=t.replace(\"https:\",\"\")),n==e.replace(\"https:\",\"\")})},n=[\"application/javascript\",\"text/javascript\"],s=(e,t)=>{self.MainThread.upgradeScript(e,t)},r=r=>{const o=e(r);new MutationObserver(e=>{e.forEach(({addedNodes:e})=>{e.forEach(e=>{(e=>1===e.nodeType&&\"SCRIPT\"===e.tagName&&(!e.type||n.includes(e.type)))(e)&&(t(o,e.src)||\"worker\"==e.getAttribute(\"scope\"))&&(e.type=\"text/spz-script\",s(e.src,e))})})}).observe(document.documentElement,{childList:!0,subtree:!0})},o=r=>{const o=e(r),i=document.createElement,a=(e,s)=>e&&t(o,e)&&n.includes(s);document.createElement=function(e){const t=i.call(document,e);return\"script\"===e.toLowerCase()&&function(e){let t=\"\",n=\"text/javascript\";Object.defineProperty(e,\"src\",{get:function(){return t},set:function(r){t=r,e.setAttribute(\"src\",r),a(t,n)&&(e.type=\"text/spz-script\",s(t))}}),Object.defineProperty(e,\"type\",{get:function(){return n},set:function(s){n=s,a(t,n)&&(n=\"text/spz-script\"),e.setAttribute(\"type\",n)}});const r=e.setAttribute;e.setAttribute=function(){const t=Array.prototype.slice.call(arguments);\"src\"===t[0]?a(t[1],e.type)&&(e.type=\"text/spz-script\",s(t[1])):\"type\"===t[0]&&a(e.src,t[1])&&(t[1]=\"text/spz-script\"),r.apply(e,t)}}(t),t}};(()=>{const e=\"\";e.includes(\"script_url\")&&!e.includes(\"is_switch=0\")&&(self.MainThread||(()=>{const e=window.C_SETTINGS.shop.cdn_domain+\"cuttlefish/plugin\",t=document.createElement(\"script\");t.src=e+\"/main.js\",t.crossOrigin=\"anonymous\",t.setAttribute(\"async\",\"\"),document.head.appendChild(t)})(),r(e),o(e))})()})()}catch(e){console.log(e)}},,,,,,,function(e,t,n){n(14),n(6)},function(e,t,n){\"use strict\";n.r(t);var s=n(2),r=n(4),o=n(5),i=n(3);Object(s.a)(),Object(r.a)(),Object(i.a)(),Object(o.a)()}]);/* top_v2-end */\n</script>\n<style id=\"spz-theme-vars\">\n  :root {\n    --spz-theme-pdp-title-font-family: var(--font-heading-family);\n    --spz-theme-pdp-title-font-size: calc(var(--type-heading-font-size) * 0.8);\n    --spz-theme-pdp-title-line-height: 1.25;\n    --spz-theme-pdp-title-font-weight: var(--font-heading-weight);\n    --spz-theme-pdp-title-color: var(--color-product-title-text);\n    --spz-theme-pdp-subtitle-font-size: var(--type-text-font-size);\n    --spz-theme-pdp-subtitle-line-height: 1.2;\n    --spz-theme-pdp-subtitle-font-weight: var(--font-body-weight);\n    --spz-theme-pdp-subtitle-color: #9F9F9F;\n    --spz-theme-pdp-price-font-family: var(--font-body-family);\n    --spz-theme-pdp-price-font-size: calc(var(--type-heading-font-size) * .8);\n    --spz-theme-pdp-price-line-height: 1.2;\n    --spz-theme-pdp-price-font-weight: 600;\n    --spz-theme-pdp-price-color: var(--color-price-text);\n    --spz-theme-pdp-compare-price-font-size: calc(var(--type-text-font-size) + 2px);\n    --spz-theme-pdp-compare-price-line-height: 1.2;\n    --spz-theme-pdp-compare-price-font-weight: var(--font-body-weight);\n    --spz-theme-pdp-compare-price-color: var(--color-compare-at-price-text);\n    --spz-theme-pdp-save-badge-font-size: calc(var(--type-text-font-size) - 2px);\n    --spz-theme-pdp-save-badge-line-height: 1.2;\n    --spz-theme-pdp-save-badge-font-weight: 600;\n    --spz-theme-pdp-save-badge-color: var(--color-save-price-text);\n    --spz-theme-pdp-save-badge-border: 1px solid currentColor;\n    --spz-theme-pdp-save-badge-radius: 2px;\n    --spz-theme-pdp-save-badge-padding: 0px 4px;\n    --spz-theme-pdp-variant-title-font-family: var(--font-body-family);\n    --spz-theme-pdp-variant-title-font-size: calc(var(--type-text-font-size) + 2px);\n    --spz-theme-pdp-variant-title-font-weight: 600;\n    --spz-theme-pdp-variant-font-size: var(--type-text-font-size);\n    --spz-theme-pdp-variant-line-height: 1.15;\n    --spz-theme-pdp-variant-font-weight: var(--font-body-weight);\n    --spz-theme-pdp-variant-color: var(--color-body-text-75);\n    --spz-theme-pdp-variant-border: 1px solid var(--color-border);\n    --spz-theme-pdp-variant-radius: var(--btn-fixed-border-radius);\n    --spz-theme-pdp-variant-min-width: auto;\n    --spz-theme-pdp-variant-min-height: auto;\n    --spz-theme-pdp-variant-max-width: none;\n    --spz-theme-pdp-variant-padding: 13px 16px;\n    --spz-theme-pdp-variant-gap: 12px;\n    --spz-theme-pdp-qty-label-font-family: var(--font-body-family);\n    --spz-theme-pdp-qty-label-font-size: calc(var(--type-text-font-size) + 2px);\n    --spz-theme-pdp-qty-label-line-height: 1.25;\n    --spz-theme-pdp-qty-label-font-weight: 600;\n    --spz-theme-pdp-qty-label-color: var(--color-body-text);\n    --spz-theme-pdp-qty-font-size: var(--type-text-font-size);\n    --spz-theme-pdp-qty-radius: 2px;\n    --spz-theme-pdp-atc-button-font-size: calc(var(--type-text-font-size) + 2px);\n    --spz-theme-pdp-atc-button-line-height: 1.25;\n    --spz-theme-pdp-atc-button-font-weight: 500;\n    --spz-theme-pdp-atc-button-height: 52px;\n    --spz-theme-pdp-atc-button-padding: 16px 16px 16px 16px;\n    --spz-theme-pdp-atc-button-radius: var(--btn-border-radius);\n    --spz-theme-pdp-atc-button-bg-color: transparent;\n    --spz-theme-pdp-atc-button-text-color: var(--color-primary-btn-bg);\n    --spz-theme-pdp-atc-button-border-color: var(--color-primary-btn-bg);\n    --spz-theme-pdp-buy-button-font-size: calc(var",
+ "first_sitemap_block": "\n    <loc>https://www.enjoyfball.info/products/2023-guatemala-away-soccer-jersey</loc>\n    <lastmod>2026-12-30T13:07:14Z</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n    <image:image>\n      <image:loc>https://img.staticdj.com/b7a7e93bb2afaf8b469a157fb34385d0.jpg</image:loc>\n      <image:title>2023 Guatemala Away Soccer Jersey</image:title>\n    </image:image>\n  ",
+ "first_collection_html": "]=n;try{o[t]=n}catch(e){}}}}function d(t){return function(){const n=[].slice.call(arguments);if(e[t]){const o=e[t].call(this,n,this.xhr);if(o&&o.then)return o.then(()=>this.xhr[t].apply(this.xhr,[].slice.call(arguments)))}return this.xhr[t].apply(this.xhr,n)}}t.XMLHttpRequest.prototype.setRequestHeader=function(e,t){return this._headers=Object.assign({},this._headers||{},{[e]:t}),n.apply(this,arguments)},t.XMLHttpRequest.prototype.open=function(e,t){return this._method=e||\"GET\",this._url=t,o.apply(this,arguments)},t.XMLHttpRequest.prototype.send=function(e){return this.requestProxy_=new h(this._url,this._method,this._headers,e),this.requestProxy_.intercept((e,t,n)=>{t&&(o.apply(this,[this._method,t]),r.apply(this,[this._headers,n])),r.apply(this,[n]),s.call(this,e)})},t.XMLHttpRequest=function(){const e=new t.__xhr;for(let t in e){\"function\"===typeof e[t]?this[t]=d(t):Object.defineProperty(this,t,{get:i(t),set:a(t),enumerable:!0})}this.xhr=e},t.XMLHttpRequest.prototype=t.__xhr.prototype,Object.assign(t.XMLHttpRequest,{UNSENT:0,OPENED:1,HEADERS_RECEIVED:2,LOADING:3,DONE:4}),t.__xhr}({onreadystatechange:e,onload:e,onloadend:e,addEventListener:function(t,n){const o=this;if([\"load\",\"loadend\",\"timeout\",\"error\",\"readystatechange\",\"abort\"].includes(t[0]))return e.call(o,n)}})}function f(e){const t=e.getAllResponseHeaders().trim().split(/[\\r\\n]+/);var n={};return t.forEach(e=>{const t=e.split(\": \"),o=t.shift(),s=t.shift();n[o]=s}),n}const v=[\"checkout\",\"thank_you\"],m=()=>{var e;v.includes(null===(e=window.C_SETTINGS)||void 0===e||null===(e=e.meta)||void 0===e||null===(e=e.page)||void 0===e?void 0:e.template_name)||(window.djInterceptors={request:new o,response:new o,track:new o,proxy:new o},_(),function(){const e=window.fetch;\"function\"==typeof e&&(window.fetch=function(t,n={}){const o=(null==n?void 0:n.method)||\"GET\";return new h(t,o,null==n?void 0:n.headers,null==n?void 0:n.body).intercept((o,s,r)=>(n.body=o,r&&(n.headers&&\"function\"==typeof n.headers.set?Object.getOwnPropertyNames(r).forEach(e=>n.headers.set(e,r[e])):(n.headers||(n.headers={}),Object.assign(n.headers,r))),t=s||t,e.call(this,t,n)))})}())}},function(e,t,n){\"use strict\";n.d(t,\"a\",(function(){return q}));var o=n(1),s=n(0);const r=location.origin+\"__recently-viewed-productIds__\",i=(e,t)=>{try{window.localStorage.setItem(e,JSON.stringify(t))}catch(e){console.error(e)}},a=e=>{try{const t=window.localStorage.getItem(e);return t&&JSON.parse(t)}catch(e){console.error(e)}},d=({product:e,selected:t,qty:n,quantity:r})=>{var i;let a=e,d=t;const{product:c,selected:u}=l()||{};(null==e?void 0:e.id)!==(null==c?void 0:c.id)||null!=c&&null!==(i=c.options)&&void 0!==i&&i.length||(a=c,d=u),Object(o.d)(s.s,{product:a||{},selected:d||{},qty:n||r||1,source:\"pageview\"})},c=(e,t,n)=>{if(C_SETTINGS.meta.page.template_name===t)try{window.addEventListener(e,n)}catch{}},u=(e,t)=>{c(\"load\",e,t)};function l(){let e=document.querySelector(\"#product-json\");return e?JSON.parse(e.innerHTML):\"function\"==typeof $?$(document).data(\"djproduct\"):void 0}const p=()=>{u(\"product\",()=>{let e={product:{},selected:{},qty:1},t=l();t&&Object.assign(e,t),requestAnimationFrame(()=>d(e)),requestAnimationFrame(()=>{let e=a(r)||[];const n=t&&t.product&&t.product.id;if(n){const t=e.indexOf(n);-1!==t&&e.splice(t,1),e.unshift(n),i(r,e)}})}),Object(o.a)(s.r,(e,t)=>{\"complete\"===document.readyState&&(t&&[\"initial_load\",\"quantity_change\"].includes(t.source)||d(t))})};function h(){p(),u(\"search\",()=>{const e=Object(o.b)(location.search).q,t=Number.parseInt(\"\",10)||0;Object(o.d)(s.o,{keyword:e,total:t,hasResult:t>0,keyWord:e,source:\"pageview\"})}),u(\"thank_you\",()=>{var e;const t=null===(e=window.ORDER)||void 0===e?void 0:e.id,n=a(\"__thank_you_already_event_map__\")||{};null!=n&&n[t]||(n[t]=!0,i(\"__thank_you_already_event_map__\",n),Object(o.d)(s.p,Object.assign({},window.ORDER||{},{order_count:window.ORDER.customer&&window.ORDER.customer.order_count})))}),u(\"thank_you\",()=>{Object(o.d)(s.m,Object.assign({},window.ORDER||{}))}),u(\"product\",()=>{Object(o.d)(s.m,Object.assign({},l()||{}))})}const _={amp:\"&\",lt:\"<\",gt:\">\",quot:'\"',apos:\"'\"},f=(e,t,n,o)=>{if(t)return _[t.toLowerCase()];const s=n?parseInt(n,10):parseInt(o,16);return s>0&&s<=1114111&&!(s>=55296&&s<=57343)?String.fromCodePoint(s):e},v=(e,t)=>{e>=200&&e<300&&t()},m=e=>\"[object Object]\"===Object.prototype.toString.call(e),y=e=>{var t;if(!e)return{};const n=e.quantity||1,o=e.add_quantity||e.quantity||1;let s={option1:\"\",option2:\"\",option3:\"\"};return null===(t=e.options)||void 0===t||t.forEach((e,t)=>{s[\"option\"+(t+1)]=e.value}),{product_id:e.product_id,variant_id:e.variant_id,variant:s,name:e.product_title,item_price:e.price,quantity:n,number:o,properties:e.properties,sku:e.sku,vendor:e.vendor,image:e.image,type:\"\"}},g=(e,t)=>{const n=(e=>{try{var t,n,o;const s=null===(t=l())||void 0===t?void 0:t.product;if(!e||!s||s.id!==e.product_id)return{};const r=null===(n=s.variants)||void 0===n?void 0:n.find(t=>t.id===e.variant_id),i=null!=r&&null!==(o=r.image)&&void 0!==o&&o.src?r.image:s.image;return{name:s.title,image:null!=i&&i.src?i:void 0,sku:null==r?void 0:r.sku,vendor:s.vendor}}catch(e){return{}}})(t);return[\"name\",\"image\",\"sku\",\"vendor\"].forEach(t=>{!e[t]&&n[t]&&(e[t]=n[t])}),e},b=/\\/api\\/(customers\\/sign_up|front\\/customers\\/(sign-up|code-register))$/,w=[{path:b,method:\"post\",events:{[s.q]:({body:e},t)=>{t((e=>{const t=\"string\"==typeof(null==e?void 0:e.email)?e.email:\"\";return t?{accout:t,sign_up_method:t.indexOf(\"@\")<0?\"手机号\":\"邮箱\"}:{accout:\"\",sign_up_method:\"\"}})(e))}}}],O=[{path:/\\/api\\/cart$/,method:\"get\",events:{[s.e]:({response:e},t)=>{v(e.status,()=>{m(e.data)&&t(e.data.cart)})}}},{path:/\\/api\\/search$/,method:\"get\",events:{[s.o]:({response:e,url:t},n)=>{v(e.status,()=>{const s=e.data.data||{},{total:r}=s,i=\"string\"==typeof(a=Object(o.b)(String(t||\"\")).keyword||s.keyword)?a.replace(/&(?:(amp|lt|gt|quot|apos)|#(\\d{1,7})|#x([0-9a-f]{1,6}));/gi,f):a;var a;n({keyWord:i,total:r,hasResult:r>0,source:\"api\"})})}}},{path:new RegExp(\"/api/products/[0-9a-fA-F]{4}(?:[0-9a-fA-F]{4}-){4}[0-9a-fA-F]{12}$\"),method:\"get\",events:{[s.s]:({response:e},t)=>{v(e.status,()=>{var n;t({product:null===(n=e.data)||void 0===n||null===(n=n.data)||void 0===n?void 0:n.product,selected:{},qty:1,source:\"api\"})})}}},{path:/\\/api\\/cart$/,method:\"post\",events:{[s.a]:({response:e},t)=>{v(e.status,()=>{var n;const o=null===(n=e.data.data)||void 0===n||null===(n=n.items)||void 0===n?void 0:n[0];t(y(o))})},[s.b]:({response:e},t)=>{v(e.status,()=>{t()})}}},{path:/\\/api\\/cart\\/batch$/,method:\"post\",events:{[s.a]:({response:e},t)=>{v(e.status,()=>{var n;null===(n=e.data.items)||void 0===n||n.map(e=>{t(y(e))})})},[s.b]:({response:e},t)=>{v(e.status,()=>{t()})}}},{path:/\\/api\\/checkout\\/order$/,method:\"post\",events:{[s.a]:({body:e,response:t},n)=>{v(t.status,()=>{var o;const s=null===(o=e.refer_info)||void 0===o?void 0:o.source;if(\"buy_now\"==s){var r,i,a;const o=null===(r=t.data.data)||void 0===r||null===(r=r.items)||void 0===r?void 0:r[0],d=null===(i=e.refer_info)||void 0===i?void 0:i.pay_method,c=null===(a=t.data.data)||void 0===a?void 0:a.trade_id,u=Object.assign({},y(o),{source:s,pay_method:d,trade_id:c});n(g(u,o))}})},[s.f]:({body:e,response:t},n)=>{v(t.status,()=>{n({line_items:e&&e.line_items||[],refer_info:e&&e.refer_info||{}})})}}},{path:/\\/api\\/customers\\/password_reset$/,method:\"patch\",events:{[s.n]:({response:e},t)=>{200===e.status?t({forget:!0}):422===e.status&&t({forget:!1})}}},{path:b,method:\"post\",events:{[s.g]:({response:e},t)=>{v(e.status,()=>{t(\"register\")})}}},{path:/\\/api\\/customers\\/sign_in$/,method:\"post\",events:{[s.k]:({body:e,response:t},n)=>{const o=function(t,o){var s;n({login_method:e.email.indexOf(\"@\")<0?\"手机号\":\"邮箱\",shop_name:null===(s=window.C_SETTINGS.shop)||void 0===s?void 0:s.shop_name,login_result:t,fail_reason:o||\"\"})};if(200===t.status)o(!0);else if(422===t.status){const e=t.data.errors;o(!1,null!=e&&e.join?e.join(\",\"):e)}}}},{path:/\\/api\\/front\\/customers\\/code-login$/,method:\"post\",events:{[s.k]:({body:e,response:t},n)=>{v(t.status,()=>{var o;if(!m(t.data)||!0!==t.data.logged_in)return;const s=\"string\"==typeof(null==e?void 0:e.email)?e.email:\"\";n({login_method:s&&s.indexOf(\"@\")<0?\"手机号\":\"邮箱\",shop_name:null===(o=window.C_SETTINGS)||void 0===o||null===(o=o.shop)||void 0===o?void 0:o.shop_name,login_result:!0,fail_reason:\"\"})})}}},{path:/\\/api\\/customers\\/sign_out$/,method:\"post\",events:{[s.l]:({response:e},t)=>{v(e.status,()=>{t()})}}},{path:/\\/api\\/customers\\/newsletters$/,method:\"post\",events:{[s.j]:({response:e},t)=>{v(e.status,()=>{t()})}}},{path:/\\/api\\/cart\\/[\\w\\-]+$/,method:\"patch\",events:{[s.b]:({response:e},t)=>{v(e.status,()=>{t(e.data.cart)})},[s.e]:({response:e},t)=>{v(e.status,()=>{t(e.data.cart)})},[s.c]:({body:e,response:t},n)=>{v(t.status,()=>{n({cart:t.data.cart,item:e})})}}},{path:/\\/api\\/cart\\/[\\w\\-]+$/,method:\"delete\",events:{[s.b]:({response:e},t)=>{v(e.status,()=>{t(e.data.cart)})},[s.e]:({response:e},t)=>{v(e.status,()=>{t(e.data.cart)})},[s.d]:({body:e,response:t},n)=>{v(t.status,()=>{n({cart:t.data.cart,item:e})})}}}],j=(e,t,n)=>{const s=Object(o.c)(t).pathname;return e.find(e=>{const t=e.path;if(e.method!==n.toLowerCase())return!1;if(t instanceof RegExp){if(t.test(s))return!0}else if(t===s)return!0})},E=(e,t)=>{if(!e)return;const n=(e=>{var t;const n={};return null===(t=window.djInterceptors)||void 0===t||null===(t=t.track)||void 0===t||t.forEach((t,o)=>{var s;null!=e&&null!==(s=e.events)&&void 0!==s&&s[t.event]&&(n[t.event]=Object.assign({},n[t.event],t.params),(null==t.once||t.once)&&window.djInterceptors.track.eject(o))}),n})(e);Object.keys((null==e?void 0:e.events)||{}).forEach(s=>{e.events[s](t,e=>{[\"undefined\",\"object\"].includes(typeof e)&&(e=Object.assign({},e,{_extra:n[s]})),Object(o.d)(s,e)})})};function q(){Object(o.a)(s.h,(e,{url:t,method:n,body:o})=>{const s=j(w,t,n);E(s,{url:t,body:o})}),Object(o.a)(s.i,(e,{request:t,response:n})=>{const{url:o,method:s,body:r}=t,i=j(O,o,s);E(i,{url:o,method:s,body:r,response:n})}),h()}},function(e,t){try{(()=>{const e=e=>{const t=e.split(\"&&\")[0];if(!t)return[];const n=t.indexOf(\"=\");let o=\"\";return-1!==n&&(o=t.slice(n+1)),o?o.split(\";\").filter(e=>e):[]},t=(e,t)=>{if(!t)return;if(/\\/cuttlefish\\//.test(t))return;return e.some(e=>{let n=t;return t.replace&&(n=t.replace(\"https:\",\"\")),n==e.replace(\"https:\",\"\")})},n=[\"application/javascript\",\"text/javascript\"],o=(e,t)=>{self.MainThread.upgradeScript(e,t)},s=s=>{const r=e(s);new MutationObserver(e=>{e.forEach(({addedNodes:e})=>{e.forEach(e=>{(e=>1===e.nodeType&&\"SCRIPT\"===e.tagName&&(!e.type||n.includes(e.type)))(e)&&(t(r,e.src)||\"worker\"==e.getAttribute(\"scope\"))&&(e.type=\"text/spz-script\",o(e.src,e))})})}).observe(document.documentElement,{childList:!0,subtree:!0})},r=s=>{const r=e(s),i=document.createElement,a=(e,o)=>e&&t(r,e)&&n.includes(o);document.createElement=function(e){const t=i.call(document,e);return\"script\"===e.toLowerCase()&&function(e){let t=\"\",n=\"text/javascript\";Object.defineProperty(e,\"src\",{get:function(){return t},set:function(s){t=s,e.setAttribute(\"src\",s),a(t,n)&&(e.type=\"text/spz-script\",o(t))}}),Object.defineProperty(e,\"type\",{get:function(){return n},set:function(o){n=o,a(t,n)&&(n=\"text/spz-script\"),e.setAttribute(\"type\",n)}});const s=e.setAttribute;e.setAttribute=function(){const t=Array.prototype.slice.call(arguments);\"src\"===t[0]?a(t[1],e.type)&&(e.type=\"text/spz-script\",o(t[1])):\"type\"===t[0]&&a(e.src,t[1])&&(t[1]=\"text/spz-script\"),s.apply(e,t)}}(t),t}};(()=>{const e=\"\";e.includes(\"script_url\")&&!e.includes(\"is_switch=0\")&&(self.MainThread||(()=>{const e=window.C_SETTINGS.shop.cdn_domain+\"cuttlefish/plugin\",t=document.createElement(\"script\");t.src=e+\"/main.js\",t.crossOrigin=\"anonymous\",t.setAttribute(\"async\",\"\"),document.head.appendChild(t)})(),s(e),r(e))})()})()}catch(e){console.log(e)}},,,,,,,function(e,t,n){n(14),n(6)},function(e,t,n){\"use strict\";n.r(t);var o=n(2),s=n(4),r=n(5),i=n(3);Object(o.a)(),Object(s.a)(),Object(i.a)(),Object(r.a)()}]);/* top_v2-end */\n</script>\n<style id=\"spz-theme-vars\">\n  :root {\n    --spz-theme-pdp-title-font-family: var(--font-heading-family);\n    --spz-theme-pdp-title-font-size: calc(var(--type-heading-font-size) * 0.8);\n    --spz-theme-pdp-title-line-height: 1.25;\n    --spz-theme-pdp-title-font-weight: var(--font-heading-weight);\n    --spz-theme-pdp-title-color: var(--color-product-title-text);\n    --spz-theme-pdp-subtitle-font-size: var(--type-text-font-size);\n    --spz-theme-pdp-subtitle-line-height: 1.2;\n    --spz-theme-pdp-subtitle-font-weight: var(--font-body-weight);\n    --spz-theme-pdp-subtitle-color: #9F9F9F;\n    --spz-theme-pdp-price-font-family: var(--font-body-family);\n    --spz-theme-pdp-price-font-size: calc(var(--type-heading-font-size) * .8);\n    --spz-theme-pdp-price-line-height: 1.2;\n    --spz-theme-pdp-price-font-weight: 600;\n    --spz-theme-pdp-price-color: var(--color-price-text);\n    --spz-theme-pdp-compare-price-font-size: calc(var(--type-text-font-size) + 2px);\n    --spz-theme-pdp-compare-price-line-height: 1.2;\n    --spz-theme-pdp-compare-price-font-weight: var(--font-body-weight);\n    --spz-theme-pdp-compare-price-color: var(--color-compare-at-price-text);\n    --spz-theme-pdp-save-badge-font-size: calc(var(--type-text-font-size) - 2px);\n    --spz-theme-pdp-save-badge-line-height: 1.2;\n    --spz-theme-pdp-save-badge-font-weight: 600;\n    --spz-theme-pdp-save-badge-color: var(--color-save-price-text);\n    --spz-theme-pdp-save-badge-border: 1px solid currentColor;\n    --spz-theme-pdp-save-badge-radius: 2px;\n    --spz-theme-pdp-save-badge-padding: 0px 4px;\n    --spz-theme-pdp-variant-title-font-family: var(--font-body-family);\n    --spz-theme-pdp-variant-title-font-size: calc(var(--type-text-font-size) + 2px);\n    --spz-theme-pdp-variant-title-font-weight: 600;\n    --spz-theme-pdp-variant-font-size: var(--type-text-font-size);\n    --spz-theme-pdp-variant-line-height: 1.15;\n    --spz-theme-pdp-variant-font-weight: var(--font-body-weight);\n    --spz-theme-pdp-variant-color: var(--color-body-text-75);\n    --spz-theme-pdp-variant-border: 1px solid var(--color-border);\n    --spz-theme-pdp-variant-radius: var(--btn-fixed-border-radius);\n    --spz-theme-pdp-variant-min-width: auto;\n    --spz-theme-pdp-variant-min-height: auto;\n    --spz-theme-pdp-variant-max-width: none;\n    --spz-theme-pdp-variant-padding: 13px 16px;\n    --spz-theme-pdp-variant-gap: 12px;\n    --spz-theme-pdp-qty-label-font-family: var(--font-body-family);\n    --spz-theme-pdp-qty-label-font-size: calc(var(--type-text-font-size) + 2px);\n    --spz-theme-pdp-qty-label-line-height: 1.25;\n    --spz-theme-pdp-qty-label-font-weight: 600;\n    --spz-theme-pdp-qty-label-color: var(--color-body-text);\n    --spz-theme-pdp-qty-font-size: var(--type-text-font-size);\n    --spz-theme-pdp-qty-radius: 2px;\n    --spz-theme-pdp-atc-button-font-size: calc(var(--type-text-font-size) + 2px);\n    --spz-theme-pdp-atc-button-line-height: 1.25;\n    --spz-theme-pdp-atc-button-font-weight: 500;\n    --spz-theme-pdp-atc-button-height",
  "used": "sitemap+collections",
- "merged": 3532,
- "raw": 3525,
- "added": 1977,
- "duplicates": 1123,
- "skipped": 425,
- "seconds": 900,
+ "merged": 8757,
+ "raw": 4603,
+ "added": 3074,
+ "duplicates": 1494,
+ "skipped": 35,
+ "seconds": 1288,
  "added_samples": [
   {
-   "id": "f2fc5ad460cb",
-   "title": "2026/27 Aston Villa Home Jersey Kids Size",
-   "team": "Aston Villa",
-   "league": "Premier League",
-   "version": "Παιδικά",
-   "image": "https://img.staticdj.com/fd6fb13cb00a6c24dcfd1767000f4dda.jpg",
+   "id": "a394364fab1e",
+   "title": "2023 Guatemala Away Jersey",
+   "team": "Guatemala",
+   "league": "Εθνικές Β. Αμερικής",
+   "version": "Fan",
+   "image": "https://img.staticdj.com/b7a7e93bb2afaf8b469a157fb34385d0.jpg",
    "s": "B"
   },
   {
-   "id": "c20750996a44",
-   "title": "2026 France Pre-Match Suit Blue Jersey",
-   "team": "France",
+   "id": "2d6728bc305b",
+   "title": "2023/24 AC Milan Long Zipped Jacket Red Set",
+   "team": "AC Milan",
+   "league": "Serie A",
+   "version": "Fan",
+   "image": "https://img.staticdj.com/31c2f72b1e5c82dc50d1b364e55783b3.jpg",
+   "s": "B"
+  },
+  {
+   "id": "2e97b3e9534a",
+   "title": "1996 Retro Turkey Home Jersey",
+   "team": "Turkey",
+   "league": "Εθνικές Ευρώπης",
+   "version": "Retro",
+   "image": "https://img.staticdj.com/e46e58a7a34ae890793d0e149545838e.jpg",
+   "s": "B"
+  },
+  {
+   "id": "77689d6efd80",
+   "title": "2024/25 Chelsea Windbreaker Navy",
+   "team": "Chelsea",
+   "league": "Premier League",
+   "version": "Fan",
+   "image": "https://img.staticdj.com/f99e501ff235690dcd978bc8829fcf0d.jpg",
+   "s": "B"
+  },
+  {
+   "id": "62573e5442b0",
+   "title": "2024/25 Inter Miami Third Away Jersey",
+   "team": "Inter Miami",
+   "league": "MLS",
+   "version": "Fan",
+   "image": "https://img.staticdj.com/fbf6c53a813a0fc5f516b74948c9d741.jpg",
+   "s": "B"
+  },
+  {
+   "id": "3967d69db31d",
+   "title": "2025 Morocco Home Jersey Player Version",
+   "team": "Morocco",
+   "league": "Εθνικές Αφρικής",
+   "version": "Player",
+   "image": "https://img.staticdj.com/0d72b8624d7d41f8a8a846086f33abd2.jpg",
+   "s": "B"
+  },
+  {
+   "id": "1b4211046fce",
+   "title": "2024/25 Crystal Palace Home Jersey",
+   "team": "Crystal Palace",
+   "league": "Premier League",
+   "version": "Fan",
+   "image": "https://img.staticdj.com/2e8c11c383ba62d7b3a8460223bad508.jpg",
+   "s": "B"
+  },
+  {
+   "id": "d086a9eab91d",
+   "title": "2024 Spain Windbreaker Navy blue",
+   "team": "Spain",
    "league": "Εθνικές Ευρώπης",
    "version": "Fan",
-   "image": "https://img.staticdj.com/4ffb7f17771c48f0bd8b0077ef2638d2.jpg",
-   "s": "B"
-  },
-  {
-   "id": "5494b40574e2",
-   "title": "2026/27 Olympique de Marseille Home Jersey",
-   "team": "Marseille",
-   "league": "Ligue 1",
-   "version": "Fan",
-   "image": "https://img.staticdj.com/bf84d9ca5d10b9b0b3ebe4f747d9c26e.jpg",
-   "s": "B"
-  },
-  {
-   "id": "c782a67083ba",
-   "title": "2026/27 Newcastle United Home Jersey Shirt",
-   "team": "Newcastle United",
-   "league": "Premier League",
-   "version": "Fan",
-   "image": "https://img.staticdj.com/24d7405b5b07b7421096ff017f77ea67.jpg",
-   "s": "B"
-  },
-  {
-   "id": "2ae48e8741fc",
-   "title": "2026/27 Long Sleeve Manchester United Away Jersey Player Version",
-   "team": "Manchester United",
-   "league": "Premier League",
-   "version": "Player",
-   "image": "https://img.staticdj.com/dee891eded144c9aecd3bc53896fd1ad.jpg",
-   "s": "B"
-  },
-  {
-   "id": "65389debfa26",
-   "title": "2025/26 Como 1907 Fourth Away Jersey",
-   "team": "Como",
-   "league": "Serie A",
-   "version": "Fan",
-   "image": "https://img.staticdj.com/c809b1e08ee432330c6cca1f8b749de6.jpg",
-   "s": "B"
-  },
-  {
-   "id": "9cca085caa6e",
-   "title": "2026/27 Bologna Home Jersey",
-   "team": "Bologna",
-   "league": "Serie A",
-   "version": "Fan",
-   "image": "https://img.staticdj.com/b3a1852c799387fc48e63e712a52baa4.jpg",
-   "s": "B"
-  },
-  {
-   "id": "98f0247352fb",
-   "title": "2026/27 RC Lens Home Jersey Kids Size",
-   "team": "RC Lens",
-   "league": "Ligue 1",
-   "version": "Παιδικά",
-   "image": "https://img.staticdj.com/a52a49458922bf5c84fd40845935b40f.jpg",
+   "image": "https://img.staticdj.com/3bdef7c24e98d69488ec2356cf7404d8.jpg",
    "s": "B"
   }
  ]

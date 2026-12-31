@@ -1,0 +1,88 @@
+{
+ "requests": 96,
+ "strategy": "store-api",
+ "blocked": null,
+ "cache": "νέα cache: 9591 προϊόντα",
+ "notes": [],
+ "complete": true,
+ "api_total_pages": 96,
+ "raw": 9591,
+ "added": 3908,
+ "duplicates": 4476,
+ "skipped": 1207,
+ "seconds": 739,
+ "added_samples": [
+  {
+   "id": "0b178cd72382",
+   "title": "adidas X 19.1 TF",
+   "team": "Άλλα",
+   "league": "Άλλες ομάδες",
+   "version": "Fan",
+   "image": "https://jerseystonker.com/wp-content/uploads/2026/12/adidas-x-19-1-addas-x-19-1tf-tf-001-720x478.jpeg",
+   "s": "D"
+  },
+  {
+   "id": "0bd08ff7c64e",
+   "title": "adidas x Disney Pixar Adizero Electric 2 Lightning McQueen FG – Red / Yellow",
+   "team": "Άλλα",
+   "league": "Άλλες ομάδες",
+   "version": "Fan",
+   "image": "https://jerseystonker.com/wp-content/uploads/2026/12/adidas-x-disney-pixar-adizero-electric-2-lightni-004-720x478.jpg",
+   "s": "D"
+  },
+  {
+   "id": "74da5cb8de5e",
+   "title": "Houston Rockets 1994/95 Hardwood Classics Olajuwon #34 NBA Jersey Silk Version",
+   "team": "Houston Rockets",
+   "league": "NBA",
+   "version": "Retro",
+   "image": "https://jerseystonker.com/wp-content/uploads/2026/12/nba-rockets-js-crsu8dl-front-720x720.png",
+   "s": "D"
+  },
+  {
+   "id": "a9d9a761c1b8",
+   "title": "Dallas Mavericks 2019/20 Hardwood Classics Edition Doncic #77 NBA Jersey Silk Version",
+   "team": "Dallas Mavericks",
+   "league": "NBA",
+   "version": "Retro",
+   "image": "https://jerseystonker.com/wp-content/uploads/2026/12/nba-mavericks-js-ljhcv2b-front-720x720.jpg",
+   "s": "D"
+  },
+  {
+   "id": "a3c782944248",
+   "title": "Houston Rockets 2019/20 Statement Edition Harden #13 NBA Jersey Silk Version",
+   "team": "Houston Rockets",
+   "league": "NBA",
+   "version": "Retro",
+   "image": "https://jerseystonker.com/wp-content/uploads/2026/12/nba-rockets-js-utyhrfs-front-720x687.png",
+   "s": "D"
+  },
+  {
+   "id": "eaabd28a6b87",
+   "title": "Dallas Mavericks 2023/24 Association Edition Irving #2 NBA Jersey Silk Version",
+   "team": "Dallas Mavericks",
+   "league": "NBA",
+   "version": "Fan",
+   "image": "https://jerseystonker.com/wp-content/uploads/2026/12/nba-mavericks-js-at5a6sl-front-720x720.png",
+   "s": "D"
+  },
+  {
+   "id": "c51066b1f58b",
+   "title": "Houston Rockets 2023/24 Statement Edition Green #4 NBA Jersey Silk Version",
+   "team": "Houston Rockets",
+   "league": "NBA",
+   "version": "Fan",
+   "image": "https://jerseystonker.com/wp-content/uploads/2026/12/nba-rockets-js-aqdmhqd-front-720x720.png",
+   "s": "D"
+  },
+  {
+   "id": "4a6116a19b19",
+   "title": "Houston Rockets 2023/24 Statement Edition Porter Jr. #3 NBA Jersey Silk Version",
+   "team": "Houston Rockets",
+   "league": "NBA",
+   "version": "Fan",
+   "image": "https://jerseystonker.com/wp-content/uploads/2026/12/nba-rockets-js-kasg7vh-front-720x720.png",
+   "s": "D"
+  }
+ ]
+}
