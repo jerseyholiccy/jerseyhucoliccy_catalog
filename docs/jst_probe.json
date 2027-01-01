@@ -1,16 +1,14 @@
 {
- "requests": 96,
- "strategy": "store-api",
+ "requests": 0,
+ "strategy": null,
  "blocked": null,
- "cache": "νέα cache: 9591 προϊόντα",
+ "cache": "χρησιμοποιήθηκε cache (0.5 ημερών), 0 requests",
  "notes": [],
- "complete": true,
- "api_total_pages": 96,
  "raw": 9591,
- "added": 3908,
- "duplicates": 4476,
+ "added": 3902,
+ "duplicates": 4482,
  "skipped": 1207,
- "seconds": 739,
+ "seconds": 3,
  "added_samples": [
   {
    "id": "0b178cd72382",
